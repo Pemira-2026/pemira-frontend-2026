@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { X, Sparkles, UserCheck, Shield } from 'lucide-react';
+import { X, Sparkles, UserCheck } from 'lucide-react';
 
 interface DevLoginModalProps {
   isOpen: boolean;
@@ -63,49 +63,51 @@ export const DevLoginModal: React.FC<DevLoginModalProps> = ({ isOpen, onClose, o
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-lg glass-panel rounded-3xl border border-indigo-500/30 shadow-2xl p-6">
-        <div className="flex items-center justify-between pb-4 border-b border-slate-800">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="relative w-full max-w-lg bg-white rounded-3xl border-4 border-[#1e293b] shadow-[8px_8px_0px_0px_#1e293b] p-6 text-[#173059]">
+        <div className="flex items-center justify-between pb-4 border-b-2 border-slate-200">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-indigo-500/10 text-indigo-400">
+            <div className="p-2 rounded-xl bg-[#0c7a87] text-white border-2 border-[#1e293b] shadow-[1px_1px_0px_0px_#1e293b]">
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">Dev Simulation Login</h3>
-              <p className="text-xs text-slate-400">Uji coba bilik suara instan tanpa Google OAuth</p>
+              <h3 className="text-base font-black text-[#173059]">Dev Simulation Login</h3>
+              <p className="text-xs text-slate-500 font-medium">Uji coba pion pemilih instan tanpa Google OAuth</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors"
+            className="p-1.5 text-slate-500 hover:text-black hover:bg-slate-100 rounded-xl border border-slate-300 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {error && (
-          <div className="mt-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs">
+          <div className="mt-4 p-3 rounded-xl bg-rose-50 border-2 border-rose-300 text-rose-700 text-xs font-bold">
             {error}
           </div>
         )}
 
         {/* Quick Sample Selector */}
         <div className="mt-4">
-          <label className="text-xs font-semibold text-slate-300 block mb-2">Pilih Akun Sampel DPT Cepat:</label>
+          <label className="text-xs font-black text-slate-700 block mb-2 uppercase tracking-wider">
+            Pilih Pion Mahasiswa Sampel (DPT):
+          </label>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             {SAMPLE_STUDENTS.map((s) => (
               <button
                 key={s.nim}
                 type="button"
                 onClick={() => handleSelectSample(s)}
-                className={`p-2.5 rounded-xl border text-left transition-all ${
+                className={`p-2.5 rounded-xl border-2 text-left transition-all ${
                   nim === s.nim
-                    ? 'bg-indigo-600/20 border-indigo-500 text-white'
-                    : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-white'
+                    ? 'bg-amber-100 border-[#1e293b] shadow-[2px_2px_0px_0px_#1e293b] font-bold'
+                    : 'bg-slate-50 border-slate-300 text-slate-600 hover:border-slate-500'
                 }`}
               >
-                <div className="text-xs font-bold truncate">{s.name}</div>
-                <div className="text-[10px] text-indigo-400 font-mono mt-0.5">{s.nim}</div>
+                <div className="text-xs font-black text-[#173059] truncate">{s.name}</div>
+                <div className="text-[10px] text-[#0c7a87] font-mono font-bold mt-0.5">{s.nim}</div>
               </button>
             ))}
           </div>
@@ -114,64 +116,66 @@ export const DevLoginModal: React.FC<DevLoginModalProps> = ({ isOpen, onClose, o
         {/* Custom Form */}
         <form onSubmit={handleSubmit} className="mt-4 space-y-3">
           <div>
-            <label className="text-xs font-medium text-slate-400 block mb-1">Nama Mahasiswa</label>
+            <label className="text-xs font-bold text-slate-700 block mb-1">Nama Mahasiswa</label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
-              className="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full px-3.5 py-2 rounded-xl bg-slate-50 border-2 border-slate-300 text-sm text-slate-800 font-semibold focus:outline-none focus:border-[#173059]"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-medium text-slate-400 block mb-1">NIM</label>
+              <label className="text-xs font-bold text-slate-700 block mb-1">NIM</label>
               <input
                 type="text"
                 value={nim}
                 onChange={(e) => setNim(e.target.value)}
                 required
-                className="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full px-3.5 py-2 rounded-xl bg-slate-50 border-2 border-slate-300 text-sm text-slate-800 font-mono font-semibold focus:outline-none focus:border-[#173059]"
               />
             </div>
             <div>
-              <label className="text-xs font-medium text-slate-400 block mb-1">Jurusan</label>
+              <label className="text-xs font-bold text-slate-700 block mb-1">Jurusan</label>
               <input
                 type="text"
                 value={major}
                 onChange={(e) => setMajor(e.target.value)}
                 required
-                className="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full px-3.5 py-2 rounded-xl bg-slate-50 border-2 border-slate-300 text-sm text-slate-800 font-semibold focus:outline-none focus:border-[#173059]"
               />
             </div>
           </div>
           <div>
-            <label className="text-xs font-medium text-slate-400 block mb-1">Email Kampus</label>
+            <label className="text-xs font-bold text-slate-700 block mb-1">Email Kampus (@stu.pnj.ac.id)</label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full px-3.5 py-2 rounded-xl bg-slate-50 border-2 border-slate-300 text-sm text-slate-800 font-mono font-semibold focus:outline-none focus:border-[#173059]"
             />
           </div>
 
-          <div className="pt-3">
+          <div className="pt-2 flex justify-end gap-2">
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-4 py-2.5 rounded-xl border-2 border-slate-300 text-xs font-bold text-slate-600 hover:bg-slate-100"
+            >
+              Batal
+            </button>
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-bold text-sm rounded-xl shadow-glow transition-all flex items-center justify-center gap-2"
+              className="px-5 py-2.5 rounded-xl bg-[#173059] hover:bg-[#1f3f73] text-white text-xs font-black border-2 border-[#1e293b] shadow-[2px_2px_0px_0px_#1e293b] flex items-center gap-1.5 active:translate-x-0.5 active:translate-y-0.5"
             >
               <UserCheck className="w-4 h-4" />
-              <span>{loading ? 'Menghubungkan...' : 'Masuk Sesi Simulasi'}</span>
+              <span>{loading ? 'Memproses...' : 'Aktifkan Pion Pemilih'}</span>
             </button>
           </div>
         </form>
-
-        <div className="mt-4 p-2.5 rounded-xl bg-slate-900/40 border border-slate-800 text-[11px] text-slate-500 flex items-center gap-2">
-          <Shield className="w-4 h-4 text-emerald-400 shrink-0" />
-          <span>Simulasi ini menggunakan algoritma Zero-Linkability yang sama dengan produksi.</span>
-        </div>
       </div>
     </div>
   );

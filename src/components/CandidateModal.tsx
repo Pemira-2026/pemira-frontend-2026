@@ -19,19 +19,19 @@ export const CandidateModal: React.FC<CandidateModalProps> = ({
   if (!candidate) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl max-h-[90vh] flex flex-col glass-panel rounded-3xl border border-slate-700/80 shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="relative w-full max-w-2xl max-h-[90vh] flex flex-col bg-white rounded-3xl border-4 border-[#1e293b] shadow-[8px_8px_0px_0px_#1e293b] overflow-hidden text-[#173059]">
         {/* Header Modal */}
-        <div className="p-6 border-b border-slate-800 flex items-center justify-between">
+        <div className="p-6 border-b-2 border-slate-200 flex items-center justify-between">
           <div>
-            <span className="text-xs font-bold text-indigo-400 tracking-wider uppercase">
+            <span className="text-xs font-black text-[#0c7a87] tracking-wider uppercase">
               {chairName}
             </span>
             <div className="flex items-center gap-3 mt-1">
-              <span className="w-8 h-8 rounded-xl bg-indigo-600 text-white font-extrabold flex items-center justify-center text-sm shadow-glow">
+              <span className="w-9 h-9 rounded-xl bg-[#173059] text-white font-black flex items-center justify-center text-sm border-2 border-[#1e293b] shadow-[2px_2px_0px_0px_#1e293b]">
                 #{candidate.ballotNumber}
               </span>
-              <h2 className="text-xl font-bold text-white">
+              <h2 className="text-xl font-black text-[#173059]">
                 {candidate.leaderName}
                 {candidate.viceName && ` & ${candidate.viceName}`}
               </h2>
@@ -39,7 +39,7 @@ export const CandidateModal: React.FC<CandidateModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors"
+            className="p-2 text-slate-500 hover:text-black hover:bg-slate-100 rounded-xl border border-slate-300 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -48,7 +48,7 @@ export const CandidateModal: React.FC<CandidateModalProps> = ({
         {/* Modal Scroll Content */}
         <div className="p-6 overflow-y-auto space-y-6">
           {/* Foto Paslon */}
-          <div className="relative h-56 rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 flex items-center justify-center">
+          <div className="relative h-56 rounded-2xl overflow-hidden bg-slate-100 border-2 border-slate-700 flex items-center justify-center">
             {candidate.imageUrl ? (
               <img
                 src={candidate.imageUrl}
@@ -57,65 +57,60 @@ export const CandidateModal: React.FC<CandidateModalProps> = ({
               />
             ) : (
               <div className="text-center p-6">
-                <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 mx-auto flex items-center justify-center mb-2">
+                <div className="w-16 h-16 rounded-2xl bg-amber-100 border-2 border-amber-600 text-amber-700 mx-auto flex items-center justify-center mb-2 shadow-[2px_2px_0px_0px_#b45309]">
                   <Award className="w-8 h-8" />
                 </div>
-                <p className="text-sm font-semibold text-slate-300">
-                  Pasangan Calon No. {candidate.ballotNumber}
-                </p>
-                <p className="text-xs text-slate-500 mt-0.5">{chairName}</p>
+                <span className="text-xs font-black text-slate-600">Paslon No. Urut #{candidate.ballotNumber}</span>
               </div>
             )}
-            <div className="absolute top-3 left-3 px-3 py-1 bg-navy-950/80 backdrop-blur-md rounded-full text-xs font-bold text-indigo-300 border border-indigo-500/30">
-              Kandidat Resmi PEMIRA
+          </div>
+
+          {/* Profil Pasangan */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="p-4 rounded-2xl bg-slate-50 border-2 border-slate-300">
+              <span className="text-[10px] font-black text-[#0c7a87] uppercase tracking-wider block">Calon Ketua</span>
+              <div className="text-base font-black text-[#173059] mt-0.5">{candidate.leaderName}</div>
             </div>
+            {candidate.viceName && (
+              <div className="p-4 rounded-2xl bg-slate-50 border-2 border-slate-300">
+                <span className="text-[10px] font-black text-[#0c7a87] uppercase tracking-wider block">Calon Wakil Ketua</span>
+                <div className="text-base font-black text-[#173059] mt-0.5">{candidate.viceName}</div>
+              </div>
+            )}
           </div>
 
           {/* Visi */}
           {candidate.vision && (
-            <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
-              <div className="flex items-center gap-2 text-sm font-bold text-indigo-400 mb-2">
-                <Target className="w-4 h-4" />
-                <span>VISI</span>
+            <div className="p-5 rounded-2xl bg-amber-50 border-2 border-amber-400 shadow-[2px_2px_0px_0px_#d97706]">
+              <div className="flex items-center gap-2 text-xs font-black text-amber-900 uppercase tracking-wider mb-2">
+                <Target className="w-4 h-4 text-amber-700" />
+                <span>Visi Kepemimpinan</span>
               </div>
-              <p className="text-sm text-slate-300 leading-relaxed whitespace-pre-line">
-                {candidate.vision}
+              <p className="text-sm font-semibold text-slate-800 leading-relaxed italic">
+                "{candidate.vision}"
               </p>
             </div>
           )}
 
           {/* Misi */}
           {candidate.mission && (
-            <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
-              <div className="flex items-center gap-2 text-sm font-bold text-indigo-400 mb-2">
-                <BookOpen className="w-4 h-4" />
-                <span>MISI</span>
+            <div className="p-5 rounded-2xl bg-teal-50 border-2 border-teal-400 shadow-[2px_2px_0px_0px_#0d9488]">
+              <div className="flex items-center gap-2 text-xs font-black text-teal-900 uppercase tracking-wider mb-2">
+                <BookOpen className="w-4 h-4 text-teal-700" />
+                <span>Program Kerja & Misi Strategis</span>
               </div>
-              <p className="text-sm text-slate-300 leading-relaxed whitespace-pre-line">
+              <div className="text-xs sm:text-sm font-medium text-slate-800 whitespace-pre-line leading-relaxed">
                 {candidate.mission}
-              </p>
-            </div>
-          )}
-
-          {/* Program Kerja */}
-          {candidate.workPrograms && (
-            <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
-              <div className="flex items-center gap-2 text-sm font-bold text-indigo-400 mb-2">
-                <Award className="w-4 h-4" />
-                <span>PROGRAM KERJA UNGGULAN</span>
               </div>
-              <p className="text-sm text-slate-300 leading-relaxed whitespace-pre-line">
-                {candidate.workPrograms}
-              </p>
             </div>
           )}
         </div>
 
-        {/* Footer Actions */}
-        <div className="p-5 border-t border-slate-800 flex items-center justify-end gap-3 bg-slate-900/50">
+        {/* Modal Footer */}
+        <div className="p-4 border-t-2 border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
           <button
             onClick={onClose}
-            className="px-5 py-2.5 text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800 rounded-xl transition-colors"
+            className="px-5 py-2.5 rounded-xl border-2 border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-200"
           >
             Tutup
           </button>
@@ -124,14 +119,14 @@ export const CandidateModal: React.FC<CandidateModalProps> = ({
               onSelect(candidate.id);
               onClose();
             }}
-            className={`px-6 py-2.5 text-sm font-bold rounded-xl transition-all flex items-center gap-2 ${
+            className={`px-6 py-2.5 rounded-xl font-black text-xs border-2 border-[#1e293b] shadow-[2px_2px_0px_0px_#1e293b] flex items-center gap-2 active:translate-x-0.5 active:translate-y-0.5 ${
               isSelected
-                ? 'bg-emerald-600 text-white shadow-glow-emerald hover:bg-emerald-500'
-                : 'bg-indigo-600 text-white shadow-glow hover:bg-indigo-500'
+                ? 'bg-emerald-600 text-white'
+                : 'bg-[#173059] hover:bg-[#1f3f73] text-white'
             }`}
           >
             <Check className="w-4 h-4" />
-            <span>{isSelected ? 'Pilihan Terpilih' : 'Pilih Paslon Ini'}</span>
+            <span>{isSelected ? '✓ Terpilih Sebagai Pilihan' : 'Pilih Paslon Ini'}</span>
           </button>
         </div>
       </div>

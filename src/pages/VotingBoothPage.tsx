@@ -22,7 +22,7 @@ interface VotingBoothPageProps {
 }
 
 export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal }) => {
-  const { voter, token, isLoading: authLoading, refreshVoter } = useAuth();
+  const { voter, token, isLoading: authLoading } = useAuth();
   const navigate = useNavigate();
 
   const [chairs, setChairs] = useState<Chair[]>([]);
@@ -101,47 +101,48 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
         origin: { y: 0.6 },
       });
 
-      // Simpan receipt di localStorage untuk halaman receipt
+      // Simpan receipt di localStorage untuk dicetak di halaman receipt
       localStorage.setItem('pemira_last_receipt', res.receiptToken);
-      localStorage.setItem('pemira_receipt_timestamp', res.timestamp);
+      localStorage.setItem('pemira_receipt_timestamp', new Date().toISOString());
 
-      await refreshVoter();
+      // Redirect ke receipt
       setIsReviewOpen(false);
       navigate('/receipt');
     } catch (err: any) {
-      alert(`Gagal mengirim suara: ${err.message}`);
+      alert(err.message || 'Gagal mengirim suara');
     } finally {
       setIsSubmitting(false);
     }
   };
 
   // 1. Loading State
-  if (authLoading || loading) {
+  if (authLoading || (token && loading)) {
     return (
-      <div className="min-h-[70vh] flex flex-col items-center justify-center">
-        <div className="w-12 h-12 rounded-2xl border-4 border-indigo-500 border-t-transparent animate-spin mb-4" />
-        <p className="text-sm font-semibold text-slate-400">Menghubungkan ke Bilik Suara Digital...</p>
+      <div className="min-h-[60vh] flex flex-col items-center justify-center p-4 text-[#173059]">
+        <div className="w-12 h-12 border-4 border-slate-300 border-t-[#0c7a87] rounded-full animate-spin mb-4" />
+        <p className="text-sm font-bold">Mempersiapkan Bilik Suara...</p>
       </div>
     );
   }
 
-  // 2. Unauthenticated State (Login Card)
+  // 2. Unauthenticated State
   if (!voter) {
     return (
-      <div className="max-w-xl mx-auto px-4 py-16 text-center">
-        <div className="glass-panel p-8 sm:p-10 rounded-3xl border border-indigo-500/30 shadow-2xl">
-          <div className="w-16 h-16 rounded-3xl bg-indigo-600/20 border border-indigo-500/40 text-indigo-400 mx-auto flex items-center justify-center mb-6 shadow-glow">
-            <Vote className="w-8 h-8" />
+      <div className="max-w-md mx-auto px-4 py-16 text-center text-[#173059]">
+        <div className="bg-white p-8 sm:p-10 rounded-3xl border-4 border-[#1e293b] shadow-[6px_6px_0px_0px_#1e293b]">
+          <div className="w-16 h-16 rounded-2xl bg-[#173059] border-2 border-[#1e293b] text-white mx-auto flex items-center justify-center mb-6 shadow-[3px_3px_0px_0px_#000]">
+            <Vote className="w-8 h-8 text-amber-300" />
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white">Bilik Suara Terproteksi</h2>
-          <p className="mt-3 text-sm text-slate-400 leading-relaxed">
-            Hanya mahasiswa aktif yang terdaftar di Daftar Pemilih Tetap (DPT) yang berhak menggunakan hak suara.
+          <span className="stamp-rubber text-[10px] mb-2">OTORISASI PEMILIH</span>
+          <h2 className="text-2xl font-black text-[#173059] mt-2">Masuk ke Bilik Suara</h2>
+          <p className="mt-2 text-xs sm:text-sm text-slate-600 font-medium">
+            Gunakan akun Google SSO resmi kampus untuk memverifikasi hak suara Anda pada DPT PEMIRA 2026.
           </p>
 
           <div className="mt-8 space-y-3">
             <a
-              href={api.getGoogleLoginUrl()}
-              className="w-full py-3.5 px-6 rounded-2xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-sm transition-all flex items-center justify-center gap-3 shadow-lg"
+              href={`${import.meta.env.VITE_BACKEND_API_URL || 'http://localhost:8080'}/api/auth/google/login`}
+              className="w-full py-3.5 px-6 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 font-black text-sm border-2 border-[#1e293b] shadow-[3px_3px_0px_0px_#1e293b] transition-all flex items-center justify-center gap-3 active:translate-x-0.5 active:translate-y-0.5"
             >
               <svg className="w-5 h-5" viewBox="0 0 24 24">
                 <path
@@ -166,15 +167,15 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
 
             <button
               onClick={onOpenDevModal}
-              className="w-full py-3.5 px-6 rounded-2xl glass-card text-indigo-300 hover:text-white hover:bg-slate-800 font-semibold text-sm transition-all flex items-center justify-center gap-2"
+              className="w-full py-3.5 px-6 rounded-2xl bg-[#0c7a87] hover:bg-[#095f69] text-white font-black text-sm border-2 border-[#1e293b] shadow-[3px_3px_0px_0px_#1e293b] transition-all flex items-center justify-center gap-2 active:translate-x-0.5 active:translate-y-0.5"
             >
-              <Sparkles className="w-4 h-4 text-indigo-400" />
+              <Sparkles className="w-4 h-4 text-amber-300" />
               <span>Simulasi Uji Coba Akun (Dev Mode)</span>
             </button>
           </div>
 
-          <div className="mt-6 pt-6 border-t border-slate-800 text-[11px] text-slate-500 flex items-center justify-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+          <div className="mt-6 pt-6 border-t-2 border-slate-200 text-[11px] text-slate-500 font-semibold flex items-center justify-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-emerald-600" />
             <span>Dilindungi Single Session & Dynamic State CSRF Protection</span>
           </div>
         </div>
@@ -185,30 +186,28 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
   // 3. Already Voted State
   if (voter.hasVoted) {
     return (
-      <div className="max-w-xl mx-auto px-4 py-16 text-center">
-        <div className="glass-panel p-8 sm:p-10 rounded-3xl border border-emerald-500/30 shadow-2xl">
-          <div className="w-16 h-16 rounded-3xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 mx-auto flex items-center justify-center mb-6 shadow-glow-emerald">
+      <div className="max-w-xl mx-auto px-4 py-16 text-center text-[#173059]">
+        <div className="bg-white p-8 sm:p-10 rounded-3xl border-4 border-[#1e293b] shadow-[6px_6px_0px_0px_#1e293b]">
+          <div className="w-16 h-16 rounded-3xl bg-emerald-100 border-2 border-emerald-600 text-emerald-700 mx-auto flex items-center justify-center mb-4 shadow-[3px_3px_0px_0px_#047857]">
             <CheckCircle className="w-8 h-8" />
           </div>
-          <span className="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-bold uppercase tracking-wider">
-            Hak Suara Telah Digunakan
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-3">Terima Kasih, {voter.fullName}!</h2>
-          <p className="mt-3 text-sm text-slate-400 leading-relaxed">
-            Anda telah berhasil menyalurkan aspirasi Anda pada PEMIRA 2026. Suara Anda telah aman tersimpan di dalam kotak suara anonim.
+          <span className="stamp-rubber text-[10px]">SUDAH COBLOS</span>
+          <h2 className="text-2xl sm:text-3xl font-black text-[#173059] mt-3">Terima Kasih, {voter.fullName}!</h2>
+          <p className="mt-2 text-sm text-slate-600 font-medium leading-relaxed">
+            Anda telah berhasil menyalurkan hak suara Anda pada PEMIRA 2026. Suara Anda telah aman tersimpan di dalam kotak suara anonim.
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <button
               onClick={() => navigate('/receipt')}
-              className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-glow transition-all flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-[#173059] hover:bg-[#1f3f73] text-white font-black text-sm border-2 border-[#1e293b] shadow-[3px_3px_0px_0px_#1e293b] transition-all flex items-center justify-center gap-2 active:translate-x-0.5 active:translate-y-0.5"
             >
               <FileText className="w-4 h-4" />
               <span>Lihat Tanda Terima Digital</span>
             </button>
             <button
               onClick={() => navigate('/verify-receipt')}
-              className="w-full sm:w-auto px-6 py-3.5 rounded-2xl glass-card text-slate-300 hover:text-white font-semibold text-sm transition-all"
+              className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-[#0c7a87] font-black text-sm border-2 border-[#1e293b] shadow-[3px_3px_0px_0px_#1e293b] transition-all active:translate-x-0.5 active:translate-y-0.5"
             >
               Cek Keabsahan Token
             </button>
@@ -221,11 +220,11 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
   // 4. Error State
   if (error || chairs.length === 0) {
     return (
-      <div className="max-w-md mx-auto px-4 py-16 text-center">
-        <div className="glass-panel p-8 rounded-3xl border border-rose-500/30">
-          <AlertCircle className="w-12 h-12 text-rose-400 mx-auto mb-4" />
-          <h3 className="text-lg font-bold text-white">Tidak Ada Kategori Pemilihan</h3>
-          <p className="text-xs text-slate-400 mt-2">{error || 'Data kursi pemilihan belum tersedia untuk jurusan Anda.'}</p>
+      <div className="max-w-md mx-auto px-4 py-16 text-center text-[#173059]">
+        <div className="bg-white p-8 rounded-3xl border-4 border-rose-600 shadow-[6px_6px_0px_0px_#b91c1c]">
+          <AlertCircle className="w-12 h-12 text-rose-600 mx-auto mb-4" />
+          <h3 className="text-lg font-black text-rose-800">Tidak Ada Kategori Pemilihan</h3>
+          <p className="text-xs text-slate-600 mt-2 font-medium">{error || 'Data kursi pemilihan belum tersedia untuk jurusan Anda.'}</p>
         </div>
       </div>
     );
@@ -233,22 +232,23 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
 
   // 5. Active Voting Booth Experience
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-32">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-32 text-[#173059]">
+      
       {/* Voter Profile Banner */}
-      <div className="glass-card p-4 sm:p-5 rounded-2xl mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-slate-800">
+      <div className="bg-white p-4 sm:p-5 rounded-2xl mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-3 border-[#1e293b] shadow-[4px_4px_0px_0px_#1e293b]">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-            <h1 className="text-lg sm:text-xl font-bold text-white">Bilik Suara Resmi PEMIRA 2026</h1>
+            <span className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse border border-emerald-700" />
+            <h1 className="text-lg sm:text-xl font-black text-[#173059]">Bilik Suara Resmi PEMIRA 2026</h1>
           </div>
-          <p className="text-xs text-slate-400 mt-0.5">
-            Pemilih: <strong className="text-slate-200">{voter.fullName}</strong> ({voter.nim}) • Jurusan:{' '}
-            <strong className="text-indigo-400">{voter.major}</strong>
+          <p className="text-xs text-slate-600 mt-1 font-medium">
+            Pemilih: <strong className="text-[#173059] font-black">{voter.fullName}</strong> ({voter.nim}) • Jurusan:{' '}
+            <strong className="text-[#0c7a87] font-black">{voter.major}</strong>
           </p>
         </div>
-        <div className="px-3 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-xs font-semibold text-indigo-300 flex items-center gap-1.5">
-          <ShieldCheck className="w-4 h-4 text-emerald-400" />
-          <span>Zero-Linkability Active</span>
+        <div className="px-3.5 py-1.5 rounded-xl bg-teal-50 border-2 border-[#0c7a87] text-xs font-black text-[#0c7a87] flex items-center gap-1.5 shadow-[1px_1px_0px_0px_#0c7a87]">
+          <ShieldCheck className="w-4 h-4 text-emerald-600" />
+          <span>Zero-Linkability Guard Aktif</span>
         </div>
       </div>
 
@@ -262,19 +262,19 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
             <button
               key={chair.id}
               onClick={() => setActiveChairId(chair.id)}
-              className={`px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm whitespace-nowrap transition-all flex items-center gap-2 border ${
+              className={`px-5 py-3 rounded-2xl font-black text-xs sm:text-sm whitespace-nowrap transition-all flex items-center gap-2 border-2 ${
                 isActive
-                  ? 'bg-indigo-600 text-white border-indigo-500 shadow-glow'
-                  : 'glass-card text-slate-400 hover:text-white border-slate-800'
+                  ? 'bg-[#173059] text-white border-[#1e293b] shadow-[3px_3px_0px_0px_#1e293b]'
+                  : 'bg-white text-slate-700 hover:text-black border-slate-400 shadow-[2px_2px_0px_0px_#94a3b8]'
               }`}
             >
               <span>{chair.name}</span>
               {isSelected ? (
-                <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">
+                <span className="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold shadow-sm">
                   ✓
                 </span>
               ) : (
-                <span className="w-2 h-2 rounded-full bg-slate-600" />
+                <span className="w-2.5 h-2.5 rounded-full bg-slate-400" />
               )}
             </button>
           );
@@ -286,12 +286,12 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
         <div>
           <div className="mb-6 flex items-center justify-between">
             <div>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-white">{activeChair.name}</h2>
-              <p className="text-xs text-slate-400 mt-1">Pilih 1 pasangan calon untuk kategori ini.</p>
+              <h2 className="text-xl sm:text-2xl font-black text-[#173059]">{activeChair.name}</h2>
+              <p className="text-xs text-slate-600 font-medium mt-1">Pilih 1 pasangan calon untuk kategori ini.</p>
             </div>
             {selections[activeChair.id] && (
-              <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
-                ✓ Sudah Dipilih
+              <span className="px-3 py-1 rounded-full bg-emerald-100 border-2 border-emerald-500 text-emerald-800 text-xs font-black">
+                ✓ Pilihan Tersimpan
               </span>
             )}
           </div>
@@ -304,49 +304,49 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
                 return (
                   <div
                     key={cand.id}
-                    className={`relative rounded-3xl p-6 transition-all duration-300 flex flex-col justify-between border ${
+                    className={`relative rounded-3xl p-6 transition-all duration-200 flex flex-col justify-between border-3 ${
                       isSelected
-                        ? 'bg-slate-900 border-indigo-500 shadow-glow'
-                        : 'glass-card border-slate-800 hover:border-slate-700'
+                        ? 'bg-amber-50 border-[#1e293b] shadow-[6px_6px_0px_0px_#1e293b] ring-2 ring-amber-400'
+                        : 'bg-white border-[#1e293b] shadow-[4px_4px_0px_0px_#1e293b] hover:-translate-y-1'
                     }`}
                   >
                     {/* Ballot Number Badge */}
                     <div className="flex items-center justify-between mb-4">
-                      <div className="w-12 h-12 rounded-2xl bg-indigo-600 text-white font-extrabold text-xl flex items-center justify-center shadow-glow">
+                      <div className="w-12 h-12 rounded-2xl bg-[#173059] text-white font-black text-xl flex items-center justify-center border-2 border-[#1e293b] shadow-[2px_2px_0px_0px_#1e293b]">
                         #{cand.ballotNumber}
                       </div>
                       {isSelected && (
-                        <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold flex items-center gap-1">
-                          <CheckCircle className="w-3.5 h-3.5" />
+                        <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border-2 border-emerald-600 text-xs font-black flex items-center gap-1 shadow-sm">
+                          <CheckCircle className="w-3.5 h-3.5 text-emerald-700" />
                           Pilihan Anda
                         </span>
                       )}
                     </div>
 
                     {/* Image / Placeholder */}
-                    <div className="h-44 rounded-2xl overflow-hidden bg-slate-900/90 border border-slate-800 flex items-center justify-center mb-4">
+                    <div className="h-44 rounded-2xl overflow-hidden bg-slate-100 border-2 border-slate-700 flex items-center justify-center mb-4">
                       {cand.imageUrl ? (
                         <img src={cand.imageUrl} alt={cand.leaderName} className="w-full h-full object-cover" />
                       ) : (
                         <div className="text-center p-4">
-                          <Award className="w-10 h-10 text-indigo-400 mx-auto mb-2 opacity-60" />
-                          <span className="text-xs font-semibold text-slate-400">Paslon No. {cand.ballotNumber}</span>
+                          <Award className="w-10 h-10 text-slate-500 mx-auto mb-2 opacity-70" />
+                          <span className="text-xs font-bold text-slate-600">Paslon No. {cand.ballotNumber}</span>
                         </div>
                       )}
                     </div>
 
                     {/* Candidate Names */}
                     <div className="mb-6">
-                      <h3 className="text-lg font-bold text-white leading-snug">
+                      <h3 className="text-lg font-black text-[#173059] leading-snug">
                         {cand.leaderName}
                         {cand.viceName && (
-                          <span className="block text-sm font-semibold text-slate-300 mt-0.5">
+                          <span className="block text-sm font-bold text-slate-600 mt-0.5">
                             & {cand.viceName}
                           </span>
                         )}
                       </h3>
                       {cand.vision && (
-                        <p className="mt-2 text-xs text-slate-400 line-clamp-2 italic">"{cand.vision}"</p>
+                        <p className="mt-2 text-xs text-slate-600 line-clamp-2 italic font-medium">"{cand.vision}"</p>
                       )}
                     </div>
 
@@ -357,7 +357,7 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
                           setModalCandidate(cand);
                           setModalChairName(activeChair.name);
                         }}
-                        className="py-2.5 px-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition-colors flex items-center justify-center gap-1"
+                        className="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold border-2 border-slate-400 transition-colors flex items-center justify-center gap-1 shadow-[1px_1px_0px_0px_#000]"
                       >
                         <FileText className="w-3.5 h-3.5" />
                         <span>Visi Misi</span>
@@ -365,20 +365,20 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
 
                       <button
                         onClick={() => handleSelectCandidate(activeChair.id, cand.id)}
-                        className={`py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1 ${
+                        className={`py-2.5 px-3 rounded-xl text-xs font-black border-2 border-[#1e293b] transition-all flex items-center justify-center gap-1 shadow-[2px_2px_0px_0px_#1e293b] active:translate-x-0.5 active:translate-y-0.5 ${
                           isSelected
-                            ? 'bg-emerald-600 text-white shadow-glow-emerald'
-                            : 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-glow'
+                            ? 'bg-emerald-600 text-white'
+                            : 'bg-[#173059] hover:bg-[#1f3f73] text-white'
                         }`}
                       >
-                        <span>{isSelected ? 'Terpilih' : 'Pilih'}</span>
+                        <span>{isSelected ? '✓ Terpilih' : 'Coblos'}</span>
                       </button>
                     </div>
                   </div>
                 );
               })
             ) : (
-              <div className="col-span-full text-center py-12 glass-card rounded-3xl text-slate-400 text-sm">
+              <div className="col-span-full text-center py-12 bg-white rounded-3xl border-3 border-slate-400 text-slate-500 font-bold text-sm">
                 Belum ada calon yang didaftarkan untuk kategori ini.
               </div>
             )}
@@ -387,18 +387,18 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
       )}
 
       {/* Floating Bottom Sticky Bar */}
-      <div className="fixed bottom-0 left-0 right-0 z-30 glass-panel border-t border-slate-800 p-4">
+      <div className="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t-4 border-[#1e293b] p-4 shadow-[0_-4px_12px_rgba(0,0,0,0.08)]">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-600/20 border border-indigo-500/30 text-indigo-400 flex items-center justify-center font-bold text-sm">
+            <div className="w-11 h-11 rounded-xl bg-amber-100 border-2 border-[#1e293b] text-[#173059] flex items-center justify-center font-black text-sm shadow-[2px_2px_0px_0px_#1e293b]">
               {selectedCount}/{totalChairs}
             </div>
             <div>
-              <div className="text-sm font-bold text-white">
-                {allSelected ? 'Seluruh Kategori Selesai Dipilih' : `${selectedCount} dari ${totalChairs} Kursi Dipilih`}
+              <div className="text-sm font-black text-[#173059]">
+                {allSelected ? 'Seluruh Kursi Selesai Dipilih!' : `${selectedCount} dari ${totalChairs} Kursi Dipilih`}
               </div>
-              <div className="text-xs text-slate-400">
-                {allSelected ? 'Anda siap melakukan verifikasi & pengiriman suara.' : 'Lengkapi pilihan pada seluruh tab kategori.'}
+              <div className="text-xs text-slate-600 font-medium">
+                {allSelected ? 'Anda siap melakukan verifikasi & submit ke kotak suara.' : 'Lengkapi pilihan pada seluruh tab kategori.'}
               </div>
             </div>
           </div>
@@ -406,7 +406,7 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
           <button
             disabled={!allSelected}
             onClick={() => setIsReviewOpen(true)}
-            className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-extrabold text-sm shadow-glow-emerald transition-all flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-black text-sm border-2 border-[#1e293b] shadow-[3px_3px_0px_0px_#1e293b] transition-all flex items-center justify-center gap-2 active:translate-x-0.5 active:translate-y-0.5"
           >
             <span>Konfirmasi & Kirim Suara</span>
             <ArrowRight className="w-4 h-4" />

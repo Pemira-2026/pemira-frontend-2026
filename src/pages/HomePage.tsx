@@ -1,7 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Vote, Shield, KeyRound, Sparkles, ArrowRight, CheckCircle, Clock } from 'lucide-react';
+import { 
+  Vote, 
+  Shield, 
+  KeyRound, 
+  Sparkles, 
+  ArrowRight, 
+  CheckCircle, 
+  Clock, 
+  Lock, 
+  FileCheck, 
+  ChevronRight
+} from 'lucide-react';
+import { RecruitmentBoardDemo } from '../components/RecruitmentBoardDemo';
 
 interface HomePageProps {
   onOpenDevModal?: () => void;
@@ -24,179 +36,255 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenDevModal }) => {
   }, []);
 
   return (
-    <div className="relative overflow-hidden pb-16">
-      {/* Background Decorative Gradients */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-b from-indigo-600/15 via-indigo-900/5 to-transparent blur-3xl pointer-events-none -z-10" />
+    <div className="relative overflow-hidden pb-20 text-[#212e5d]">
+      
+      {/* Top Decorative Stripe (#212e5d) */}
+      <div className="bg-[#212e5d] h-2.5 w-full border-b-2 border-[#232f64]" />
 
       {/* Hero Section */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 text-center">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold mb-6 animate-pulse">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>PEMIRA DIGITAL KAMPUS 2026 RESMI BERLANGSUNG</span>
-        </div>
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 text-center">
 
-        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
+        <h1 className="font-anton text-4xl sm:text-6xl tracking-wide text-[#212e5d] leading-tight uppercase">
           Gunakan Hak Suaramu. <br />
-          <span className="bg-gradient-to-r from-indigo-400 via-indigo-300 to-teal-300 bg-clip-text text-transparent">
-            Aman, Rahasia & Terverifikasi Kriptografis.
+          <span className="relative inline-block mt-2">
+            <span className="relative z-10 text-[#00828a]">Aman, Rahasia & Terverifikasi</span>
+            <span className="absolute bottom-2 left-0 w-full h-4 bg-[#dca92b] -z-0 rounded-sm rotate-[-0.5deg]"></span>
           </span>
         </h1>
 
-        <p className="mt-6 text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
-          Sistem e-voting generasi baru berstandar <strong className="text-slate-200">Zero-Linkability</strong>.
-          Pilihan Anda dijamin 100% anonim dan tidak dapat dilacak oleh siapa pun, termasuk administrator sistem.
+        <p className="mt-5 text-base sm:text-lg text-[#57607e] max-w-2xl mx-auto font-semibold leading-relaxed">
+          Sistem e-voting generasi baru berstandar <strong className="text-[#212e5d] underline decoration-[#dca92b] decoration-4">Zero-Linkability</strong>.
+          Pilihan Anda dijamin 100% anonim dan tidak dapat dilacak oleh siapa pun.
         </p>
 
-        {/* Live Countdown Card */}
-        <div className="mt-10 max-w-md mx-auto glass-card rounded-2xl p-4 border border-indigo-500/20 shadow-glow">
-          <div className="flex items-center justify-center gap-1.5 text-xs font-bold text-indigo-400 uppercase tracking-wider mb-2">
-            <Clock className="w-4 h-4" />
-            <span>Sisa Waktu Pemilihan Hari Ini</span>
+        {/* ================= THE MONOPOLY BOARD COMPONENT ================= */}
+        <div className="mt-8">
+          <RecruitmentBoardDemo />
+        </div>
+
+        {/* Live Countdown Card (Game Turn Timer) */}
+        <div className="mt-8 max-w-md mx-auto bg-white rounded-2xl p-5 border-3 border-[#212e5d] shadow-[4px_4px_0px_0px_#212e5d]">
+          <div className="flex items-center justify-center gap-2 text-xs font-black text-[#212e5d] uppercase tracking-wider mb-2">
+            <Clock className="w-4 h-4 text-[#9f5550]" />
+            <span className="font-bebas text-sm tracking-wider">SISA WAKTU PEMILIHAN HARI INI</span>
           </div>
-          <div className="flex items-center justify-center gap-4 text-white">
-            <div className="flex flex-col items-center">
-              <span className="text-2xl sm:text-3xl font-extrabold font-mono text-indigo-300">
+          
+          <div className="flex items-center justify-center gap-3">
+            <div className="flex flex-col items-center bg-[#efefef] px-3 py-2 rounded-xl border-2 border-[#c8d1d9] min-w-[70px]">
+              <span className="text-2xl sm:text-3xl font-black font-mono text-[#212e5d]">
                 {String(timeLeft.hours).padStart(2, '0')}
               </span>
-              <span className="text-[10px] text-slate-400 uppercase">Jam</span>
+              <span className="text-[10px] text-[#57607e] font-bold uppercase">Jam</span>
             </div>
-            <span className="text-2xl font-mono text-slate-600">:</span>
-            <div className="flex flex-col items-center">
-              <span className="text-2xl sm:text-3xl font-extrabold font-mono text-indigo-300">
+            <span className="text-2xl font-black text-[#c8d1d9]">:</span>
+            <div className="flex flex-col items-center bg-[#efefef] px-3 py-2 rounded-xl border-2 border-[#c8d1d9] min-w-[70px]">
+              <span className="text-2xl sm:text-3xl font-black font-mono text-[#212e5d]">
                 {String(timeLeft.minutes).padStart(2, '0')}
               </span>
-              <span className="text-[10px] text-slate-400 uppercase">Menit</span>
+              <span className="text-[10px] text-[#57607e] font-bold uppercase">Menit</span>
             </div>
-            <span className="text-2xl font-mono text-slate-600">:</span>
-            <div className="flex flex-col items-center">
-              <span className="text-2xl sm:text-3xl font-extrabold font-mono text-indigo-300">
+            <span className="text-2xl font-black text-[#c8d1d9]">:</span>
+            <div className="flex flex-col items-center bg-[#efefef] px-3 py-2 rounded-xl border-2 border-[#c8d1d9] min-w-[70px]">
+              <span className="text-2xl sm:text-3xl font-black font-mono text-[#9f5550]">
                 {String(timeLeft.seconds).padStart(2, '0')}
               </span>
-              <span className="text-[10px] text-slate-400 uppercase">Detik</span>
+              <span className="text-[10px] text-[#57607e] font-bold uppercase">Detik</span>
             </div>
           </div>
         </div>
 
-        {/* CTA Buttons */}
+        {/* Big Action Buttons */}
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
             to="/booth"
-            className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-base shadow-glow transition-all flex items-center justify-center gap-2 group"
+            className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-[#212e5d] hover:bg-[#232f64] text-white font-bebas text-lg tracking-wider border-3 border-[#212e5d] shadow-[4px_4px_0px_0px_#212e5d] transition-all flex items-center justify-center gap-2 group active:translate-x-0.5 active:translate-y-0.5"
           >
-            <Vote className="w-5 h-5" />
-            <span>{voter?.hasVoted ? 'Lihat Bukti Coblos' : 'Masuk ke Bilik Suara'}</span>
+            <Vote className="w-5 h-5 text-[#dca92b]" />
+            <span>{voter?.hasVoted ? 'LIHAT BUKTI COBLOS' : 'MASUK KE BILIK SUARA'}</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>
 
           {onOpenDevModal && !voter && (
             <button
               onClick={onOpenDevModal}
-              className="w-full sm:w-auto px-6 py-4 rounded-2xl glass-card text-indigo-300 hover:text-white hover:bg-slate-800 font-semibold text-sm transition-all flex items-center justify-center gap-2"
+              className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white hover:bg-slate-50 text-[#212e5d] font-bebas text-base tracking-wider border-2 border-[#212e5d] shadow-[3px_3px_0px_0px_#212e5d] transition-all flex items-center justify-center gap-2 active:translate-x-0.5 active:translate-y-0.5"
             >
-              <Sparkles className="w-4 h-4 text-indigo-400" />
-              <span>Coba Simulasi Akun (Dev)</span>
+              <Sparkles className="w-4 h-4 text-[#dca92b]" />
+              <span>COBA SIMULASI AKUN (DEV)</span>
             </button>
           )}
 
           <Link
             to="/verify-receipt"
-            className="w-full sm:w-auto px-6 py-4 rounded-2xl glass-card text-slate-300 hover:text-white hover:bg-slate-800 font-semibold text-sm transition-all flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white hover:bg-slate-50 text-[#00828a] font-bebas text-base tracking-wider border-2 border-[#212e5d] shadow-[3px_3px_0px_0px_#212e5d] transition-all flex items-center justify-center gap-2 active:translate-x-0.5 active:translate-y-0.5"
           >
-            <Shield className="w-4 h-4 text-emerald-400" />
-            <span>Cek Validitas Bukti Suara</span>
+            <Shield className="w-4 h-4 text-[#00828a]" />
+            <span>CEK VALIDITAS BUKTI SUARA</span>
           </Link>
         </div>
       </section>
 
-      {/* 3 Pillars of Security & Luber Jurdil */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-24">
-        <div className="text-center mb-12">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white">Prinsip Asas Luber & Jurdil Digital</h2>
-          <p className="mt-2 text-sm text-slate-400">Teknologi kriptografi yang menjamin transparansi tanpa mengorbankan privasi</p>
+      {/* ================= 3 GOLDEN RULES (BOARD CARDS) ================= */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-20">
+        <div className="text-center mb-10">
+          <div className="inline-block bg-[#dca92b] text-[#212e5d] font-bebas text-sm px-3 py-0.5 rounded border-2 border-[#212e5d] shadow-[2px_2px_0px_0px_#212e5d] mb-2 uppercase tracking-wider">
+            Standar Integritas
+          </div>
+          <h2 className="font-anton text-3xl sm:text-4xl text-[#212e5d] uppercase tracking-wide">3 Aturan Emas Papan Pemilihan</h2>
+          <p className="mt-1 text-sm text-[#57607e] font-semibold">Prinsip kriptografi yang menjamin asas LUBER & JURDIL terlaksana tanpa cela</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="glass-card glass-card-hover p-6 rounded-3xl">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center mb-4">
-              <KeyRound className="w-6 h-6" />
+          {/* Card 1 */}
+          <div className="bg-white rounded-2xl border-3 border-[#212e5d] shadow-[4px_4px_0px_0px_#212e5d] overflow-hidden flex flex-col transition-transform hover:-translate-y-1">
+            <div className="bg-[#00828a] text-white p-3 border-b-2 border-[#212e5d] font-bebas text-sm tracking-wider uppercase flex items-center justify-between">
+              <span>KARTU PERLINDUNGAN #01</span>
+              <KeyRound className="w-4 h-4 text-[#dca92b]" />
             </div>
-            <h3 className="text-lg font-bold text-white">Zero-Linkability Mutlak</h3>
-            <p className="mt-2 text-sm text-slate-400 leading-relaxed">
-              Tabel pemilih dan kotak suara dipisah total tanpa relasi Foreign Key. Pilihan paslon Anda tidak dapat dihubungkan ke identitas Anda oleh siapa pun.
-            </p>
+            <div className="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 className="text-lg font-black text-[#212e5d]">Zero-Linkability Mutlak</h3>
+                <p className="mt-2 text-sm text-[#57607e] font-medium leading-relaxed">
+                  Tabel pemilih dan kotak suara dipisah total tanpa relasi Foreign Key. Pilihan paslon Anda tidak dapat dihubungkan ke identitas Anda oleh siapa pun.
+                </p>
+              </div>
+              <div className="mt-4 pt-3 border-t-2 border-dashed border-[#c8d1d9] text-xs font-bold text-[#00828a]">
+                ✓ Garansi Anonimitas 100%
+              </div>
+            </div>
           </div>
 
-          <div className="glass-card glass-card-hover p-6 rounded-3xl">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mb-4">
-              <Shield className="w-6 h-6" />
+          {/* Card 2 */}
+          <div className="bg-white rounded-2xl border-3 border-[#212e5d] shadow-[4px_4px_0px_0px_#212e5d] overflow-hidden flex flex-col transition-transform hover:-translate-y-1">
+            <div className="bg-[#212e5d] text-white p-3 border-b-2 border-[#212e5d] font-bebas text-sm tracking-wider uppercase flex items-center justify-between">
+              <span>KARTU VERIFIKASI #02</span>
+              <FileCheck className="w-4 h-4 text-emerald-400" />
             </div>
-            <h3 className="text-lg font-bold text-white">Tanda Terima Kriptografis</h3>
-            <p className="mt-2 text-sm text-slate-400 leading-relaxed">
-              Setelah mencoblos, Anda memperoleh token HMAC-SHA256 digital sebagai bukti sah bahwa hak suara Anda telah masuk ke kotak suara tanpa membuka siapa paslon pilihan Anda.
-            </p>
+            <div className="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 className="text-lg font-black text-[#212e5d]">Tanda Terima Kriptografis</h3>
+                <p className="mt-2 text-sm text-[#57607e] font-medium leading-relaxed">
+                  Setelah mencoblos, Anda memperoleh token HMAC-SHA256 digital sebagai bukti sah bahwa hak suara Anda telah masuk ke kotak suara tanpa membuka siapa paslon pilihan Anda.
+                </p>
+              </div>
+              <div className="mt-4 pt-3 border-t-2 border-dashed border-[#c8d1d9] text-xs font-bold text-emerald-700">
+                ✓ Token Digital Unik & Teruji
+              </div>
+            </div>
           </div>
 
-          <div className="glass-card glass-card-hover p-6 rounded-3xl">
-            <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center mb-4">
-              <CheckCircle className="w-6 h-6" />
+          {/* Card 3 */}
+          <div className="bg-white rounded-2xl border-3 border-[#212e5d] shadow-[4px_4px_0px_0px_#212e5d] overflow-hidden flex flex-col transition-transform hover:-translate-y-1">
+            <div className="bg-[#9f5550] text-white p-3 border-b-2 border-[#212e5d] font-bebas text-sm tracking-wider uppercase flex items-center justify-between">
+              <span>KARTU KEADILAN #03</span>
+              <Lock className="w-4 h-4 text-[#dca92b]" />
             </div>
-            <h3 className="text-lg font-bold text-white">Anti-Coblos Ganda Atomik</h3>
-            <p className="mt-2 text-sm text-slate-400 leading-relaxed">
-              Dilindungi penguncian terdistribusi Redis dan transaksi basis data atomik. Satu akun hanya diizinkan mencoblos tepat 1 kali dalam jendela pemilihan.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 4 Steps How to Vote */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-24">
-        <div className="glass-panel p-8 sm:p-10 rounded-3xl border border-slate-800">
-          <h2 className="text-xl sm:text-2xl font-bold text-white text-center mb-8">
-            Alur 4 Langkah Pencoblosan
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div className="flex gap-4">
-              <div className="w-8 h-8 rounded-xl bg-indigo-600/30 text-indigo-400 border border-indigo-500/30 font-bold flex items-center justify-center shrink-0">
-                1
-              </div>
+            <div className="p-6 flex-1 flex flex-col justify-between">
               <div>
-                <h4 className="font-bold text-white text-sm">Autentikasi SSO Kampus</h4>
-                <p className="text-xs text-slate-400 mt-1">Masuk dengan akun Google resmi mahasiswa untuk mencocokkan identitas pada DPT.</p>
+                <h3 className="text-lg font-black text-[#212e5d]">Anti-Coblos Ganda Atomik</h3>
+                <p className="mt-2 text-sm text-[#57607e] font-medium leading-relaxed">
+                  Dilindungi penguncian terdistribusi Redis dan transaksi basis data atomik. Satu akun mahasiswa hanya diizinkan mencoblos tepat 1 kali dalam jendela pemilihan.
+                </p>
               </div>
-            </div>
-
-            <div className="flex gap-4">
-              <div className="w-8 h-8 rounded-xl bg-indigo-600/30 text-indigo-400 border border-indigo-500/30 font-bold flex items-center justify-center shrink-0">
-                2
-              </div>
-              <div>
-                <h4 className="font-bold text-white text-sm">Pilih Pasangan Calon</h4>
-                <p className="text-xs text-slate-400 mt-1">Tinjau visi, misi, dan program kerja, lalu tentukan pilihan paslon untuk BEM, MPM, & HMJ.</p>
-              </div>
-            </div>
-
-            <div className="flex gap-4">
-              <div className="w-8 h-8 rounded-xl bg-indigo-600/30 text-indigo-400 border border-indigo-500/30 font-bold flex items-center justify-center shrink-0">
-                3
-              </div>
-              <div>
-                <h4 className="font-bold text-white text-sm">Verifikasi Manusia (Turnstile)</h4>
-                <p className="text-xs text-slate-400 mt-1">Selesaikan verifikasi bot untuk menjamin keamanan dari serangan skrip otomatis.</p>
-              </div>
-            </div>
-
-            <div className="flex gap-4">
-              <div className="w-8 h-8 rounded-xl bg-indigo-600/30 text-indigo-400 border border-indigo-500/30 font-bold flex items-center justify-center shrink-0">
-                4
-              </div>
-              <div>
-                <h4 className="font-bold text-white text-sm">Simpan Tanda Terima</h4>
-                <p className="text-xs text-slate-400 mt-1">Unduh atau simpan token tanda terima digital Anda sebagai bukti resmi keikutsertaan.</p>
+              <div className="mt-4 pt-3 border-t-2 border-dashed border-[#c8d1d9] text-xs font-bold text-[#9f5550]">
+                ✓ Penguncian Real-time Redis
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      {/* ================= 4 STEPS TO VOTE (TRACK TILES) ================= */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-20">
+        <div className="bg-white p-6 sm:p-10 rounded-2xl border-4 border-[#212e5d] shadow-[5px_5px_0px_0px_#212e5d]">
+          
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8 pb-4 border-b-2 border-[#c8d1d9]">
+            <div>
+              <h2 className="font-anton text-2xl sm:text-3xl text-[#212e5d] uppercase tracking-wide">
+                Peta Jalur 4 Langkah Pencoblosan
+              </h2>
+              <p className="text-xs sm:text-sm text-[#57607e] font-semibold">Ikuti urutan petak permainan dari awal hingga stempel selesai</p>
+            </div>
+            <div className="stamp-rubber">
+              LANGKAH RESMI
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            
+            {/* Step 1 */}
+            <div className="bg-[#efefef] p-4 rounded-xl border-2 border-[#c8d1d9] flex flex-col justify-between">
+              <div>
+                <div className="w-8 h-8 rounded-lg bg-[#00828a] text-white font-bebas text-base flex items-center justify-center border-2 border-[#212e5d] shadow-[1px_1px_0px_0px_#000] mb-3">
+                  01
+                </div>
+                <h4 className="font-black text-[#212e5d] text-sm">Autentikasi SSO</h4>
+                <p className="text-xs text-[#57607e] mt-1 font-medium leading-relaxed">
+                  Masuk dengan akun Google resmi mahasiswa untuk verifikasi DPT.
+                </p>
+              </div>
+              <div className="mt-3 text-[10px] font-bold text-[#00828a] flex items-center gap-1">
+                <span>Mulai Sesi</span>
+                <ChevronRight className="w-3 h-3" />
+              </div>
+            </div>
+
+            {/* Step 2 */}
+            <div className="bg-[#efefef] p-4 rounded-xl border-2 border-[#c8d1d9] flex flex-col justify-between">
+              <div>
+                <div className="w-8 h-8 rounded-lg bg-[#212e5d] text-white font-bebas text-base flex items-center justify-center border-2 border-[#212e5d] shadow-[1px_1px_0px_0px_#000] mb-3">
+                  02
+                </div>
+                <h4 className="font-black text-[#212e5d] text-sm">Pilih Paslon</h4>
+                <p className="text-xs text-[#57607e] mt-1 font-medium leading-relaxed">
+                  Tinjau visi & program kerja, lalu tentukan pilihan paslon di bilik suara.
+                </p>
+              </div>
+              <div className="mt-3 text-[10px] font-bold text-[#212e5d] flex items-center gap-1">
+                <span>Tentukan Pilihan</span>
+                <ChevronRight className="w-3 h-3" />
+              </div>
+            </div>
+
+            {/* Step 3 */}
+            <div className="bg-[#efefef] p-4 rounded-xl border-2 border-[#c8d1d9] flex flex-col justify-between">
+              <div>
+                <div className="w-8 h-8 rounded-lg bg-[#dca92b] text-[#212e5d] font-bebas text-base flex items-center justify-center border-2 border-[#212e5d] shadow-[1px_1px_0px_0px_#000] mb-3">
+                  03
+                </div>
+                <h4 className="font-black text-[#212e5d] text-sm">Verifikasi Turnstile</h4>
+                <p className="text-xs text-[#57607e] mt-1 font-medium leading-relaxed">
+                  Selesaikan proteksi bot untuk mencegah manipulasi skrip otomatis.
+                </p>
+              </div>
+              <div className="mt-3 text-[10px] font-bold text-[#dca92b] flex items-center gap-1">
+                <span>Proteksi Cloudflare</span>
+                <ChevronRight className="w-3 h-3" />
+              </div>
+            </div>
+
+            {/* Step 4 */}
+            <div className="bg-[#efefef] p-4 rounded-xl border-2 border-[#c8d1d9] flex flex-col justify-between">
+              <div>
+                <div className="w-8 h-8 rounded-lg bg-[#9f5550] text-white font-bebas text-base flex items-center justify-center border-2 border-[#212e5d] shadow-[1px_1px_0px_0px_#000] mb-3">
+                  04
+                </div>
+                <h4 className="font-black text-[#212e5d] text-sm">Simpan Bukti Coblos</h4>
+                <p className="text-xs text-[#57607e] mt-1 font-medium leading-relaxed">
+                  Dapatkan tanda terima HMAC digital sebagai bukti sah partisipasi Anda.
+                </p>
+              </div>
+              <div className="mt-3 text-[10px] font-bold text-[#9f5550] flex items-center gap-1">
+                <span>Koleksi Tanda Terima</span>
+                <CheckCircle className="w-3 h-3" />
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
     </div>
   );
 };

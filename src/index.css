@@ -1,43 +1,123 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap');
 @import "tailwindcss";
 
+:root {
+  /* Official Brand Color Palette */
+  --color-bg: #efefef;
+  --color-navy-primary: #212e5d;
+  --color-navy-rich: #232f64;
+  --color-navy-slate: #57607e;
+  --color-soft-gray: #c8d1d9;
+  --color-periwinkle: #9ca5c7;
+  --color-gold: #dca92b;
+  --color-terracotta: #9f5550;
+  --color-teal: #00828a;
+}
+
 body {
-  background-color: #05070e;
-  color: #f8fafc;
+  background-color: #efefef;
+  color: #212e5d;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
+  background-image: 
+    radial-gradient(#57607e 1px, transparent 1px), 
+    radial-gradient(#57607e 1px, #efefef 1px);
+  background-size: 26px 26px;
+  background-position: 0 0, 13px 13px;
+  background-attachment: fixed;
 }
 
+/* Brand Fonts */
+.font-bebas {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.font-anton {
+  font-family: 'Anton', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+/* Board Game Tactile Panels & Cards */
+.board-panel {
+  background: #ffffff;
+  border: 3px solid #212e5d;
+  box-shadow: 4px 4px 0px 0px #212e5d;
+  border-radius: 1.25rem;
+}
+
+.board-card {
+  background: #ffffff;
+  border: 2px solid #212e5d;
+  box-shadow: 3px 3px 0px 0px #212e5d;
+  border-radius: 0.875rem;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.board-card-hover {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.board-card-hover:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0px 0px #212e5d;
+}
+
+/* Backward compatibility classes with brand styling */
 .glass-panel {
-  background: rgba(15, 23, 42, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2px solid #212e5d;
+  box-shadow: 3px 3px 0px 0px #212e5d;
 }
 
 .glass-card {
-  background: rgba(30, 41, 59, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: #ffffff;
+  border: 2px solid #212e5d;
+  box-shadow: 3px 3px 0px 0px #212e5d;
+  border-radius: 1rem;
 }
 
 .glass-card-hover {
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .glass-card-hover:hover {
-  background: rgba(30, 41, 59, 0.85);
-  border-color: rgba(99, 102, 241, 0.4);
-  transform: translateY(-2px);
+  transform: translate(-3px, -3px);
+  box-shadow: 5px 5px 0px 0px #212e5d;
 }
 
 .shadow-glow {
-  box-shadow: 0 0 25px -5px rgba(99, 102, 241, 0.4);
+  box-shadow: 3px 3px 0px 0px #212e5d;
 }
 
 .shadow-glow-emerald {
-  box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.4);
+  box-shadow: 3px 3px 0px 0px #047857;
+}
+
+/* Terracotta Vintage Rubber Stamp */
+.stamp-rubber {
+  border: 3px dashed #9f5550;
+  color: #9f5550;
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.12em;
+  font-size: 1.1rem;
+  line-height: 1;
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  display: inline-block;
+  transform: rotate(-8deg);
+}
+
+/* Diagonal Ribbon Tape (Terracotta Palette #9f5550) */
+.tape-strip {
+  background: #9f5550;
+  color: #ffffff;
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.15em;
+  border-top: 2px solid rgba(255, 255, 255, 0.6);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.15);
 }
 
 .code-font {

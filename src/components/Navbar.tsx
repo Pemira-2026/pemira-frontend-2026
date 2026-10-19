@@ -13,46 +13,45 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDevModal }) => {
   const [profileOpen, setProfileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 glass-panel border-b border-slate-800/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        {/* Logo Brand */}
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-4 border-[#212e5d] shadow-sm">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
+        
+        {/* Logo Brand: PEMIRA IKM PNJ */}
         <Link to="/" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-indigo-500 flex items-center justify-center shadow-glow group-hover:scale-105 transition-transform">
-            <Vote className="w-5 h-5 text-white" />
+          <div className="w-11 h-11 rounded-xl bg-[#00828a] border-2 border-[#212e5d] flex items-center justify-center shadow-[2px_2px_0px_0px_#212e5d] group-hover:rotate-6 transition-transform relative">
+            <Vote className="w-6 h-6 text-white" />
+            <span className="w-2 h-2 bg-[#9f5550] rounded-full absolute -top-1 -right-1 border border-white" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-extrabold text-lg tracking-tight bg-gradient-to-r from-white via-slate-200 to-indigo-300 bg-clip-text text-transparent">
+              <span className="font-anton text-2xl tracking-wide text-[#212e5d]">
                 PEMIRA 2026
               </span>
-              <span className="px-1.5 py-0.5 text-[10px] font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 rounded">
-                E-VOTING
-              </span>
             </div>
-            <p className="text-[11px] text-slate-400 font-medium">Sistem Pemilihan Raya Digital</p>
+            <p className="text-[11px] text-[#57607e] font-bold tracking-wide">IKM POLITEKNIK NEGERI JAKARTA</p>
           </div>
         </Link>
 
         {/* Center Nav Links */}
-        <nav className="hidden md:flex items-center gap-1 text-sm font-medium">
+        <nav className="hidden md:flex items-center gap-2 text-sm font-bold">
           <Link
             to="/"
-            className="px-3.5 py-2 text-slate-300 hover:text-white hover:bg-slate-800/50 rounded-lg transition-colors"
+            className="px-4 py-2 text-[#57607e] hover:text-[#212e5d] hover:bg-slate-100 rounded-xl transition-all"
           >
-            Beranda
+            Papan Utama
           </Link>
           <Link
             to="/booth"
-            className="px-3.5 py-2 text-slate-300 hover:text-white hover:bg-slate-800/50 rounded-lg transition-colors flex items-center gap-1.5"
+            className="px-4 py-2 bg-[#efefef] hover:bg-white text-[#212e5d] border-2 border-[#212e5d] rounded-xl shadow-[2px_2px_0px_0px_#212e5d] transition-all flex items-center gap-1.5"
           >
             <span>Bilik Suara</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           </Link>
           <Link
             to="/verify-receipt"
-            className="px-3.5 py-2 text-slate-300 hover:text-white hover:bg-slate-800/50 rounded-lg transition-colors flex items-center gap-1.5"
+            className="px-4 py-2 text-[#57607e] hover:text-[#212e5d] hover:bg-slate-100 rounded-xl transition-all flex items-center gap-1.5"
           >
-            <ShieldCheck className="w-4 h-4 text-indigo-400" />
+            <ShieldCheck className="w-4 h-4 text-[#00828a]" />
             <span>Verifikasi Suara</span>
           </Link>
         </nav>
@@ -63,43 +62,43 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDevModal }) => {
             <div className="relative">
               <button
                 onClick={() => setProfileOpen(!profileOpen)}
-                className="flex items-center gap-2.5 p-1.5 pl-3 bg-slate-900/80 hover:bg-slate-800/90 border border-slate-700/60 rounded-full transition-colors"
+                className="flex items-center gap-2.5 p-1.5 pl-3.5 bg-white hover:bg-slate-50 border-2 border-[#212e5d] rounded-full shadow-[2px_2px_0px_0px_#212e5d] transition-all"
               >
                 <div className="text-right hidden sm:block">
-                  <div className="text-xs font-semibold text-white leading-tight">{voter.fullName}</div>
-                  <div className="text-[10px] text-slate-400 font-mono">{voter.nim}</div>
+                  <div className="text-xs font-black text-[#212e5d] leading-tight">{voter.fullName}</div>
+                  <div className="text-[10px] text-[#57607e] font-mono font-bold">{voter.nim}</div>
                 </div>
                 {voter.hasVoted ? (
-                  <span className="flex items-center gap-1 text-[11px] px-2 py-0.5 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full font-medium">
+                  <span className="flex items-center gap-1 text-[11px] px-2 py-0.5 bg-emerald-100 text-emerald-800 border border-emerald-400 rounded-full font-bold">
                     <CheckCircle2 className="w-3 h-3" />
                     <span className="hidden sm:inline">Sudah Coblos</span>
                   </span>
                 ) : (
-                  <span className="flex items-center gap-1 text-[11px] px-2 py-0.5 bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-full font-medium">
+                  <span className="flex items-center gap-1 text-[11px] px-2 py-0.5 bg-amber-100 text-amber-800 border border-amber-400 rounded-full font-bold">
                     <AlertCircle className="w-3 h-3" />
-                    <span className="hidden sm:inline">Belum Coblos</span>
+                    <span className="hidden sm:inline">Pion Aktif</span>
                   </span>
                 )}
-                <div className="w-8 h-8 rounded-full bg-indigo-600/30 border border-indigo-500/40 flex items-center justify-center text-indigo-300 font-bold text-xs">
+                <div className="w-8 h-8 rounded-full bg-[#212e5d] border-2 border-white flex items-center justify-center text-white font-black text-xs shadow-inner">
                   {voter.fullName.charAt(0)}
                 </div>
               </button>
 
               {/* Profile Dropdown */}
               {profileOpen && (
-                <div className="absolute right-0 mt-2 w-64 glass-panel rounded-2xl shadow-2xl p-3 border border-slate-700/80 animate-in fade-in zoom-in-95 duration-150">
-                  <div className="p-2 border-b border-slate-800">
-                    <div className="font-semibold text-sm text-white">{voter.fullName}</div>
-                    <div className="text-xs text-slate-400 font-mono">{voter.email}</div>
-                    <div className="text-[11px] text-indigo-400 mt-1">{voter.major}</div>
+                <div className="absolute right-0 mt-2 w-64 bg-white rounded-2xl shadow-[4px_4px_0px_0px_#212e5d] p-3 border-3 border-[#212e5d] animate-in fade-in zoom-in-95 duration-150 z-50">
+                  <div className="p-2 border-b-2 border-slate-200">
+                    <div className="font-extrabold text-sm text-[#212e5d]">{voter.fullName}</div>
+                    <div className="text-xs text-[#57607e] font-mono">{voter.email}</div>
+                    <div className="text-[11px] font-bold text-[#00828a] mt-1">{voter.major}</div>
                   </div>
                   <div className="pt-2 flex flex-col gap-1">
                     <Link
                       to="/booth"
                       onClick={() => setProfileOpen(false)}
-                      className="flex items-center gap-2 px-3 py-2 text-xs font-medium text-slate-200 hover:bg-slate-800 rounded-lg"
+                      className="flex items-center gap-2 px-3 py-2 text-xs font-bold text-[#212e5d] hover:bg-slate-100 rounded-lg"
                     >
-                      <Vote className="w-4 h-4 text-indigo-400" />
+                      <Vote className="w-4 h-4 text-[#00828a]" />
                       Masuk Bilik Suara
                     </Link>
                     <button
@@ -108,7 +107,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDevModal }) => {
                         setProfileOpen(false);
                         navigate('/');
                       }}
-                      className="flex items-center gap-2 px-3 py-2 text-xs font-medium text-rose-400 hover:bg-rose-500/10 rounded-lg w-full text-left"
+                      className="flex items-center gap-2 px-3 py-2 text-xs font-bold text-[#9f5550] hover:bg-rose-50 rounded-lg w-full text-left"
                     >
                       <LogOut className="w-4 h-4" />
                       Keluar Sesi
@@ -122,15 +121,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDevModal }) => {
               {onOpenDevModal && (
                 <button
                   onClick={onOpenDevModal}
-                  className="px-3 py-1.5 text-xs font-medium text-indigo-300 hover:text-white bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 rounded-lg transition-all flex items-center gap-1.5"
+                  className="px-3 py-2 text-xs font-black text-[#212e5d] hover:text-black bg-white hover:bg-slate-100 border-2 border-[#212e5d] rounded-xl shadow-[2px_2px_0px_0px_#212e5d] transition-all flex items-center gap-1.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+                  <Sparkles className="w-3.5 h-3.5 text-[#dca92b]" />
                   <span>Dev Simulasi</span>
                 </button>
               )}
               <Link
                 to="/booth"
-                className="px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl shadow-glow transition-all flex items-center gap-1.5"
+                className="px-4 py-2 text-xs sm:text-sm font-bebas text-base tracking-wider text-white bg-[#212e5d] hover:bg-[#232f64] border-2 border-[#212e5d] rounded-xl shadow-[3px_3px_0px_0px_#212e5d] transition-all flex items-center gap-1.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
               >
                 <User className="w-4 h-4" />
                 <span>Masuk Bilik</span>

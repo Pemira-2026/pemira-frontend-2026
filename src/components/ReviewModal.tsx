@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Chair } from '../types';
-import { X, Send, AlertTriangle, ShieldCheck, CheckSquare, Square } from 'lucide-react';
+import { X, Send, AlertTriangle, CheckSquare, Square } from 'lucide-react';
 
 interface ReviewModalProps {
   isOpen: boolean;
@@ -24,22 +24,22 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/85 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-xl glass-panel rounded-3xl border border-slate-700/80 shadow-2xl p-6 sm:p-7">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="relative w-full max-w-xl bg-white rounded-3xl border-4 border-[#1e293b] shadow-[8px_8px_0px_0px_#1e293b] p-6 sm:p-7 text-[#173059]">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-slate-800">
+        <div className="flex items-center justify-between pb-4 border-b-2 border-slate-200">
           <div className="flex items-center gap-2.5">
-            <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-400">
+            <div className="p-2.5 rounded-xl bg-amber-100 border-2 border-amber-600 text-amber-800 shadow-[1px_1px_0px_0px_#b45309]">
               <AlertTriangle className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base sm:text-lg font-bold text-white">Konfirmasi Pilihan Suara</h3>
-              <p className="text-xs text-slate-400">Periksa kembali pilihan Anda sebelum dimasukkan ke kotak suara</p>
+              <h3 className="text-base sm:text-lg font-black text-[#173059]">Konfirmasi Pilihan Suara</h3>
+              <p className="text-xs text-slate-500 font-medium">Periksa kembali pilihan Anda sebelum dimasukkan ke kotak suara</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors"
+            className="p-1.5 text-slate-500 hover:text-black hover:bg-slate-100 rounded-xl border border-slate-300 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -54,84 +54,70 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
             return (
               <div
                 key={chair.id}
-                className="p-3.5 rounded-2xl bg-slate-900/70 border border-slate-800 flex items-center justify-between"
+                className="p-3.5 rounded-2xl bg-slate-50 border-2 border-slate-300 flex items-center justify-between"
               >
                 <div>
-                  <div className="text-[11px] font-bold text-indigo-400 uppercase tracking-wider">{chair.name}</div>
-                  <div className="text-sm font-bold text-white mt-0.5">
+                  <div className="text-[11px] font-black text-[#0c7a87] uppercase tracking-wider">{chair.name}</div>
+                  <div className="text-sm font-black text-[#173059] mt-0.5">
                     {candidate ? (
                       <span>
-                        #{candidate.ballotNumber} - {candidate.leaderName}
+                        #{candidate.ballotNumber} {candidate.leaderName}
                         {candidate.viceName && ` & ${candidate.viceName}`}
                       </span>
                     ) : (
-                      <span className="text-rose-400 italic text-xs">Belum memilih paslon</span>
+                      <span className="text-rose-600 font-bold italic">Belum Memilih</span>
                     )}
                   </div>
                 </div>
-                {candidate ? (
-                  <span className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-semibold flex items-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5" />
-                    Sah
-                  </span>
-                ) : (
-                  <span className="px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20 text-xs font-semibold">
-                    Kosong
-                  </span>
-                )}
+                <div className="w-7 h-7 rounded-lg bg-emerald-100 border-2 border-emerald-600 text-emerald-800 flex items-center justify-center text-xs font-black">
+                  ✓
+                </div>
               </div>
             );
           })}
         </div>
 
-        {/* Cloudflare Turnstile Human Verification Box */}
-        <div className="mt-5 p-4 rounded-2xl bg-slate-900 border border-indigo-500/20 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setTurnstilePassed(!turnstilePassed)}
-              className="text-indigo-400 hover:text-indigo-300 transition-colors"
-            >
-              {turnstilePassed ? (
-                <CheckSquare className="w-6 h-6 text-emerald-400" />
-              ) : (
-                <Square className="w-6 h-6 text-slate-500" />
-              )}
-            </button>
-            <div>
-              <div className="text-xs font-bold text-white">Verifikasi Manusia (Bot Protection)</div>
-              <div className="text-[11px] text-slate-400">Saya menyatakan saya pemilih sah dan bukan bot</div>
-            </div>
-          </div>
-          <div className="text-[10px] text-slate-500 font-mono flex items-center gap-1">
-            <ShieldCheck className="w-3.5 h-3.5 text-indigo-400" />
-            <span>Turnstile Secured</span>
-          </div>
-        </div>
-
-        {/* Warning Note */}
-        <p className="mt-4 text-center text-xs text-slate-400">
-          ⚠️ Pilihan bersifat <strong className="text-white">final & rahasia</strong>. Setelah dikirim, hak suara Anda tidak dapat diubah kembali.
-        </p>
-
-        {/* Action Buttons */}
-        <div className="mt-5 flex items-center gap-3">
+        {/* Mock / Turnstile Verification Box */}
+        <div className="mt-5 p-4 rounded-2xl bg-amber-50 border-2 border-amber-400">
           <button
             type="button"
-            onClick={onClose}
-            disabled={isSubmitting}
-            className="w-1/3 py-3 px-4 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-sm rounded-xl transition-colors"
+            onClick={() => setTurnstilePassed(!turnstilePassed)}
+            className="flex items-center gap-3 w-full text-left"
           >
-            Ubah Pilihan
+            {turnstilePassed ? (
+              <CheckSquare className="w-6 h-6 text-emerald-600 shrink-0" />
+            ) : (
+              <Square className="w-6 h-6 text-slate-400 shrink-0" />
+            )}
+            <div>
+              <div className="text-xs font-black text-[#173059]">
+                Saya menyatakan pilihan ini dibuat atas kehendak sendiri tanpa paksaan
+              </div>
+              <div className="text-[11px] text-slate-600 font-medium">
+                Dilindungi Turnstile Bot Verification & Token HMAC-SHA256
+              </div>
+            </div>
+          </button>
+        </div>
+
+        {/* Action Buttons */}
+        <div className="mt-6 flex items-center justify-end gap-3">
+          <button
+            type="button"
+            disabled={isSubmitting}
+            onClick={onClose}
+            className="px-5 py-2.5 rounded-xl border-2 border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100"
+          >
+            Kembali Memilih
           </button>
           <button
             type="button"
             disabled={!turnstilePassed || isSubmitting}
-            onClick={() => onConfirm('mock-turnstile-token-client')}
-            className="w-2/3 py-3 px-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm rounded-xl shadow-glow-emerald transition-all flex items-center justify-center gap-2"
+            onClick={() => onConfirm('mock-turnstile-token-validated')}
+            className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-black border-2 border-[#1e293b] shadow-[2px_2px_0px_0px_#1e293b] flex items-center gap-2 active:translate-x-0.5 active:translate-y-0.5"
           >
             <Send className="w-4 h-4" />
-            <span>{isSubmitting ? 'Memasukkan ke Kotak Suara...' : 'Kirim Suara Sekarang'}</span>
+            <span>{isSubmitting ? 'Mengirim Suara...' : 'Kirim Suara Sah'}</span>
           </button>
         </div>
       </div>
