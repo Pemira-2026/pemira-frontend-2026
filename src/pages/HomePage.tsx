@@ -156,9 +156,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenDevModal }) => {
 
           {/* Card 2 */}
           <div className="bg-white rounded-2xl border-3 border-[#212e5d] shadow-[4px_4px_0px_0px_#212e5d] overflow-hidden flex flex-col transition-transform hover:-translate-y-1">
-            <div className="bg-[#212e5d] text-white p-3 border-b-2 border-[#212e5d] font-bebas text-sm tracking-wider uppercase flex items-center justify-between">
+            <div className="bg-[#efefef] text-[#212e5d] p-3 border-b-2 border-[#c8d1d9] font-bebas text-sm tracking-wider uppercase flex items-center justify-between">
               <span>KARTU VERIFIKASI #02</span>
-              <FileCheck className="w-4 h-4 text-emerald-400" />
+              <FileCheck className="w-4 h-4 text-[#00828a]" />
             </div>
             <div className="p-6 flex-1 flex flex-col justify-between">
               <div>

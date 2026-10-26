@@ -406,9 +406,9 @@ export const PemiraBoardJourney: React.FC = () => {
             <div className="flex items-center -space-x-3">
               <div 
                 onClick={() => setSelectedTileId('go')}
-                className="w-20 h-12 bg-[#212e5d] rounded-lg border-2 border-white shadow-md rotate-[-8deg] flex items-center justify-center hover:rotate-0 hover:scale-110 hover:z-20 transition-all cursor-pointer"
+                className="w-20 h-12 bg-[#efefef] rounded-lg border-2 border-[#c8d1d9] shadow-md rotate-[-8deg] flex items-center justify-center hover:rotate-0 hover:scale-110 hover:z-20 transition-all cursor-pointer"
               >
-                <span className="text-white font-bebas text-xs tracking-wider">START</span>
+                <span className="text-[#212e5d] font-bebas text-xs tracking-wider">START</span>
               </div>
               <div 
                 onClick={() => setSelectedTileId('chance')}

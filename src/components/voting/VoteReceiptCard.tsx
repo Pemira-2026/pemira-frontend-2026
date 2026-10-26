@@ -44,52 +44,64 @@ export const VoteReceiptCard: React.FC<VoteReceiptCardProps> = ({
       initial={{ opacity: 0, scale: 0.9, y: 30 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ type: 'spring', damping: 20, stiffness: 200 }}
-      className="w-full max-w-2xl mx-auto bg-[#1C2541] rounded-3xl border-4 border-[#3A506B] shadow-[0_20px_60px_rgba(0,0,0,0.5)] overflow-hidden text-white font-sans print:shadow-none print:border-2 print:border-black print:text-black print:bg-white"
+      className="w-full max-w-2xl mx-auto bg-white rounded-3xl border-3 border-[#212e5d] shadow-[8px_8px_0px_0px_#212e5d] overflow-hidden text-[#212e5d] font-sans print:shadow-none print:border-2 print:border-black"
     >
       {/* Top Banner Ribbon */}
-      <div className="bg-gradient-to-r from-emerald-600 to-teal-700 px-6 py-5 text-center relative overflow-hidden print:bg-emerald-700">
-        <div className="flex items-center justify-center gap-2 mb-1">
-          <CheckCircle2 className="w-8 h-8 text-white stroke-[2.5]" />
-          <span className="font-mono text-xs uppercase tracking-widest bg-black/25 px-2.5 py-0.5 rounded-full border border-white/20 text-white font-bold">
+      <div className="bg-[#efefef] px-6 py-5 text-center relative overflow-hidden border-b-2 border-[#c8d1d9] print:bg-[#efefef]">
+        {/* Dot pattern overlay */}
+        <div 
+          className="absolute inset-0 opacity-[0.07] pointer-events-none"
+          style={{
+            backgroundImage: `radial-gradient(#ffffff 1px, transparent 1px)`,
+            backgroundSize: '18px 18px',
+          }}
+        />
+        <div className="relative flex items-center justify-center gap-2 mb-1">
+          <CheckCircle2 className="w-8 h-8 text-[#dca92b] stroke-[2.5]" />
+          <span className="font-mono text-xs uppercase tracking-widest bg-[#dca92b] text-[#212e5d] px-2.5 py-0.5 rounded border-2 border-white/30 font-black">
             SUARA RESMI TERREKAM
           </span>
         </div>
-        <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-white tracking-wide uppercase">
+        <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-[#212e5d] tracking-wide uppercase relative">
           Tanda Terima Digital PEMIRA 2026
         </h2>
-        <p className="text-xs sm:text-sm text-emerald-100 font-medium max-w-lg mx-auto mt-1">
+        <p className="text-xs sm:text-sm text-[#57607e] font-medium max-w-lg mx-auto mt-1 relative">
           Dokumen ini membuktikan bahwa Anda telah menunaikan hak suara Anda secara sah dan tercatat di kotak suara digital.
         </p>
       </div>
 
-      <div className="p-6 sm:p-8 space-y-6">
+      <div className="p-6 sm:p-8 space-y-6 bg-[#efefef]">
         {/* Token Box */}
-        <div className="bg-[#0B132B] p-5 rounded-2xl border-2 border-emerald-500/50 shadow-inner relative group print:bg-slate-100 print:border-slate-400">
+        <div className="bg-white p-5 rounded-2xl border-2 border-[#212e5d] shadow-[3px_3px_0px_0px_#212e5d] relative group print:border-slate-400">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[10px] font-black uppercase tracking-wider text-emerald-400 print:text-emerald-800 flex items-center gap-1.5">
+            <span className="text-[10px] font-black uppercase tracking-wider text-[#00828a] print:text-emerald-800 flex items-center gap-1.5">
               <Lock className="w-3.5 h-3.5" />
               Kode Tanda Terima (HMAC-SHA256 Token)
             </span>
-            <span className="text-[9px] font-mono bg-emerald-500/10 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/20">
+            <span className="text-[9px] font-mono bg-[#dca92b] text-[#212e5d] px-2 py-0.5 rounded border border-[#212e5d] font-bold">
               NON-LINKABLE RECEIPT
             </span>
           </div>
 
-          <div className="flex items-center justify-between gap-3 bg-black/40 p-3 rounded-xl border border-white/10 print:bg-white">
-            <span className="font-mono text-sm sm:text-base md:text-lg font-black text-emerald-300 tracking-wider break-all select-all print:text-black">
+          <div className="flex items-center justify-between gap-3 bg-[#efefef] p-3 rounded-xl border-2 border-[#c8d1d9] print:bg-white">
+            <span className="font-mono text-sm sm:text-base md:text-lg font-black text-[#212e5d] tracking-wider break-all select-all print:text-black">
               {receiptToken}
             </span>
             <button
               onClick={handleCopy}
               title="Salin kode tanda terima"
-              className="p-2.5 rounded-xl bg-white/10 hover:bg-emerald-500 hover:text-white text-emerald-300 transition-all shrink-0 cursor-pointer active:scale-95 print:hidden"
+              className={`p-2.5 rounded-xl transition-all shrink-0 cursor-pointer border-2 active:translate-x-0.5 active:translate-y-0.5 print:hidden ${
+                copied
+                  ? 'bg-[#00828a] text-white border-[#212e5d] shadow-[1px_1px_0px_0px_#212e5d]'
+                  : 'bg-white hover:bg-[#dca92b] text-[#212e5d] border-[#212e5d] shadow-[2px_2px_0px_0px_#212e5d]'
+              }`}
             >
-              {copied ? <Check className="w-5 h-5 text-emerald-300 stroke-[3]" /> : <Copy className="w-5 h-5" />}
+              {copied ? <Check className="w-5 h-5 stroke-[3]" /> : <Copy className="w-5 h-5" />}
             </button>
           </div>
 
           {copied && (
-            <span className="text-[11px] font-bold text-emerald-400 mt-2 block print:hidden">
+            <span className="text-[11px] font-bold text-[#00828a] mt-2 block print:hidden">
               ✓ Kode tanda terima berhasil disalin ke papan klip!
             </span>
           )}
@@ -97,44 +109,44 @@ export const VoteReceiptCard: React.FC<VoteReceiptCardProps> = ({
 
         {/* Voter Metadata Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
-          <div className="bg-[#0B132B]/60 p-3.5 rounded-xl border border-white/10 print:bg-slate-50 print:border-slate-300">
-            <span className="text-[10px] font-bold text-slate-400 uppercase block print:text-slate-600">
+          <div className="bg-white p-3.5 rounded-xl border-2 border-[#c8d1d9] shadow-[2px_2px_0px_0px_#c8d1d9] print:border-slate-300">
+            <span className="text-[10px] font-bold text-[#57607e] uppercase block print:text-slate-600">
               Nama Pemilih:
             </span>
-            <span className="text-sm font-bold text-white print:text-black">{voterName}</span>
+            <span className="text-sm font-black text-[#212e5d] print:text-black">{voterName}</span>
           </div>
 
-          <div className="bg-[#0B132B]/60 p-3.5 rounded-xl border border-white/10 print:bg-slate-50 print:border-slate-300">
-            <span className="text-[10px] font-bold text-slate-400 uppercase block print:text-slate-600">
+          <div className="bg-white p-3.5 rounded-xl border-2 border-[#c8d1d9] shadow-[2px_2px_0px_0px_#c8d1d9] print:border-slate-300">
+            <span className="text-[10px] font-bold text-[#57607e] uppercase block print:text-slate-600">
               Nomor Induk Mahasiswa (NIM):
             </span>
-            <span className="text-sm font-bold text-white print:text-black">{nim}</span>
+            <span className="text-sm font-black text-[#212e5d] print:text-black">{nim}</span>
           </div>
 
-          <div className="bg-[#0B132B]/60 p-3.5 rounded-xl border border-white/10 print:bg-slate-50 print:border-slate-300">
-            <span className="text-[10px] font-bold text-slate-400 uppercase block print:text-slate-600">
+          <div className="bg-white p-3.5 rounded-xl border-2 border-[#c8d1d9] shadow-[2px_2px_0px_0px_#c8d1d9] print:border-slate-300">
+            <span className="text-[10px] font-bold text-[#57607e] uppercase block print:text-slate-600">
               Jurusan / Program Studi:
             </span>
-            <span className="text-sm font-bold text-white print:text-black">{major}</span>
+            <span className="text-sm font-black text-[#212e5d] print:text-black">{major}</span>
           </div>
 
-          <div className="bg-[#0B132B]/60 p-3.5 rounded-xl border border-white/10 print:bg-slate-50 print:border-slate-300">
-            <span className="text-[10px] font-bold text-slate-400 uppercase block print:text-slate-600">
+          <div className="bg-white p-3.5 rounded-xl border-2 border-[#c8d1d9] shadow-[2px_2px_0px_0px_#c8d1d9] print:border-slate-300">
+            <span className="text-[10px] font-bold text-[#57607e] uppercase block print:text-slate-600">
               Waktu Pencoblosan:
             </span>
-            <span className="text-sm font-bold text-white font-mono print:text-black">{timestamp}</span>
+            <span className="text-sm font-black text-[#212e5d] font-mono print:text-black">{timestamp}</span>
           </div>
         </div>
 
         {/* Security & Zero-Linkability Guarantee */}
-        <div className="p-4 rounded-2xl bg-gradient-to-r from-[#0B132B] to-[#14213d] border border-cyan-500/30 flex items-start gap-3.5 print:bg-slate-50 print:border-slate-300">
-          <ShieldCheck className="w-5 h-5 text-cyan-400 shrink-0 mt-0.5 print:text-cyan-800" />
+        <div className="p-4 rounded-2xl bg-white border-2 border-[#00828a] shadow-[3px_3px_0px_0px_#00828a] flex items-start gap-3.5 print:bg-slate-50 print:border-slate-300">
+          <ShieldCheck className="w-5 h-5 text-[#00828a] shrink-0 mt-0.5 print:text-cyan-800" />
           <div className="text-xs space-y-1">
-            <div className="font-bold text-cyan-300 print:text-cyan-900">
+            <div className="font-black text-[#212e5d] print:text-cyan-900">
               Jaminan Kerahasiaan Pilihan (Zero-Linkability)
             </div>
-            <p className="text-slate-300 leading-relaxed print:text-slate-700">
-              Token ini hanya membuktikan partisipasi sah Anda pada pemilu ini, dan secara matematis <strong>sama sekali tidak menyimpan atau mengungkap paslon pilihan Anda</strong> kepada siapa pun.
+            <p className="text-[#57607e] leading-relaxed print:text-slate-700">
+              Token ini hanya membuktikan partisipasi sah Anda pada pemilu ini, dan secara matematis <strong className="text-[#212e5d]">sama sekali tidak menyimpan atau mengungkap paslon pilihan Anda</strong> kepada siapa pun.
             </p>
           </div>
         </div>
@@ -143,7 +155,7 @@ export const VoteReceiptCard: React.FC<VoteReceiptCardProps> = ({
         <div className="pt-2 flex flex-col sm:flex-row gap-3 print:hidden">
           <button
             onClick={handlePrint}
-            className="flex-1 py-3 px-4 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-slate-500 transition-all cursor-pointer active:scale-95 shadow-md"
+            className="flex-1 py-3 px-4 rounded-xl bg-white hover:bg-[#efefef] text-[#212e5d] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 border-2 border-[#212e5d] shadow-[2px_2px_0px_0px_#212e5d] transition-all cursor-pointer active:translate-x-0.5 active:translate-y-0.5"
           >
             <Printer className="w-4 h-4" />
             <span>Cetak / Simpan PDF</span>
@@ -151,7 +163,7 @@ export const VoteReceiptCard: React.FC<VoteReceiptCardProps> = ({
 
           <Link
             to="/verify-receipt"
-            className="flex-1 py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-95 shadow-md"
+            className="flex-1 py-3 px-4 rounded-xl bg-[#00828a] hover:bg-[#006e74] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 border-2 border-[#212e5d] shadow-[2px_2px_0px_0px_#212e5d] transition-all cursor-pointer active:translate-x-0.5 active:translate-y-0.5"
           >
             <ExternalLink className="w-4 h-4" />
             <span>Cek Verifikasi Publik</span>
@@ -159,7 +171,7 @@ export const VoteReceiptCard: React.FC<VoteReceiptCardProps> = ({
 
           <Link
             to="/"
-            className="py-3 px-4 rounded-xl bg-[#0B132B] hover:bg-slate-900 text-slate-300 hover:text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-white/20 transition-all cursor-pointer active:scale-95"
+            className="py-3 px-4 rounded-xl bg-[#dca92b] hover:bg-[#c49520] text-[#212e5d] font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 border-2 border-[#212e5d] shadow-[2px_2px_0px_0px_#212e5d] transition-all cursor-pointer active:translate-x-0.5 active:translate-y-0.5"
           >
             <Home className="w-4 h-4" />
             <span>Beranda</span>

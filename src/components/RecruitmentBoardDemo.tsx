@@ -79,19 +79,19 @@ export const RecruitmentBoardDemo: React.FC = () => {
             </p>
           </div>
 
-          {/* Fanned START Cards at Bottom Left (#212e5d and #232f64) */}
+          {/* Fanned START Cards at Bottom Left */}
           <div className="relative h-36 mt-10 hidden sm:block">
             {/* Card 1 (Back) */}
-            <div className="absolute bottom-2 left-2 w-28 h-40 bg-[#212e5d] rounded-xl border-4 border-white shadow-xl rotate-[-12deg] flex flex-col items-center justify-center transition-transform hover:rotate-[-16deg] cursor-pointer">
-              <div className="w-16 h-8 rounded-full border-2 border-white/80 flex items-center justify-center">
-                <span className="text-white font-bebas text-base tracking-widest">START</span>
+            <div className="absolute bottom-2 left-2 w-28 h-40 bg-[#efefef] rounded-xl border-4 border-[#c8d1d9] shadow-xl rotate-[-12deg] flex flex-col items-center justify-center transition-transform hover:rotate-[-16deg] cursor-pointer">
+              <div className="w-16 h-8 rounded-full border-2 border-[#212e5d]/50 flex items-center justify-center">
+                <span className="text-[#212e5d] font-bebas text-base tracking-widest">START</span>
               </div>
             </div>
 
             {/* Card 2 (Front) */}
-            <div className="absolute bottom-0 left-16 w-28 h-40 bg-[#232f64] rounded-xl border-4 border-white shadow-2xl rotate-[-3deg] flex flex-col items-center justify-center transition-transform hover:rotate-0 hover:scale-105 cursor-pointer">
-              <div className="w-16 h-8 rounded-full border-2 border-white/90 flex items-center justify-center">
-                <span className="text-white font-bebas text-base tracking-widest">START</span>
+            <div className="absolute bottom-0 left-16 w-28 h-40 bg-white rounded-xl border-4 border-[#c8d1d9] shadow-2xl rotate-[-3deg] flex flex-col items-center justify-center transition-transform hover:rotate-0 hover:scale-105 cursor-pointer">
+              <div className="w-16 h-8 rounded-full border-2 border-[#57607e]/70 flex items-center justify-center">
+                <span className="text-[#212e5d] font-bebas text-base tracking-widest">START</span>
               </div>
               <span className="text-[10px] text-[#9ca5c7] mt-2 font-mono font-bold">2026</span>
             </div>

@@ -16,7 +16,7 @@ function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <div className="min-h-screen flex flex-col bg-[#eceef1] text-[#173059] selection:bg-amber-300 selection:text-slate-900">
+        <div className="min-h-screen flex flex-col bg-[#efefef] text-[#212e5d] selection:bg-[#dca92b] selection:text-[#212e5d]">
           <Navbar onOpenDevModal={() => setIsDevModalOpen(true)} />
 
           <main className="flex-1">
