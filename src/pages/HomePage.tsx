@@ -13,8 +13,7 @@ import {
   FileCheck, 
   ChevronRight
 } from 'lucide-react';
-import { RecruitmentBoardDemo } from '../components/RecruitmentBoardDemo';
-import { BoardGameBackgroundDecor } from '../components/BoardGameBackgroundDecor';
+import { PemiraBoardJourney } from '../components/PemiraBoardJourney';
 
 interface HomePageProps {
   onOpenDevModal?: () => void;
@@ -39,9 +38,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenDevModal }) => {
   return (
     <div className="relative overflow-hidden pb-20 text-[#212e5d]">
       
-      {/* Background Monopoly Track & Dice Decor on Left/Right Gutters */}
-      <BoardGameBackgroundDecor />
-
       {/* Top Decorative Stripe (#212e5d) */}
       <div className="bg-[#212e5d] h-2.5 w-full border-b-2 border-[#232f64]" />
 
@@ -63,7 +59,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenDevModal }) => {
 
         {/* ================= THE MONOPOLY BOARD COMPONENT ================= */}
         <div className="mt-8">
-          <RecruitmentBoardDemo />
+          <PemiraBoardJourney />
         </div>
 
         {/* Live Countdown Card (Game Turn Timer) */}

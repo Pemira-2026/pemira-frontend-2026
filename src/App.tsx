@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { Navbar } from './components/Navbar';
 import { HomePage } from './pages/HomePage';
-import { VotingBoothPage } from './pages/VotingBoothPage';
+import { VotingPage } from './pages/VotingPage';
 import { ReceiptPage } from './pages/ReceiptPage';
 import { VerifyReceiptPage } from './pages/VerifyReceiptPage';
 import { AuthCallbackPage } from './pages/AuthCallbackPage';
@@ -22,7 +22,8 @@ function App() {
           <main className="flex-1">
             <Routes>
               <Route path="/" element={<HomePage onOpenDevModal={() => setIsDevModalOpen(true)} />} />
-              <Route path="/booth" element={<VotingBoothPage onOpenDevModal={() => setIsDevModalOpen(true)} />} />
+              <Route path="/vote" element={<VotingPage onOpenDevModal={() => setIsDevModalOpen(true)} />} />
+              <Route path="/booth" element={<VotingPage onOpenDevModal={() => setIsDevModalOpen(true)} />} />
               <Route path="/receipt" element={<ReceiptPage />} />
               <Route path="/verify-receipt" element={<VerifyReceiptPage />} />
               <Route path="/auth/callback" element={<AuthCallbackPage />} />
