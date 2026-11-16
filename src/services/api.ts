@@ -1,6 +1,23 @@
 import type { VoterProfile, Chair, SubmitVotePayload, SubmitVoteResponse } from '../types';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api/v1';
+// Production must explicitly configure VITE_API_BASE_URL. Never silently fall
+// back to localhost in a production build; that would send real ballots to a
+// developer machine (or fail confusingly for voters).
+function resolveApiBaseUrl(): string {
+  const configured = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim();
+  if (configured) {
+    if (!import.meta.env.DEV && /localhost|127\.0\.0\.1/i.test(configured)) {
+      throw new Error('VITE_API_BASE_URL tidak boleh localhost pada build production');
+    }
+    return configured.replace(/\/+$/, '');
+  }
+  if (import.meta.env.DEV) {
+    return 'http://localhost:8080/api/v1';
+  }
+  throw new Error('VITE_API_BASE_URL wajib diisi untuk build production');
+}
+
+const API_BASE_URL = resolveApiBaseUrl();
 
 function getAuthHeader(): HeadersInit {
   const token = localStorage.getItem('pemira_voter_token');

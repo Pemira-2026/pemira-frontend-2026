@@ -141,7 +141,7 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
 
           <div className="mt-8 space-y-3">
             <a
-              href={`${import.meta.env.VITE_BACKEND_API_URL || 'http://localhost:8080'}/api/auth/google/login`}
+              href={api.getGoogleLoginUrl()}
               className="w-full py-3.5 px-6 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 font-black text-sm border-2 border-[#1e293b] shadow-[3px_3px_0px_0px_#1e293b] transition-all flex items-center justify-center gap-3 active:translate-x-0.5 active:translate-y-0.5"
             >
               <svg className="w-5 h-5" viewBox="0 0 24 24">
