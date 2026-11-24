@@ -175,21 +175,23 @@ export const CandidateSelectModal: React.FC<CandidateSelectModalProps> = ({
                     </div>
 
                     {/* Vision Snippet & Expand Action */}
-                    <div className="px-4 pb-3">
+                    <div className="px-3.5 sm:px-4 pb-3 flex flex-col flex-1">
                       {cand.vision && (
-                        <p className="text-xs text-[#57607e] italic line-clamp-2 bg-[#efefef] p-2 rounded-lg border border-[#c8d1d9]">
-                          "{cand.vision}"
-                        </p>
+                        <div className="bg-[#efefef] p-2.5 sm:p-3 rounded-xl border border-[#c8d1d9] flex-1">
+                          <p className="text-xs text-[#57607e] italic leading-relaxed break-words">
+                            "{cand.vision}"
+                          </p>
+                        </div>
                       )}
 
                       <button
                         type="button"
                         onClick={(e) => toggleExpand(cand.id, e)}
-                        className="mt-2.5 text-[11px] font-bold text-[#00828a] hover:text-[#212e5d] flex items-center gap-1 transition-colors"
+                        className="mt-2.5 text-[11px] font-bold text-[#00828a] hover:text-[#212e5d] flex items-center gap-1 transition-colors self-start cursor-pointer"
                       >
-                        <FileText className="w-3.5 h-3.5" />
+                        <FileText className="w-3.5 h-3.5 shrink-0" />
                         <span>{isExpanded ? 'Sembunyikan Visi-Misi' : 'Lihat Visi-Misi Lengkap'}</span>
-                        {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                        {isExpanded ? <ChevronUp className="w-3.5 h-3.5 shrink-0" /> : <ChevronDown className="w-3.5 h-3.5 shrink-0" />}
                       </button>
                     </div>
 

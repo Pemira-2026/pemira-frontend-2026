@@ -25,8 +25,9 @@ export const VoteReceiptCard: React.FC<VoteReceiptCardProps> = ({
   voterName,
   nim,
   major,
-  timestamp = new Date().toLocaleString('id-ID'),
+  timestamp,
 }) => {
+  const displayTimestamp = timestamp || 'Waktu Pemilihan Resmi';
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
@@ -134,7 +135,7 @@ export const VoteReceiptCard: React.FC<VoteReceiptCardProps> = ({
             <span className="text-[10px] font-bold text-[#57607e] uppercase block print:text-slate-600">
               Waktu Pencoblosan:
             </span>
-            <span className="text-sm font-black text-[#212e5d] font-mono print:text-black">{timestamp}</span>
+            <span className="text-sm font-black text-[#212e5d] font-mono print:text-black">{displayTimestamp}</span>
           </div>
         </div>
 

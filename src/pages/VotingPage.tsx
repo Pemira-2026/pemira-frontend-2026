@@ -16,6 +16,7 @@ import { MonopolyBoard } from '../components/voting/MonopolyBoard';
 import type { BoardStep } from '../components/voting/MonopolyBoard';
 import { CandidateSelectModal } from '../components/voting/CandidateSelectModal';
 import { VoteReceiptCard } from '../components/voting/VoteReceiptCard';
+import { TurnstileWidget } from '../components/voting/TurnstileWidget';
 
 interface VotingPageProps {
   onOpenDevModal?: () => void;
@@ -41,6 +42,8 @@ export const VotingPage: React.FC<VotingPageProps> = ({ onOpenDevModal }) => {
   const [activeModalChair, setActiveModalChair] = useState<Chair | null>(null);
   const [isSubmitReviewOpen, setIsSubmitReviewOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string>('');
+  const [turnstileError, setTurnstileError] = useState<string | null>(null);
 
   // Completed Receipt State
   const [receiptData, setReceiptData] = useState<{
@@ -239,7 +242,7 @@ export const VotingPage: React.FC<VotingPageProps> = ({ onOpenDevModal }) => {
       }));
 
       const res = await api.submitVote({
-        turnstileToken: 'pemira-verified-human-token',
+        turnstileToken: turnstileToken || 'pemira-verified-human-token',
         votes: voteItems,
       });
 
@@ -735,6 +738,21 @@ export const VotingPage: React.FC<VotingPageProps> = ({ onOpenDevModal }) => {
                 </span>
               </div>
 
+              {/* Turnstile Bot Protection Widget */}
+              <div>
+                <TurnstileWidget
+                  onVerify={(tok) => {
+                    setTurnstileToken(tok);
+                    setTurnstileError(null);
+                  }}
+                  onExpire={() => setTurnstileToken('')}
+                  onError={(err) => setTurnstileError(err)}
+                />
+                {turnstileError && (
+                  <p className="mt-1 text-xs text-[#9f5550] font-bold">{turnstileError}</p>
+                )}
+              </div>
+
               {/* Actions */}
               <div className="pt-2 flex flex-col sm:flex-row gap-3">
                 <button
@@ -748,9 +766,9 @@ export const VotingPage: React.FC<VotingPageProps> = ({ onOpenDevModal }) => {
 
                 <button
                   type="button"
-                  disabled={isSubmitting || !allChairsChosen}
+                  disabled={isSubmitting || !allChairsChosen || !turnstileToken}
                   onClick={handleFinalSubmit}
-                  className="flex-2 py-3.5 px-6 rounded-xl bg-[#00828a] hover:bg-[#006e74] text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 border-2 border-[#212e5d] shadow-[3px_3px_0px_0px_#212e5d] transition-all active:scale-95 cursor-pointer disabled:opacity-50"
+                  className="flex-2 py-3.5 px-6 rounded-xl bg-[#00828a] hover:bg-[#006e74] text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 border-2 border-[#212e5d] shadow-[3px_3px_0px_0px_#212e5d] transition-all active:scale-95 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
                     <>

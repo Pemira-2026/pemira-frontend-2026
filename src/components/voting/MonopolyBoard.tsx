@@ -80,9 +80,6 @@ export const MonopolyBoard: React.FC<MonopolyBoardProps> = ({
           <div>
             <h3 className="text-sm sm:text-base font-black tracking-wide uppercase text-[#212e5d] flex items-center gap-2">
               <span>Papan Bilik Suara PEMIRA</span>
-              <span className="text-[10px] bg-[#00828a] text-white font-mono px-2 py-0.5 rounded border border-[#212e5d]">
-                2.5D ISOMETRIC
-              </span>
             </h3>
             <p className="text-[11px] text-[#57607e] font-semibold">
               Langkahkan pion melintasi setiap kursi pemilihan hingga kotak suara akhir
