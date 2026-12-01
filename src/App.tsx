@@ -7,26 +7,29 @@ import { VotingPage } from './pages/VotingPage';
 import { ReceiptPage } from './pages/ReceiptPage';
 import { VerifyReceiptPage } from './pages/VerifyReceiptPage';
 import { AuthCallbackPage } from './pages/AuthCallbackPage';
+import { NotRegisteredPage } from './pages/NotRegisteredPage';
 import { DevLoginModal } from './components/DevLoginModal';
 import { ShieldCheck } from 'lucide-react';
 
 function App() {
   const [isDevModalOpen, setIsDevModalOpen] = useState(false);
+  const openDevModal = import.meta.env.DEV ? () => setIsDevModalOpen(true) : undefined;
 
   return (
     <AuthProvider>
       <BrowserRouter>
         <div className="min-h-screen flex flex-col bg-[#efefef] text-[#212e5d] selection:bg-[#dca92b] selection:text-[#212e5d]">
-          <Navbar onOpenDevModal={() => setIsDevModalOpen(true)} />
+          <Navbar onOpenDevModal={openDevModal} />
 
           <main className="flex-1">
             <Routes>
-              <Route path="/" element={<HomePage onOpenDevModal={() => setIsDevModalOpen(true)} />} />
-              <Route path="/vote" element={<VotingPage onOpenDevModal={() => setIsDevModalOpen(true)} />} />
-              <Route path="/booth" element={<VotingPage onOpenDevModal={() => setIsDevModalOpen(true)} />} />
+              <Route path="/" element={<HomePage onOpenDevModal={openDevModal} />} />
+              <Route path="/vote" element={<VotingPage onOpenDevModal={openDevModal} />} />
+              <Route path="/booth" element={<VotingPage onOpenDevModal={openDevModal} />} />
               <Route path="/receipt" element={<ReceiptPage />} />
               <Route path="/verify-receipt" element={<VerifyReceiptPage />} />
               <Route path="/auth/callback" element={<AuthCallbackPage />} />
+              <Route path="/not-registered" element={<NotRegisteredPage />} />
               <Route
                 path="*"
                 element={
@@ -76,11 +79,13 @@ function App() {
             </div>
           </footer>
 
-          {/* Dev Simulation Modal */}
-          <DevLoginModal
-            isOpen={isDevModalOpen}
-            onClose={() => setIsDevModalOpen(false)}
-          />
+          {/* Dev Simulation Modal (development builds only) */}
+          {import.meta.env.DEV && (
+            <DevLoginModal
+              isOpen={isDevModalOpen}
+              onClose={() => setIsDevModalOpen(false)}
+            />
+          )}
         </div>
       </BrowserRouter>
     </AuthProvider>
