@@ -18,10 +18,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDevModal }) => {
         
         {/* Logo Brand: PEMIRA IKM PNJ */}
         <Link to="/" className="flex items-center gap-3 group">
-          <div className="w-11 h-11 rounded-xl bg-[#00828a] border-2 border-[#212e5d] flex items-center justify-center shadow-[2px_2px_0px_0px_#212e5d] group-hover:rotate-6 transition-transform relative">
-            <Vote className="w-6 h-6 text-white" />
-            <span className="w-2 h-2 bg-[#9f5550] rounded-full absolute -top-1 -right-1 border border-white" />
-          </div>
+          <img
+            src="https://i.imgur.com/q7A3B9A.jpeg"
+            alt="Logo PEMIRA 2026"
+            referrerPolicy="no-referrer"
+            className="w-11 h-11 sm:w-12 sm:h-12 object-contain rounded-xl group-hover:scale-105 transition-transform shrink-0"
+          />
           <div>
             <div className="flex items-center gap-2">
               <span className="font-anton text-2xl tracking-wide text-[#212e5d]">
