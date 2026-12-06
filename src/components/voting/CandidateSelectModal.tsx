@@ -92,7 +92,7 @@ export const CandidateSelectModal: React.FC<CandidateSelectModalProps> = ({
               Silakan periksa rekam jejak, visi, misi, dan tentukan pasangan calon pilihan Anda di bawah ini:
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:items-start">
               {chair.candidates.map((cand) => {
                 const isSelected = selectedCandidateId === cand.id;
                 const isExpanded = expandedId === cand.id;
@@ -100,7 +100,6 @@ export const CandidateSelectModal: React.FC<CandidateSelectModalProps> = ({
                 return (
                   <motion.div
                     key={cand.id}
-                    layout
                     onClick={() => onSelectCandidate(cand.id)}
                     className={`relative rounded-2xl border-3 transition-all cursor-pointer overflow-hidden flex flex-col justify-between ${
                       isSelected

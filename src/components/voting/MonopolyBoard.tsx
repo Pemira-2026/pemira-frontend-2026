@@ -33,6 +33,31 @@ interface MonopolyBoardProps {
   onOpenTutorial: () => void;
 }
 
+// Pilih warna teks dengan kontras terbaik (standar WCAG) di atas warna badge
+// apa pun: hitung luminance latar, lalu bandingkan kontras teks putih vs navy.
+function badgeTextColor(hexColor: string): string {
+  const hex = hexColor.replace('#', '');
+  if (hex.length !== 6 || /[^0-9a-fA-F]/.test(hex)) return '#ffffff';
+
+  const channel = (v: number) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  };
+  const relativeLuminance = (rgb: string) => {
+    const r = channel(parseInt(rgb.slice(1, 3), 16));
+    const g = channel(parseInt(rgb.slice(3, 5), 16));
+    const b = channel(parseInt(rgb.slice(5, 7), 16));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const contrastRatio = (l1: number, l2: number) =>
+    (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+
+  const bgLuminance = relativeLuminance(hexColor);
+  const againstWhite = contrastRatio(bgLuminance, 1);
+  const againstNavy = contrastRatio(bgLuminance, relativeLuminance('#212e5d'));
+  return againstNavy >= againstWhite ? '#212e5d' : '#ffffff';
+}
+
 export const MonopolyBoard: React.FC<MonopolyBoardProps> = ({
   steps,
   currentStepIndex,
@@ -188,8 +213,8 @@ export const MonopolyBoard: React.FC<MonopolyBoardProps> = ({
                   {/* Top Bar of Tile */}
                   <div className="flex items-center justify-between gap-1">
                     <span 
-                      className="text-[9px] font-black uppercase px-2 py-0.5 rounded border border-[#212e5d] text-white font-mono shadow-[1px_1px_0px_0px_#212e5d]"
-                      style={{ backgroundColor: step.color }}
+                      className="text-[9px] font-black uppercase px-2 py-0.5 rounded border border-[#212e5d] font-mono shadow-[1px_1px_0px_0px_#212e5d]"
+                      style={{ backgroundColor: step.color, color: badgeTextColor(step.color) }}
                     >
                       {step.type === 'start' ? 'MULAI' : step.type === 'finish' ? 'FINISH' : `BLOK 0${index}`}
                     </span>
