@@ -51,3 +51,13 @@ export interface SubmitVoteResponse {
   message: string;
   timestamp: string;
 }
+
+// Statistik partisipasi publik (endpoint /public/turnout, tanpa auth).
+// Hanya angka agregat; perolehan suara per paslon tidak pernah diekspos.
+export interface PublicTurnout {
+  totalVoters: number;
+  votedCount: number;
+  notVoted: number;
+  percentage: number;
+  timestamp: string;
+}

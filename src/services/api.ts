@@ -1,4 +1,4 @@
-import type { VoterProfile, Chair, SubmitVotePayload, SubmitVoteResponse } from '../types';
+import type { VoterProfile, Chair, SubmitVotePayload, SubmitVoteResponse, PublicTurnout } from '../types';
 
 // Production must explicitly configure VITE_API_BASE_URL. Never silently fall
 // back to localhost in a production build; that would send real ballots to a
@@ -96,11 +96,21 @@ export const api = {
   },
 
   async verifyReceipt(code: string): Promise<{ valid: boolean; receipt: string; status: string }> {
-    const res = await fetch(`${API_BASE_URL}/vote/receipt/${encodeURIComponent(code)}`);
-    const data = await res.json();
-    if (!res.ok) {
-      throw new Error(data.error || 'Tanda terima tidak ditemukan');
-    }
-    return data;
-  },
-};
+      const res = await fetch(`${API_BASE_URL}/vote/receipt/${encodeURIComponent(code)}`);
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Tanda terima tidak ditemukan');
+      }
+      return data;
+    },
+
+    // --- Statistik Publik (tanpa auth) ---
+    async getPublicTurnout(): Promise<PublicTurnout> {
+      const res = await fetch(`${API_BASE_URL}/public/turnout`);
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Gagal memuat statistik partisipasi');
+      }
+      return data;
+    },
+  };

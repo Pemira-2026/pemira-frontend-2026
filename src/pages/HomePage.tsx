@@ -14,6 +14,7 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { PemiraBoardJourney } from '../components/PemiraBoardJourney';
+import { LiveTurnoutCard } from '../components/LiveTurnoutCard';
 
 interface HomePageProps {
   onOpenDevModal?: () => void;
@@ -92,6 +93,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenDevModal }) => {
             </div>
           </div>
         </div>
+
+        {/* Live Turnout Card (Real-time participant count) */}
+        <LiveTurnoutCard />
 
         {/* Big Action Buttons */}
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
