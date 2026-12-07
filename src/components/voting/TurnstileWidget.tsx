@@ -34,6 +34,13 @@ export const TurnstileWidget: React.FC<TurnstileWidgetProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
+  const onVerifyRef = useRef(onVerify);
+  const onExpireRef = useRef(onExpire);
+  const onErrorRef = useRef(onError);
+  onVerifyRef.current = onVerify;
+  onExpireRef.current = onExpire;
+  onErrorRef.current = onError;
+
   const [isVerified, setIsVerified] = useState(false);
   const [hasRealWidget, setHasRealWidget] = useState(false);
   const [simulatedChecked, setSimulatedChecked] = useState(false);
@@ -42,8 +49,6 @@ export const TurnstileWidget: React.FC<TurnstileWidgetProps> = ({
   const isDevKey = !siteKey || siteKey.startsWith('1x00000000000000000000AA') || siteKey.includes('CHANGEME');
 
   useEffect(() => {
-    let script: HTMLScriptElement | null = null;
-
     const renderWidget = () => {
       if (!window.turnstile || !containerRef.current || widgetIdRef.current) return;
 
@@ -53,15 +58,15 @@ export const TurnstileWidget: React.FC<TurnstileWidgetProps> = ({
           theme: 'light',
           callback: (token: string) => {
             setIsVerified(true);
-            onVerify(token);
+            onVerifyRef.current(token);
           },
           'expired-callback': () => {
             setIsVerified(false);
-            if (onExpire) onExpire();
+            onExpireRef.current?.();
           },
           'error-callback': (err: any) => {
-            console.warn('Turnstile error, fallback available in dev mode', err);
-            if (onError) onError('Gagal memverifikasi Turnstile');
+            console.warn('Turnstile error:', err);
+            onErrorRef.current?.('Gagal memverifikasi Turnstile');
           },
         });
         widgetIdRef.current = id;
@@ -75,17 +80,22 @@ export const TurnstileWidget: React.FC<TurnstileWidgetProps> = ({
       if (window.turnstile) {
         renderWidget();
       } else {
-        script = document.createElement('script');
-        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-        script.async = true;
-        script.defer = true;
-        script.onload = () => {
-          renderWidget();
-        };
-        script.onerror = () => {
-          console.warn('Could not load Cloudflare Turnstile script, using fallback');
-        };
-        document.head.appendChild(script);
+        const existing = document.querySelector<HTMLScriptElement>(
+          'script[src^="https://challenges.cloudflare.com/turnstile/v0/api.js"]'
+        );
+        if (existing) {
+          existing.addEventListener('load', renderWidget, { once: true });
+        } else {
+          const script = document.createElement('script');
+          script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+          script.async = true;
+          script.defer = true;
+          script.addEventListener('load', renderWidget, { once: true });
+          script.addEventListener('error', () => {
+            console.warn('Could not load Cloudflare Turnstile script');
+          }, { once: true });
+          document.head.appendChild(script);
+        }
       }
     }
 
@@ -99,7 +109,7 @@ export const TurnstileWidget: React.FC<TurnstileWidgetProps> = ({
         widgetIdRef.current = null;
       }
     };
-  }, [siteKey, isDevKey, onVerify, onExpire, onError]);
+  }, [siteKey, isDevKey]);
 
   // Dev simulation handler
   const handleToggleSimulated = () => {
