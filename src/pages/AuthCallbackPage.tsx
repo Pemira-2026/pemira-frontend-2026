@@ -8,8 +8,10 @@ export const AuthCallbackPage: React.FC = () => {
   const { loginWithToken } = useAuth();
 
   useEffect(() => {
-    const token = searchParams.get('token');
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    const token = hashParams.get('token') || searchParams.get('token');
     if (token) {
+      window.history.replaceState(null, '', '/auth/callback');
       loginWithToken(token).then(() => {
         navigate('/booth');
       });
