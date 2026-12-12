@@ -1,56 +1,241 @@
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap');
 @import "tailwindcss";
 
-:root {
-  /* Official Brand Color Palette */
-  --color-bg: #efefef;
-  --color-navy-primary: #212e5d;
-  --color-navy-rich: #232f64;
-  --color-navy-slate: #57607e;
-  --color-soft-gray: #c8d1d9;
-  --color-periwinkle: #9ca5c7;
+/* ==========================================================================
+   PEMIRA 2026 — DESIGN TOKENS
+   Semua warna, font, radius, dan shadow UI berasal dari blok @theme di bawah.
+   Gunakan token (mis. `text-ink`, `bg-teal`, `shadow-board`) — JANGAN menulis
+   hex warna secara hardcode di dalam JSX.
+   ========================================================================== */
+@theme {
+  /* --- Brand: Navy (teks & struktur utama) --- */
+  --color-ink: #212e5d;
+  --color-ink-deep: #232f64;
+  --color-ink-soft: #2c3a70;
+  --color-ink-line: #38457a;
+
+  /* --- Netral --- */
+  --color-muted: #57607e;
+  --color-muted-soft: #7b8398;
+  --color-line: #c8d1d9;
+  --color-line-soft: #9ca5c7;
+  --color-line-light: #dde3e9;
+  --color-paper: #efefef;
+  --color-paper-2: #f7f9fa;
+  --color-mist: #e6eaef;
+
+  /* --- Aksen: Gold / Terracotta / Teal --- */
   --color-gold: #dca92b;
-  --color-terracotta: #9f5550;
+  --color-gold-deep: #c49520;
+  --color-gold-soft: #fdf4dc;
+  --color-clay: #9f5550;
+  --color-clay-deep: #87443f;
+  --color-clay-soft: #f7e9e8;
   --color-teal: #00828a;
+  --color-teal-deep: #006e74;
+  --color-teal-soft: #e0f2f3;
+
+  /* --- Status --- */
+  --color-success: #047857;
+  --color-success-soft: #d1fae5;
+  --color-success-line: #34d399;
+  --color-warn: #b45309;
+  --color-warn-soft: #fef3c7;
+  --color-warn-line: #fbbf24;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #ffe4e6;
+  --color-danger-line: #fb7185;
+
+  /* --- Tipografi --- */
+  --font-display: "Anton", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Bebas Neue", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
 }
 
-body {
-  background-color: #efefef;
-  color: #212e5d;
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  min-height: 100vh;
-  -webkit-font-smoothing: antialiased;
-  background-image: 
-    radial-gradient(#57607e 1px, transparent 1px), 
-    radial-gradient(#57607e 1px, #efefef 1px);
-  background-size: 26px 26px;
-  background-position: 0 0, 13px 13px;
-  background-attachment: fixed;
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background-image:
+      radial-gradient(var(--color-line-soft) 1px, transparent 1px),
+      radial-gradient(var(--color-line-soft) 1px, var(--color-paper) 1px);
+    background-size: 26px 26px;
+    background-position: 0 0, 13px 13px;
+    background-attachment: fixed;
+  }
+
+  /* Fokus keyboard yang konsisten & terlihat di seluruh aplikasi */
+  :focus-visible {
+    outline: 3px solid var(--color-teal);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  /* Scrollbar bergaya "papan" */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-soft) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--color-line-soft);
+    border: 2px solid var(--color-paper);
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  /* Hormati preferensi pengguna yang mengurangi animasi */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
-/* Brand Fonts */
+/* ==========================================================================
+   SHADOW "BOARD GAME" — satu-satunya gaya bayangan di aplikasi ini.
+   Ukuran: xs (2px) · sm (3px) · board (4px) · lg (6px) · xl (8px)
+   ========================================================================== */
+@utility shadow-board-xs {
+  box-shadow: 2px 2px 0 0 var(--color-ink);
+}
+@utility shadow-board-sm {
+  box-shadow: 3px 3px 0 0 var(--color-ink);
+}
+@utility shadow-board {
+  box-shadow: 4px 4px 0 0 var(--color-ink);
+}
+@utility shadow-board-lg {
+  box-shadow: 6px 6px 0 0 var(--color-ink);
+}
+@utility shadow-board-xl {
+  box-shadow: 8px 8px 0 0 var(--color-ink);
+}
+
+/* Varian berwarna (untuk state & aksen) */
+@utility shadow-board-xs-line {
+  box-shadow: 2px 2px 0 0 var(--color-line);
+}
+@utility shadow-board-xs-teal {
+  box-shadow: 2px 2px 0 0 var(--color-teal);
+}
+@utility shadow-board-xs-gold {
+  box-shadow: 2px 2px 0 0 var(--color-gold);
+}
+@utility shadow-board-xs-warn {
+  box-shadow: 2px 2px 0 0 var(--color-warn);
+}
+@utility shadow-board-sm-line {
+  box-shadow: 3px 3px 0 0 var(--color-line);
+}
+@utility shadow-board-sm-teal {
+  box-shadow: 3px 3px 0 0 var(--color-teal);
+}
+@utility shadow-board-sm-clay {
+  box-shadow: 3px 3px 0 0 var(--color-clay);
+}
+@utility shadow-board-sm-success {
+  box-shadow: 3px 3px 0 0 var(--color-success);
+}
+@utility shadow-board-sm-warn {
+  box-shadow: 3px 3px 0 0 var(--color-warn);
+}@utility shadow-board-sm-danger {
+  box-shadow: 3px 3px 0 0 var(--color-danger);
+}
+@utility shadow-board-teal {
+  box-shadow: 4px 4px 0 0 var(--color-teal);
+}
+@utility shadow-board-clay {
+  box-shadow: 4px 4px 0 0 var(--color-clay);
+}
+@utility shadow-board-gold {
+  box-shadow: 4px 4px 0 0 var(--color-gold);
+}
+@utility shadow-board-success {
+  box-shadow: 4px 4px 0 0 var(--color-success);
+}
+@utility shadow-board-warn {
+  box-shadow: 4px 4px 0 0 var(--color-warn);
+}
+@utility shadow-board-danger {
+  box-shadow: 4px 4px 0 0 var(--color-danger);
+}
+@utility shadow-board-lg-danger {
+  box-shadow: 6px 6px 0 0 var(--color-danger);
+}
+@utility shadow-board-md {
+  box-shadow: 5px 5px 0 0 var(--color-ink);
+}
+@utility shadow-board-md-ink-deep {
+  box-shadow: 5px 5px 0 0 var(--color-ink-deep);
+}
+@utility shadow-board-md-teal {
+  box-shadow: 5px 5px 0 0 var(--color-teal);
+}
+@utility shadow-board-md-gold {
+  box-shadow: 5px 5px 0 0 var(--color-gold);
+}
+@utility shadow-board-md-clay {
+  box-shadow: 5px 5px 0 0 var(--color-clay);
+}
+
+/* ==========================================================================
+   HELPER CLASSES (backward-compatible + utilitas umum)
+   ========================================================================== */
 .font-bebas {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: var(--font-title);
   letter-spacing: 0.05em;
 }
 
 .font-anton {
-  font-family: 'Anton', sans-serif;
+  font-family: var(--font-display);
   letter-spacing: 0.02em;
 }
 
-/* Board Game Tactile Panels & Cards */
+.code-font {
+  font-family: var(--font-mono);
+}
+
+/* Panel & kartu tactile ala papan permainan */
 .board-panel {
-  background: #ffffff;
-  border: 3px solid #212e5d;
-  box-shadow: 4px 4px 0px 0px #212e5d;
+  background: var(--color-paper-2);
+  border: 3px solid var(--color-ink);
+  box-shadow: 4px 4px 0 0 var(--color-ink);
   border-radius: 1.25rem;
 }
 
 .board-card {
   background: #ffffff;
-  border: 2px solid #212e5d;
-  box-shadow: 3px 3px 0px 0px #212e5d;
+  border: 2px solid var(--color-ink);
+  box-shadow: 3px 3px 0 0 var(--color-ink);
   border-radius: 0.875rem;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -60,22 +245,21 @@ body {
 }
 .board-card-hover:hover {
   transform: translate(-3px, -3px);
-  box-shadow: 6px 6px 0px 0px #212e5d;
+  box-shadow: 6px 6px 0 0 var(--color-ink);
 }
 
-/* Backward compatibility classes with brand styling */
 .glass-panel {
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 2px solid #212e5d;
-  box-shadow: 3px 3px 0px 0px #212e5d;
+  border: 2px solid var(--color-ink);
+  box-shadow: 3px 3px 0 0 var(--color-ink);
 }
 
 .glass-card {
   background: #ffffff;
-  border: 2px solid #212e5d;
-  box-shadow: 3px 3px 0px 0px #212e5d;
+  border: 2px solid var(--color-ink);
+  box-shadow: 3px 3px 0 0 var(--color-ink);
   border-radius: 1rem;
 }
 
@@ -84,22 +268,22 @@ body {
 }
 .glass-card-hover:hover {
   transform: translate(-3px, -3px);
-  box-shadow: 5px 5px 0px 0px #212e5d;
+  box-shadow: 5px 5px 0 0 var(--color-ink);
 }
 
 .shadow-glow {
-  box-shadow: 3px 3px 0px 0px #212e5d;
+  box-shadow: 3px 3px 0 0 var(--color-ink);
 }
 
 .shadow-glow-emerald {
-  box-shadow: 3px 3px 0px 0px #047857;
+  box-shadow: 3px 3px 0 0 var(--color-success);
 }
 
-/* Terracotta Vintage Rubber Stamp */
+/* Stempel karet vintage */
 .stamp-rubber {
-  border: 3px dashed #9f5550;
-  color: #9f5550;
-  font-family: 'Bebas Neue', sans-serif;
+  border: 3px dashed var(--color-clay);
+  color: var(--color-clay);
+  font-family: var(--font-title);
   letter-spacing: 0.12em;
   font-size: 1.1rem;
   line-height: 1;
@@ -109,17 +293,69 @@ body {
   transform: rotate(-8deg);
 }
 
-/* Diagonal Ribbon Tape (Terracotta Palette #9f5550) */
+/* Pita diagonal */
 .tape-strip {
-  background: #9f5550;
+  background: var(--color-clay);
   color: #ffffff;
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: var(--font-title);
   letter-spacing: 0.15em;
   border-top: 2px solid rgba(255, 255, 255, 0.6);
   border-bottom: 2px solid rgba(255, 255, 255, 0.6);
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.15);
 }
 
-.code-font {
-  font-family: 'JetBrains Mono', monospace;
+/* Scrollbar utilitas */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-line-soft);
+  border: 2px solid var(--color-paper);
+  border-radius: 999px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Konten dekoratif untuk pembaca layar */
+.sr-only-focusable:not(:focus):not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ==========================================================================
+   PRINT — hanya isi tanda terima yang dicetak
+   ========================================================================== */
+@media print {
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+  }
+
+  header,
+  footer,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  .print\:shadow-none {
+    box-shadow: none !important;
+  }
 }

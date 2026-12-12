@@ -48,3 +48,14 @@ Aplikasi akan aktif di `http://localhost:5173`.
 npm run build
 ```
 Hasil build statis tersimpan di folder `dist/` dan siap di-deploy ke Cloudflare Pages, Vercel, atau Nginx.
+
+---
+
+## 🎨 Design System
+
+Semua styling memakai **design token** (`src/index.css` → `@theme`) dan
+**komponen UI bersama** (`src/components/ui/`: `Button`, `Panel`, `Badge`, `Modal`).
+
+Lihat [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) untuk daftar token, varian
+komponen, dan aturan konsistensi (mis. tidak boleh menulis hex warna langsung).
+

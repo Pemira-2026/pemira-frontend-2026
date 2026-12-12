@@ -118,8 +118,8 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
   // 1. Loading State
   if (authLoading || (token && loading)) {
     return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center p-4 text-[#173059]">
-        <div className="w-12 h-12 border-4 border-slate-300 border-t-[#0c7a87] rounded-full animate-spin mb-4" />
+      <div className="min-h-[60vh] flex flex-col items-center justify-center p-4 text-ink">
+        <div className="w-12 h-12 border-4 border-line border-t-teal rounded-full animate-spin mb-4" />
         <p className="text-sm font-bold">Mempersiapkan Bilik Suara...</p>
       </div>
     );
@@ -128,21 +128,21 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
   // 2. Unauthenticated State
   if (!voter) {
     return (
-      <div className="max-w-md mx-auto px-4 py-16 text-center text-[#173059]">
-        <div className="bg-white p-8 sm:p-10 rounded-3xl border-4 border-[#1e293b] shadow-[6px_6px_0px_0px_#1e293b]">
-          <div className="w-16 h-16 rounded-2xl bg-[#173059] border-2 border-[#1e293b] text-white mx-auto flex items-center justify-center mb-6 shadow-[3px_3px_0px_0px_#000]">
-            <Vote className="w-8 h-8 text-amber-300" />
+      <div className="max-w-md mx-auto px-4 py-16 text-center text-ink">
+        <div className="bg-white p-8 sm:p-10 rounded-3xl border-4 border-ink shadow-board-lg">
+          <div className="w-16 h-16 rounded-2xl bg-ink border-2 border-ink text-white mx-auto flex items-center justify-center mb-6 shadow-[3px_3px_0px_0px_#000]">
+            <Vote className="w-8 h-8 text-gold" />
           </div>
           <span className="stamp-rubber text-[10px] mb-2">OTORISASI PEMILIH</span>
-          <h2 className="text-2xl font-black text-[#173059] mt-2">Masuk ke Bilik Suara</h2>
-          <p className="mt-2 text-xs sm:text-sm text-slate-600 font-medium">
+          <h2 className="text-2xl font-black text-ink mt-2">Masuk ke Bilik Suara</h2>
+          <p className="mt-2 text-xs sm:text-sm text-muted font-medium">
             Gunakan akun Google SSO resmi kampus untuk memverifikasi hak suara Anda pada DPT PEMIRA 2026.
           </p>
 
           <div className="mt-8 space-y-3">
             <a
               href={api.getGoogleLoginUrl()}
-              className="w-full py-3.5 px-6 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 font-black text-sm border-2 border-[#1e293b] shadow-[3px_3px_0px_0px_#1e293b] transition-all flex items-center justify-center gap-3 active:translate-x-0.5 active:translate-y-0.5"
+              className="w-full py-3.5 px-6 rounded-2xl bg-white hover:bg-paper-2 text-ink-deep font-black text-sm border-2 border-ink shadow-board-sm transition-all flex items-center justify-center gap-3 active:translate-x-0.5 active:translate-y-0.5"
             >
               <svg className="w-5 h-5" viewBox="0 0 24 24">
                 <path
@@ -167,15 +167,15 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
 
             <button
               onClick={onOpenDevModal}
-              className="w-full py-3.5 px-6 rounded-2xl bg-[#0c7a87] hover:bg-[#095f69] text-white font-black text-sm border-2 border-[#1e293b] shadow-[3px_3px_0px_0px_#1e293b] transition-all flex items-center justify-center gap-2 active:translate-x-0.5 active:translate-y-0.5"
+              className="w-full py-3.5 px-6 rounded-2xl bg-teal hover:bg-teal-deep text-white font-black text-sm border-2 border-ink shadow-board-sm transition-all flex items-center justify-center gap-2 active:translate-x-0.5 active:translate-y-0.5"
             >
-              <Sparkles className="w-4 h-4 text-amber-300" />
+              <Sparkles className="w-4 h-4 text-gold" />
               <span>Simulasi Uji Coba Akun (Dev Mode)</span>
             </button>
           </div>
 
-          <div className="mt-6 pt-6 border-t-2 border-slate-200 text-[11px] text-slate-500 font-semibold flex items-center justify-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-600" />
+          <div className="mt-6 pt-6 border-t-2 border-line-light text-[11px] text-muted-soft font-semibold flex items-center justify-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-success" />
             <span>Dilindungi Single Session & Dynamic State CSRF Protection</span>
           </div>
         </div>
@@ -186,28 +186,28 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
   // 3. Already Voted State
   if (voter.hasVoted) {
     return (
-      <div className="max-w-xl mx-auto px-4 py-16 text-center text-[#173059]">
-        <div className="bg-white p-8 sm:p-10 rounded-3xl border-4 border-[#1e293b] shadow-[6px_6px_0px_0px_#1e293b]">
-          <div className="w-16 h-16 rounded-3xl bg-emerald-100 border-2 border-emerald-600 text-emerald-700 mx-auto flex items-center justify-center mb-4 shadow-[3px_3px_0px_0px_#047857]">
+      <div className="max-w-xl mx-auto px-4 py-16 text-center text-ink">
+        <div className="bg-white p-8 sm:p-10 rounded-3xl border-4 border-ink shadow-board-lg">
+          <div className="w-16 h-16 rounded-3xl bg-success-soft border-2 border-success text-success mx-auto flex items-center justify-center mb-4 shadow-board-sm-success">
             <CheckCircle className="w-8 h-8" />
           </div>
           <span className="stamp-rubber text-[10px]">SUDAH COBLOS</span>
-          <h2 className="text-2xl sm:text-3xl font-black text-[#173059] mt-3">Terima Kasih, {voter.fullName}!</h2>
-          <p className="mt-2 text-sm text-slate-600 font-medium leading-relaxed">
+          <h2 className="text-2xl sm:text-3xl font-black text-ink mt-3">Terima Kasih, {voter.fullName}!</h2>
+          <p className="mt-2 text-sm text-muted font-medium leading-relaxed">
             Anda telah berhasil menyalurkan hak suara Anda pada PEMIRA 2026. Suara Anda telah aman tersimpan di dalam kotak suara anonim.
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <button
               onClick={() => navigate('/receipt')}
-              className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-[#173059] hover:bg-[#1f3f73] text-white font-black text-sm border-2 border-[#1e293b] shadow-[3px_3px_0px_0px_#1e293b] transition-all flex items-center justify-center gap-2 active:translate-x-0.5 active:translate-y-0.5"
+              className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-ink hover:bg-ink-deep text-white font-black text-sm border-2 border-ink shadow-board-sm transition-all flex items-center justify-center gap-2 active:translate-x-0.5 active:translate-y-0.5"
             >
               <FileText className="w-4 h-4" />
               <span>Lihat Tanda Terima Digital</span>
             </button>
             <button
               onClick={() => navigate('/verify-receipt')}
-              className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-[#0c7a87] font-black text-sm border-2 border-[#1e293b] shadow-[3px_3px_0px_0px_#1e293b] transition-all active:translate-x-0.5 active:translate-y-0.5"
+              className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-white hover:bg-paper-2 text-teal font-black text-sm border-2 border-ink shadow-board-sm transition-all active:translate-x-0.5 active:translate-y-0.5"
             >
               Cek Keabsahan Token
             </button>
@@ -220,11 +220,11 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
   // 4. Error State
   if (error || chairs.length === 0) {
     return (
-      <div className="max-w-md mx-auto px-4 py-16 text-center text-[#173059]">
-        <div className="bg-white p-8 rounded-3xl border-4 border-rose-600 shadow-[6px_6px_0px_0px_#b91c1c]">
-          <AlertCircle className="w-12 h-12 text-rose-600 mx-auto mb-4" />
-          <h3 className="text-lg font-black text-rose-800">Tidak Ada Kategori Pemilihan</h3>
-          <p className="text-xs text-slate-600 mt-2 font-medium">{error || 'Data kursi pemilihan belum tersedia untuk jurusan Anda.'}</p>
+      <div className="max-w-md mx-auto px-4 py-16 text-center text-ink">
+        <div className="bg-white p-8 rounded-3xl border-4 border-danger shadow-board-lg-danger">
+          <AlertCircle className="w-12 h-12 text-danger mx-auto mb-4" />
+          <h3 className="text-lg font-black text-danger">Tidak Ada Kategori Pemilihan</h3>
+          <p className="text-xs text-muted mt-2 font-medium">{error || 'Data kursi pemilihan belum tersedia untuk jurusan Anda.'}</p>
         </div>
       </div>
     );
@@ -232,22 +232,22 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
 
   // 5. Active Voting Booth Experience
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-32 text-[#173059]">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-32 text-ink">
       
       {/* Voter Profile Banner */}
-      <div className="bg-white p-4 sm:p-5 rounded-2xl mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-3 border-[#1e293b] shadow-[4px_4px_0px_0px_#1e293b]">
+      <div className="bg-white p-4 sm:p-5 rounded-2xl mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-3 border-ink shadow-board">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse border border-emerald-700" />
-            <h1 className="text-lg sm:text-xl font-black text-[#173059]">Bilik Suara Resmi PEMIRA 2026</h1>
+            <span className="w-3 h-3 rounded-full bg-success animate-pulse border border-success" />
+            <h1 className="text-lg sm:text-xl font-black text-ink">Bilik Suara Resmi PEMIRA 2026</h1>
           </div>
-          <p className="text-xs text-slate-600 mt-1 font-medium">
-            Pemilih: <strong className="text-[#173059] font-black">{voter.fullName}</strong> ({voter.nim}) • Jurusan:{' '}
-            <strong className="text-[#0c7a87] font-black">{voter.major}</strong>
+          <p className="text-xs text-muted mt-1 font-medium">
+            Pemilih: <strong className="text-ink font-black">{voter.fullName}</strong> ({voter.nim}) • Jurusan:{' '}
+            <strong className="text-teal font-black">{voter.major}</strong>
           </p>
         </div>
-        <div className="px-3.5 py-1.5 rounded-xl bg-teal-50 border-2 border-[#0c7a87] text-xs font-black text-[#0c7a87] flex items-center gap-1.5 shadow-[1px_1px_0px_0px_#0c7a87]">
-          <ShieldCheck className="w-4 h-4 text-emerald-600" />
+        <div className="px-3.5 py-1.5 rounded-xl bg-teal-soft border-2 border-teal text-xs font-black text-teal flex items-center gap-1.5 shadow-board-teal">
+          <ShieldCheck className="w-4 h-4 text-success" />
           <span>Zero-Linkability Guard Aktif</span>
         </div>
       </div>
@@ -264,17 +264,17 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
               onClick={() => setActiveChairId(chair.id)}
               className={`px-5 py-3 rounded-2xl font-black text-xs sm:text-sm whitespace-nowrap transition-all flex items-center gap-2 border-2 ${
                 isActive
-                  ? 'bg-[#173059] text-white border-[#1e293b] shadow-[3px_3px_0px_0px_#1e293b]'
-                  : 'bg-white text-slate-700 hover:text-black border-slate-400 shadow-[2px_2px_0px_0px_#94a3b8]'
+                  ? 'bg-ink text-white border-ink shadow-board-sm'
+                  : 'bg-white text-ink-soft hover:text-black border-line-soft shadow-[2px_2px_0px_0px_#94a3b8]'
               }`}
             >
               <span>{chair.name}</span>
               {isSelected ? (
-                <span className="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold shadow-sm">
+                <span className="w-5 h-5 rounded-full bg-success text-white flex items-center justify-center text-xs font-bold shadow-sm">
                   ✓
                 </span>
               ) : (
-                <span className="w-2.5 h-2.5 rounded-full bg-slate-400" />
+                <span className="w-2.5 h-2.5 rounded-full bg-line-soft" />
               )}
             </button>
           );
@@ -286,11 +286,11 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
         <div>
           <div className="mb-6 flex items-center justify-between">
             <div>
-              <h2 className="text-xl sm:text-2xl font-black text-[#173059]">{activeChair.name}</h2>
-              <p className="text-xs text-slate-600 font-medium mt-1">Pilih 1 pasangan calon untuk kategori ini.</p>
+              <h2 className="text-xl sm:text-2xl font-black text-ink">{activeChair.name}</h2>
+              <p className="text-xs text-muted font-medium mt-1">Pilih 1 pasangan calon untuk kategori ini.</p>
             </div>
             {selections[activeChair.id] && (
-              <span className="px-3 py-1 rounded-full bg-emerald-100 border-2 border-emerald-500 text-emerald-800 text-xs font-black">
+              <span className="px-3 py-1 rounded-full bg-success-soft border-2 border-success-line text-success text-xs font-black">
                 ✓ Pilihan Tersimpan
               </span>
             )}
@@ -306,47 +306,47 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
                     key={cand.id}
                     className={`relative rounded-3xl p-6 transition-all duration-200 flex flex-col justify-between border-3 ${
                       isSelected
-                        ? 'bg-amber-50 border-[#1e293b] shadow-[6px_6px_0px_0px_#1e293b] ring-2 ring-amber-400'
-                        : 'bg-white border-[#1e293b] shadow-[4px_4px_0px_0px_#1e293b] hover:-translate-y-1'
+                        ? 'bg-warn-soft border-ink shadow-board-lg ring-2 ring-warn-line'
+                        : 'bg-white border-ink shadow-board hover:-translate-y-1'
                     }`}
                   >
                     {/* Ballot Number Badge */}
                     <div className="flex items-center justify-between mb-4">
-                      <div className="w-12 h-12 rounded-2xl bg-[#173059] text-white font-black text-xl flex items-center justify-center border-2 border-[#1e293b] shadow-[2px_2px_0px_0px_#1e293b]">
+                      <div className="w-12 h-12 rounded-2xl bg-ink text-white font-black text-xl flex items-center justify-center border-2 border-ink shadow-board-xs">
                         #{cand.ballotNumber}
                       </div>
                       {isSelected && (
-                        <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border-2 border-emerald-600 text-xs font-black flex items-center gap-1 shadow-sm">
-                          <CheckCircle className="w-3.5 h-3.5 text-emerald-700" />
+                        <span className="px-3 py-1 rounded-full bg-success-soft text-success border-2 border-success text-xs font-black flex items-center gap-1 shadow-sm">
+                          <CheckCircle className="w-3.5 h-3.5 text-success" />
                           Pilihan Anda
                         </span>
                       )}
                     </div>
 
                     {/* Image / Placeholder */}
-                    <div className="h-44 rounded-2xl overflow-hidden bg-slate-100 border-2 border-slate-700 flex items-center justify-center mb-4">
+                    <div className="h-44 rounded-2xl overflow-hidden bg-mist border-2 border-ink-soft flex items-center justify-center mb-4">
                       {cand.imageUrl ? (
                         <img src={cand.imageUrl} alt={cand.leaderName} className="w-full h-full object-cover" />
                       ) : (
                         <div className="text-center p-4">
-                          <Award className="w-10 h-10 text-slate-500 mx-auto mb-2 opacity-70" />
-                          <span className="text-xs font-bold text-slate-600">Paslon No. {cand.ballotNumber}</span>
+                          <Award className="w-10 h-10 text-muted-soft mx-auto mb-2 opacity-70" />
+                          <span className="text-xs font-bold text-muted">Paslon No. {cand.ballotNumber}</span>
                         </div>
                       )}
                     </div>
 
                     {/* Candidate Names */}
                     <div className="mb-6">
-                      <h3 className="text-lg font-black text-[#173059] leading-snug">
+                      <h3 className="text-lg font-black text-ink leading-snug">
                         {cand.leaderName}
                         {cand.viceName && (
-                          <span className="block text-sm font-bold text-slate-600 mt-0.5">
+                          <span className="block text-sm font-bold text-muted mt-0.5">
                             & {cand.viceName}
                           </span>
                         )}
                       </h3>
                       {cand.vision && (
-                        <p className="mt-2 text-xs text-slate-600 line-clamp-2 italic font-medium">"{cand.vision}"</p>
+                        <p className="mt-2 text-xs text-muted line-clamp-2 italic font-medium">"{cand.vision}"</p>
                       )}
                     </div>
 
@@ -357,7 +357,7 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
                           setModalCandidate(cand);
                           setModalChairName(activeChair.name);
                         }}
-                        className="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold border-2 border-slate-400 transition-colors flex items-center justify-center gap-1 shadow-[1px_1px_0px_0px_#000]"
+                        className="py-2.5 px-3 rounded-xl bg-mist hover:bg-mist text-ink-deep text-xs font-bold border-2 border-line-soft transition-colors flex items-center justify-center gap-1 shadow-board-xs"
                       >
                         <FileText className="w-3.5 h-3.5" />
                         <span>Visi Misi</span>
@@ -365,10 +365,10 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
 
                       <button
                         onClick={() => handleSelectCandidate(activeChair.id, cand.id)}
-                        className={`py-2.5 px-3 rounded-xl text-xs font-black border-2 border-[#1e293b] transition-all flex items-center justify-center gap-1 shadow-[2px_2px_0px_0px_#1e293b] active:translate-x-0.5 active:translate-y-0.5 ${
+                        className={`py-2.5 px-3 rounded-xl text-xs font-black border-2 border-ink transition-all flex items-center justify-center gap-1 shadow-board-xs active:translate-x-0.5 active:translate-y-0.5 ${
                           isSelected
-                            ? 'bg-emerald-600 text-white'
-                            : 'bg-[#173059] hover:bg-[#1f3f73] text-white'
+                            ? 'bg-success text-white'
+                            : 'bg-ink hover:bg-ink-deep text-white'
                         }`}
                       >
                         <span>{isSelected ? '✓ Terpilih' : 'Coblos'}</span>
@@ -378,7 +378,7 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
                 );
               })
             ) : (
-              <div className="col-span-full text-center py-12 bg-white rounded-3xl border-3 border-slate-400 text-slate-500 font-bold text-sm">
+              <div className="col-span-full text-center py-12 bg-white rounded-3xl border-3 border-line-soft text-muted-soft font-bold text-sm">
                 Belum ada calon yang didaftarkan untuk kategori ini.
               </div>
             )}
@@ -387,17 +387,17 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
       )}
 
       {/* Floating Bottom Sticky Bar */}
-      <div className="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t-4 border-[#1e293b] p-4 shadow-[0_-4px_12px_rgba(0,0,0,0.08)]">
+      <div className="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t-4 border-ink p-4 shadow-[0_-4px_12px_rgba(0,0,0,0.08)]">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-amber-100 border-2 border-[#1e293b] text-[#173059] flex items-center justify-center font-black text-sm shadow-[2px_2px_0px_0px_#1e293b]">
+            <div className="w-11 h-11 rounded-xl bg-warn-soft border-2 border-ink text-ink flex items-center justify-center font-black text-sm shadow-board-xs">
               {selectedCount}/{totalChairs}
             </div>
             <div>
-              <div className="text-sm font-black text-[#173059]">
+              <div className="text-sm font-black text-ink">
                 {allSelected ? 'Seluruh Kursi Selesai Dipilih!' : `${selectedCount} dari ${totalChairs} Kursi Dipilih`}
               </div>
-              <div className="text-xs text-slate-600 font-medium">
+              <div className="text-xs text-muted font-medium">
                 {allSelected ? 'Anda siap melakukan verifikasi & submit ke kotak suara.' : 'Lengkapi pilihan pada seluruh tab kategori.'}
               </div>
             </div>
@@ -406,7 +406,7 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
           <button
             disabled={!allSelected}
             onClick={() => setIsReviewOpen(true)}
-            className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-black text-sm border-2 border-[#1e293b] shadow-[3px_3px_0px_0px_#1e293b] transition-all flex items-center justify-center gap-2 active:translate-x-0.5 active:translate-y-0.5"
+            className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-success hover:bg-success disabled:opacity-40 disabled:cursor-not-allowed text-white font-black text-sm border-2 border-ink shadow-board-sm transition-all flex items-center justify-center gap-2 active:translate-x-0.5 active:translate-y-0.5"
           >
             <span>Konfirmasi & Kirim Suara</span>
             <ArrowRight className="w-4 h-4" />

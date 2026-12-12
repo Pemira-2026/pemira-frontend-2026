@@ -21,9 +21,9 @@ export const AuthCallbackPage: React.FC = () => {
   }, [searchParams, loginWithToken, navigate]);
 
   return (
-    <div className="min-h-[70vh] flex flex-col items-center justify-center">
-      <div className="w-12 h-12 rounded-2xl border-4 border-indigo-500 border-t-transparent animate-spin mb-4" />
-      <p className="text-sm font-semibold text-slate-400">Menyinkronkan sesi login SSO kampus...</p>
+    <div className="min-h-[70vh] flex flex-col items-center justify-center" role="status" aria-live="polite">
+      <div className="w-12 h-12 rounded-2xl border-4 border-teal border-t-transparent animate-spin mb-4" />
+      <p className="text-sm font-semibold text-muted">Menyinkronkan sesi login SSO kampus...</p>
     </div>
   );
 };

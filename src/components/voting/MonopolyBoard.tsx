@@ -10,6 +10,7 @@ import {
   HelpCircle
 } from 'lucide-react';
 import type { Chair } from '../../types';
+import { Button } from '../ui';
 
 export interface BoardStep {
   id: string;
@@ -33,9 +34,23 @@ interface MonopolyBoardProps {
   onOpenTutorial: () => void;
 }
 
+// Peta nilai hex untuk token warna (agar kontras teks bisa dihitung)
+const TOKEN_HEX: Record<string, string> = {
+  'var(--color-gold)': '#dca92b',
+  'var(--color-teal)': '#00828a',
+  'var(--color-clay)': '#9f5550',
+  'var(--color-muted)': '#57607e',
+  'var(--color-line-soft)': '#9ca5c7',
+  'var(--color-paper)': '#efefef',
+  'var(--color-ink)': '#212e5d',
+};
+
+const INK_HEX = '#212e5d';
+
 // Pilih warna teks dengan kontras terbaik (standar WCAG) di atas warna badge
 // apa pun: hitung luminance latar, lalu bandingkan kontras teks putih vs navy.
-function badgeTextColor(hexColor: string): string {
+function badgeTextColor(color: string): string {
+  const hexColor = TOKEN_HEX[color] ?? color;
   const hex = hexColor.replace('#', '');
   if (hex.length !== 6 || /[^0-9a-fA-F]/.test(hex)) return '#ffffff';
 
@@ -54,8 +69,8 @@ function badgeTextColor(hexColor: string): string {
 
   const bgLuminance = relativeLuminance(hexColor);
   const againstWhite = contrastRatio(bgLuminance, 1);
-  const againstNavy = contrastRatio(bgLuminance, relativeLuminance('#212e5d'));
-  return againstNavy >= againstWhite ? '#212e5d' : '#ffffff';
+  const againstNavy = contrastRatio(bgLuminance, relativeLuminance(INK_HEX));
+  return againstNavy >= againstWhite ? INK_HEX : '#ffffff';
 }
 
 export const MonopolyBoard: React.FC<MonopolyBoardProps> = ({
@@ -79,7 +94,7 @@ export const MonopolyBoard: React.FC<MonopolyBoardProps> = ({
   }, [currentStepIndex]);
 
   return (
-    <div className="relative w-full overflow-hidden rounded-3xl bg-white border-3 border-[#212e5d] shadow-[6px_6px_0px_0px_#212e5d] text-[#212e5d] font-sans p-4 sm:p-6 md:p-8">
+    <div className="relative w-full overflow-hidden rounded-3xl bg-white border-3 border-ink shadow-board-lg text-ink font-sans p-4 sm:p-6 md:p-8">
       {/* Background Dot Grid (matches homepage body pattern) */}
       <div 
         className="absolute inset-0 opacity-[0.05] pointer-events-none rounded-3xl"
@@ -91,37 +106,34 @@ export const MonopolyBoard: React.FC<MonopolyBoardProps> = ({
       />
 
       {/* Decorative Board Bevel Corners */}
-      <div className="absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-[#dca92b] pointer-events-none" />
-      <div className="absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-[#dca92b] pointer-events-none" />
-      <div className="absolute bottom-2 left-2 w-4 h-4 border-b-2 border-l-2 border-[#dca92b] pointer-events-none" />
-      <div className="absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-[#dca92b] pointer-events-none" />
+      <div className="absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-gold pointer-events-none" />
+      <div className="absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-gold pointer-events-none" />
+      <div className="absolute bottom-2 left-2 w-4 h-4 border-b-2 border-l-2 border-gold pointer-events-none" />
+      <div className="absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-gold pointer-events-none" />
 
       {/* Header Info Bar */}
-      <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b-2 border-[#c8d1d9]">
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b-2 border-line">
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-[#dca92b] text-[#212e5d] font-black flex items-center justify-center shadow-[2px_2px_0px_0px_#212e5d] border-2 border-[#212e5d] text-sm">
+          <div className="w-9 h-9 rounded-xl bg-gold text-ink font-black flex items-center justify-center shadow-board-xs border-2 border-ink text-sm">
             26
           </div>
           <div>
-            <h3 className="text-sm sm:text-base font-black tracking-wide uppercase text-[#212e5d] flex items-center gap-2">
+            <h3 className="text-sm sm:text-base font-black tracking-wide uppercase text-ink flex items-center gap-2">
               <span>Papan Bilik Suara PEMIRA</span>
             </h3>
-            <p className="text-[11px] text-[#57607e] font-semibold">
+            <p className="text-[11px] text-muted font-semibold">
               Langkahkan pion melintasi setiap kursi pemilihan hingga kotak suara akhir
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
-          <button
-            onClick={onOpenTutorial}
-            className="px-3 py-1.5 rounded-xl bg-[#efefef] hover:bg-[#c8d1d9] text-[#212e5d] text-xs font-bold flex items-center gap-1.5 border-2 border-[#212e5d] shadow-[2px_2px_0px_0px_#212e5d] transition-all cursor-pointer active:translate-x-0.5 active:translate-y-0.5"
-          >
-            <HelpCircle className="w-3.5 h-3.5 text-[#9f5550]" />
+          <Button variant="outline" size="sm" onClick={onOpenTutorial}>
+            <HelpCircle className="w-3.5 h-3.5 text-clay" />
             <span>Tata Cara</span>
-          </button>
+          </Button>
 
-          <div className="bg-[#212e5d] px-3 py-1.5 rounded-xl border-2 border-[#212e5d] shadow-[2px_2px_0px_0px_#212e5d] text-xs font-mono font-bold text-[#dca92b]">
+          <div className="bg-ink px-3 py-1.5 rounded-xl border-2 border-ink shadow-board-xs text-xs font-mono font-bold text-gold">
             Langkah {currentStepIndex + 1} / {steps.length}
           </div>
         </div>
@@ -140,7 +152,7 @@ export const MonopolyBoard: React.FC<MonopolyBoardProps> = ({
           className="min-w-[700px] lg:min-w-full flex items-center justify-between gap-4 sm:gap-6 relative pt-12 pb-6"
         >
           {/* Animated Connecting Track Rail */}
-          <div className="absolute top-1/2 left-8 right-8 h-3 -translate-y-1 bg-gradient-to-r from-[#dca92b] via-[#00828a] to-[#9f5550] rounded-full shadow-[0_2px_0px_#212e5d] opacity-60 z-0" />
+          <div className="absolute top-1/2 left-8 right-8 h-3 -translate-y-1 bg-gradient-to-r from-gold via-teal to-clay rounded-full shadow-[0_2px_0px_var(--color-ink)] opacity-60 z-0" />
 
           {/* Render Tiles */}
           {steps.map((step, index) => {
@@ -180,20 +192,20 @@ export const MonopolyBoard: React.FC<MonopolyBoardProps> = ({
                     className="absolute -top-14 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center pointer-events-none"
                   >
                     {/* Pawn Token Tag */}
-                    <span className="bg-[#dca92b] text-[#212e5d] font-black text-[9px] uppercase px-2 py-0.5 rounded border-2 border-[#212e5d] shadow-[2px_2px_0px_0px_#212e5d] whitespace-nowrap mb-1 animate-pulse">
+                    <span className="bg-gold text-ink font-black text-[9px] uppercase px-2 py-0.5 rounded border-2 border-ink shadow-board-xs whitespace-nowrap mb-1 animate-pulse">
                       Pion Pemilih
                     </span>
 
                     {/* 3D Pawn Figurine Shape */}
                     <div className="relative">
                       {/* Pawn Head */}
-                      <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-[#dca92b] via-yellow-300 to-white shadow-[0_0_12px_rgba(220,169,43,0.8)] border-2 border-[#212e5d] flex items-center justify-center">
-                        <Sparkles className="w-3.5 h-3.5 text-[#212e5d]" />
+                      <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-gold via-yellow-300 to-white shadow-[0_0_12px_rgba(220,169,43,0.8)] border-2 border-ink flex items-center justify-center">
+                        <Sparkles className="w-3.5 h-3.5 text-ink" />
                       </div>
                       {/* Pawn Body */}
-                      <div className="w-5 h-4 bg-gradient-to-b from-[#dca92b] to-[#b8861e] mx-auto -mt-1 rounded-sm shadow-sm" />
+                      <div className="w-5 h-4 bg-gradient-to-b from-gold to-gold-deep mx-auto -mt-1 rounded-sm shadow-sm" />
                       {/* Pawn Base */}
-                      <div className="w-8 h-2.5 rounded-full bg-gradient-to-r from-[#212e5d] via-[#57607e] to-[#212e5d] shadow-md border border-[#212e5d] -mt-0.5" />
+                      <div className="w-8 h-2.5 rounded-full bg-gradient-to-r from-ink via-muted to-ink shadow-md border border-ink -mt-0.5" />
                     </div>
                   </motion.div>
                 )}
@@ -204,16 +216,16 @@ export const MonopolyBoard: React.FC<MonopolyBoardProps> = ({
                   whileTap={{ y: 0 }}
                   className={`relative rounded-2xl p-4 transition-all duration-300 border-3 flex flex-col justify-between min-h-[160px] ${
                     isCurrent
-                      ? 'bg-white border-[#212e5d] shadow-[0_8px_0px_0px_#212e5d] scale-105 z-20 ring-2 ring-[#dca92b]'
+                      ? 'bg-white border-ink shadow-[0_8px_0px_0px_#212e5d] scale-105 z-20 ring-2 ring-gold'
                       : isPassed
-                      ? 'bg-[#efefef] border-[#00828a] shadow-[0_5px_0px_0px_#00828a]'
-                      : 'bg-[#efefef]/70 border-[#c8d1d9] shadow-[0_4px_0px_0px_#c8d1d9] opacity-75 hover:opacity-100 hover:border-[#57607e]'
+                      ? 'bg-paper border-teal shadow-[0_5px_0px_0px_#00828a]'
+                      : 'bg-paper/70 border-line shadow-[0_4px_0px_0px_#c8d1d9] opacity-75 hover:opacity-100 hover:border-muted'
                   }`}
                 >
                   {/* Top Bar of Tile */}
                   <div className="flex items-center justify-between gap-1">
                     <span 
-                      className="text-[9px] font-black uppercase px-2 py-0.5 rounded border border-[#212e5d] font-mono shadow-[1px_1px_0px_0px_#212e5d]"
+                      className="text-[9px] font-black uppercase px-2 py-0.5 rounded border border-ink font-mono shadow-board"
                       style={{ backgroundColor: step.color, color: badgeTextColor(step.color) }}
                     >
                       {step.type === 'start' ? 'MULAI' : step.type === 'finish' ? 'FINISH' : `BLOK 0${index}`}
@@ -222,13 +234,13 @@ export const MonopolyBoard: React.FC<MonopolyBoardProps> = ({
                     {/* Completion Status Badge */}
                     <div>
                       {step.isCompleted ? (
-                        <div className="w-5 h-5 rounded-full bg-[#00828a] text-white flex items-center justify-center shadow-[1px_1px_0px_0px_#212e5d] border border-[#212e5d]">
+                        <div className="w-5 h-5 rounded-full bg-teal text-white flex items-center justify-center shadow-board border border-ink">
                           <CheckCircle2 className="w-3.5 h-3.5 stroke-[3]" />
                         </div>
                       ) : isCurrent ? (
-                        <div className="w-2.5 h-2.5 rounded-full bg-[#dca92b] animate-ping border border-[#212e5d]" />
+                        <div className="w-2.5 h-2.5 rounded-full bg-gold animate-ping border border-ink" />
                       ) : isFuture ? (
-                        <Lock className="w-3.5 h-3.5 text-[#c8d1d9]" />
+                        <Lock className="w-3.5 h-3.5 text-line" />
                       ) : null}
                     </div>
                   </div>
@@ -237,29 +249,29 @@ export const MonopolyBoard: React.FC<MonopolyBoardProps> = ({
                   <div className="my-2.5 text-center">
                     {step.type === 'start' ? (
                       <div className="flex flex-col items-center justify-center">
-                        <div className="font-black text-2xl sm:text-3xl tracking-tight text-[#212e5d] drop-shadow-[2px_2px_0px_#dca92b] leading-none flex items-center gap-1 group-hover:scale-105 transition-transform">
+                        <div className="font-black text-2xl sm:text-3xl tracking-tight text-ink drop-shadow-[2px_2px_0px_var(--color-gold)] leading-none flex items-center gap-1 group-hover:scale-105 transition-transform">
                           <span>GO!</span>
-                          <ArrowRight className="w-5 h-5 text-[#9f5550]" />
+                          <ArrowRight className="w-5 h-5 text-clay" />
                         </div>
-                        <span className="text-[10px] font-bold text-[#57607e] uppercase tracking-wider mt-1">
+                        <span className="text-[10px] font-bold text-muted uppercase tracking-wider mt-1">
                           Titik Awal
                         </span>
                       </div>
                     ) : step.type === 'finish' ? (
                       <div className="flex flex-col items-center justify-center">
-                        <div className="w-9 h-9 rounded-xl bg-[#212e5d] flex items-center justify-center text-[#dca92b] shadow-[2px_2px_0px_0px_#212e5d] border-2 border-[#212e5d] mx-auto mb-1">
+                        <div className="w-9 h-9 rounded-xl bg-ink flex items-center justify-center text-gold shadow-board-xs border-2 border-ink mx-auto mb-1">
                           <Vote className="w-5 h-5" />
                         </div>
-                        <span className="font-black text-xs sm:text-sm text-[#212e5d] uppercase tracking-wide">
+                        <span className="font-black text-xs sm:text-sm text-ink uppercase tracking-wide">
                           Kotak Suara
                         </span>
                       </div>
                     ) : (
                       <div className="text-left">
-                        <span className="text-[10px] font-bold text-[#57607e] block truncate">
+                        <span className="text-[10px] font-bold text-muted block truncate">
                           {step.subtitle}
                         </span>
-                        <h4 className="text-xs sm:text-sm font-black text-[#212e5d] line-clamp-2 leading-tight mt-0.5">
+                        <h4 className="text-xs sm:text-sm font-black text-ink line-clamp-2 leading-tight mt-0.5">
                           {step.title}
                         </h4>
                       </div>
@@ -267,24 +279,24 @@ export const MonopolyBoard: React.FC<MonopolyBoardProps> = ({
                   </div>
 
                   {/* Tile Footer Status */}
-                  <div className="pt-2 border-t-2 border-[#c8d1d9] text-[10px]">
+                  <div className="pt-2 border-t-2 border-line text-[10px]">
                     {step.type === 'start' ? (
-                      <span className="text-[#00828a] font-bold block text-center">
+                      <span className="text-teal font-bold block text-center">
                         DPT Terverifikasi
                       </span>
                     ) : step.type === 'finish' ? (
-                      <span className="text-[#212e5d] font-bold block text-center">
+                      <span className="text-ink font-bold block text-center">
                         Submit Suara
                       </span>
                     ) : step.selectedCandidateName ? (
-                      <div className="truncate text-[#00828a] font-bold flex items-center gap-1">
-                        <span className="w-3.5 h-3.5 rounded bg-[#dca92b] text-[#212e5d] text-[8px] font-black flex items-center justify-center shrink-0 border border-[#212e5d]">
+                      <div className="truncate text-teal font-bold flex items-center gap-1">
+                        <span className="w-3.5 h-3.5 rounded bg-gold text-ink text-[8px] font-black flex items-center justify-center shrink-0 border border-ink">
                           #{step.ballotNumber}
                         </span>
                         <span className="truncate">{step.selectedCandidateName}</span>
                       </div>
                     ) : (
-                      <span className={`block font-semibold ${isCurrent ? 'text-[#dca92b] font-bold' : 'text-[#9ca5c7]'}`}>
+                      <span className={`block font-semibold ${isCurrent ? 'text-gold font-bold' : 'text-line-soft'}`}>
                         {isCurrent ? 'Sedang Memilih...' : 'Belum Dipilih'}
                       </span>
                     )}
@@ -297,12 +309,12 @@ export const MonopolyBoard: React.FC<MonopolyBoardProps> = ({
       </div>
 
       {/* Bottom Hint Bar */}
-      <div className="relative z-10 mt-3 pt-3 border-t-2 border-[#c8d1d9] flex flex-wrap items-center justify-between text-xs text-[#57607e] gap-2">
+      <div className="relative z-10 mt-3 pt-3 border-t-2 border-line flex flex-wrap items-center justify-between text-xs text-muted gap-2">
         <div className="flex items-center gap-2">
-          <Shield className="w-4 h-4 text-[#00828a]" />
+          <Shield className="w-4 h-4 text-teal" />
           <span>Setiap pilihan disimpan ke dalam sesi aman sebelum dimasukkan serentak ke kotak suara digital.</span>
         </div>
-        <div className="font-semibold text-[#212e5d]">
+        <div className="font-semibold text-ink">
           Klik pada ubin yang sedang aktif atau tekan tombol aksi untuk membuka bilik suara.
         </div>
       </div>
