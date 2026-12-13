@@ -191,7 +191,7 @@ export const PemiraBoardJourney: React.FC = () => {
             <span className="font-anton text-3xl sm:text-5xl md:text-6xl tracking-tight text-ink uppercase block leading-none transform -rotate-1 drop-shadow-[2px_2px_0px_rgba(220,169,43,0.8)]">
               COMING SOON
             </span>
-            <span className="block font-bebas text-sm sm:text-lg tracking-widest text-teal uppercase mt-1">
+            <span className="block font-bebas text-sm sm:text-lg tracking-normal sm:tracking-widest text-teal uppercase mt-1">
               • THE ELECTION BOARD JOURNEY 2026 •
             </span>
           </div>

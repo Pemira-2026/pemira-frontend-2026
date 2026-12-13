@@ -1,12 +1,11 @@
 import React, { useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  ArrowRight, 
-  CheckCircle2, 
-  Lock, 
-  Vote, 
-  Sparkles, 
-  Shield, 
+import {
+  ArrowRight,
+  CheckCircle2,
+  Lock,
+  Vote,
+  Shield,
   HelpCircle
 } from 'lucide-react';
 import type { Chair } from '../../types';
@@ -149,7 +148,7 @@ export const MonopolyBoard: React.FC<MonopolyBoardProps> = ({
           initial={{ opacity: 0, scale: 0.92, rotateX: 20 }}
           animate={{ opacity: 1, scale: 1, rotateX: 0 }}
           transition={{ duration: 0.7, ease: 'easeOut' }}
-          className="min-w-[700px] lg:min-w-full flex items-center justify-between gap-4 sm:gap-6 relative pt-12 pb-6"
+          className="min-w-full flex items-center justify-between gap-4 sm:gap-6 relative pt-12 pb-6"
         >
           {/* Animated Connecting Track Rail */}
           <div className="absolute top-1/2 left-8 right-8 h-3 -translate-y-1 bg-gradient-to-r from-gold via-teal to-clay rounded-full shadow-[0_2px_0px_var(--color-ink)] opacity-60 z-0" />
@@ -192,16 +191,12 @@ export const MonopolyBoard: React.FC<MonopolyBoardProps> = ({
                     className="absolute -top-14 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center pointer-events-none"
                   >
                     {/* Pawn Token Tag */}
-                    <span className="bg-gold text-ink font-black text-[9px] uppercase px-2 py-0.5 rounded border-2 border-ink shadow-board-xs whitespace-nowrap mb-1 animate-pulse">
+                    <span className="bg-gold text-ink font-black text-[9px] uppercase px-2 py-0.5 rounded border-2 border-ink shadow-board-xs whitespace-nowrap mb-4 animate-pulse">
                       Pion Pemilih
                     </span>
 
                     {/* 3D Pawn Figurine Shape */}
                     <div className="relative">
-                      {/* Pawn Head */}
-                      <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-gold via-yellow-300 to-white shadow-[0_0_12px_rgba(220,169,43,0.8)] border-2 border-ink flex items-center justify-center">
-                        <Sparkles className="w-3.5 h-3.5 text-ink" />
-                      </div>
                       {/* Pawn Body */}
                       <div className="w-5 h-4 bg-gradient-to-b from-gold to-gold-deep mx-auto -mt-1 rounded-sm shadow-sm" />
                       {/* Pawn Base */}

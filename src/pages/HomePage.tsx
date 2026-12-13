@@ -52,7 +52,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenDevModal }) => {
 
       {/* ================= HERO ================= */}
       <section className={`${CONTAINER} pt-8 sm:pt-12 text-center`}>
-        <h1 className="font-anton text-4xl sm:text-6xl tracking-wide text-ink leading-tight uppercase">
+        <h1 className="font-anton text-[4vw] sm:text-3xl lg:text-6xl tracking-normal sm:tracking-wide text-ink leading-[1.1] sm:uppercase">
           Gunakan Hak Suaramu. <br />
           <span className="relative inline-block mt-2">
             <span className="relative z-10 text-teal">Aman, Rahasia &amp; Terverifikasi</span>
@@ -65,7 +65,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenDevModal }) => {
         </div>
 
         {/* Hitung mundur */}
-        <Panel className="mt-8 max-w-md mx-auto p-5">
+        <Panel className="mt-8 max-w-md mx-auto p-4 sm:p-5">
           <div className="flex items-center justify-center gap-2 mb-3">
             <Clock className="w-4 h-4 text-clay" />
             <span className="font-title text-sm tracking-wider text-ink">
@@ -77,9 +77,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenDevModal }) => {
             {timeCells.map((cell, index) => (
               <React.Fragment key={cell.label}>
                 {index > 0 && <span className="text-2xl font-black text-line">:</span>}
-                <div className="flex flex-col items-center bg-paper px-3 py-2 rounded-xl border-2 border-line min-w-[70px]">
+                <div className="flex flex-col items-center bg-paper px-3 py-2 rounded-xl border-2 border-line min-w-[60px]">
                   <span
-                    className={`text-2xl sm:text-3xl font-black font-mono ${
+                    className={`text-xl sm:text-2xl lg:text-3xl font-black font-mono ${
                       cell.accent ? 'text-clay' : 'text-ink'
                     }`}
                   >
@@ -97,7 +97,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenDevModal }) => {
 
         {/* Tombol aksi utama */}
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button to="/booth" variant="primary" size="lg" className="w-full sm:w-auto">
+          <Button to="/booth" variant="primary" size="md" className="w-full sm:w-auto">
             <Vote className="w-5 h-5 text-gold" />
             <span>{voter?.hasVoted ? 'LIHAT BUKTI COBLOS' : 'MASUK KE BILIK SUARA'}</span>
             <ArrowRight className="w-4 h-4" />
@@ -106,7 +106,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenDevModal }) => {
           {onOpenDevModal && !voter && (
             <Button
               variant="outline"
-              size="lg"
+              size="md"
               onClick={onOpenDevModal}
               className="w-full sm:w-auto"
             >
@@ -115,7 +115,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenDevModal }) => {
             </Button>
           )}
 
-          <Button to="/verify-receipt" variant="teal" size="lg" className="w-full sm:w-auto">
+          <Button to="/verify-receipt" variant="teal" size="md" className="w-full sm:w-auto">
             <Shield className="w-4 h-4" />
             <span>CEK VALIDITAS BUKTI SUARA</span>
           </Button>
@@ -123,12 +123,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenDevModal }) => {
       </section>
 
       {/* ================= 3 ATURAN EMAS ================= */}
-      <section className={`${CONTAINER} mt-20`}>
+      <section className={`${CONTAINER} mt-12 sm:mt-20`}>
         <div className="text-center mb-10">
           <Badge tone="gold" size="md" className="mb-3 shadow-board-xs">
             Standar Integritas
           </Badge>
-          <h2 className="font-anton text-3xl sm:text-4xl text-ink uppercase tracking-wide">
+          <h2 className="font-anton text-2xl sm:text-3xl text-ink uppercase tracking-wide">
             3 Aturan Emas Papan Pemilihan
           </h2>
         </div>
@@ -187,7 +187,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenDevModal }) => {
 
               <div className="p-6 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 className="text-lg font-black text-ink">{card.title}</h3>
+                  <h3 className="text-base font-black text-ink">{card.title}</h3>
                   <p className="mt-2 text-sm text-muted font-medium leading-relaxed">{card.body}</p>
                 </div>
                 <div
@@ -204,10 +204,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenDevModal }) => {
 
       {/* ================= PETA 4 LANGKAH ================= */}
       <section className={`${CONTAINER} mt-20`}>
-        <Panel size="lg" className="p-6 sm:p-10">
+        <Panel size="lg" className="p-4 sm:p-6 lg:p-10">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8 pb-4 border-b-2 border-line">
             <div>
-              <h2 className="font-anton text-2xl sm:text-3xl text-ink uppercase tracking-wide">
+              <h2 className="font-anton text-xl sm:text-2xl text-ink uppercase tracking-wide">
                 Peta Jalur 4 Langkah Pencoblosan
               </h2>
               <p className="text-xs sm:text-sm text-muted font-semibold mt-1">
