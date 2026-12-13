@@ -131,9 +131,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenDevModal }) => {
           <h2 className="font-anton text-3xl sm:text-4xl text-ink uppercase tracking-wide">
             3 Aturan Emas Papan Pemilihan
           </h2>
-          <p className="mt-2 text-sm text-muted font-semibold max-w-xl mx-auto">
-            Prinsip kriptografi yang menjamin asas LUBER &amp; JURDIL terlaksana tanpa cela
-          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
