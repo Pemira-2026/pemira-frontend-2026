@@ -4,7 +4,6 @@ import {
   Vote,
   Shield,
   KeyRound,
-  Sparkles,
   ArrowRight,
   CheckCircle,
   Clock,
@@ -16,14 +15,10 @@ import { PemiraBoardJourney } from '../components/PemiraBoardJourney';
 import { LiveTurnoutCard } from '../components/LiveTurnoutCard';
 import { Badge, Button, Panel } from '../components/ui';
 
-interface HomePageProps {
-  onOpenDevModal?: () => void;
-}
-
 /** Kontainer standar seluruh halaman: lebar & padding yang sama. */
 const CONTAINER = 'max-w-6xl mx-auto px-4 sm:px-6 lg:px-8';
 
-export const HomePage: React.FC<HomePageProps> = ({ onOpenDevModal }) => {
+export const HomePage: React.FC = () => {
   const { voter } = useAuth();
   const [timeLeft, setTimeLeft] = useState({ hours: 14, minutes: 28, seconds: 45 });
 
@@ -102,18 +97,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenDevModal }) => {
             <span>{voter?.hasVoted ? 'LIHAT BUKTI COBLOS' : 'MASUK KE BILIK SUARA'}</span>
             <ArrowRight className="w-4 h-4" />
           </Button>
-
-          {onOpenDevModal && !voter && (
-            <Button
-              variant="outline"
-              size="md"
-              onClick={onOpenDevModal}
-              className="w-full sm:w-auto"
-            >
-              <Sparkles className="w-4 h-4 text-gold" />
-              <span>COBA SIMULASI AKUN (DEV)</span>
-            </Button>
-          )}
 
           <Button to="/verify-receipt" variant="teal" size="md" className="w-full sm:w-auto">
             <Shield className="w-4 h-4" />

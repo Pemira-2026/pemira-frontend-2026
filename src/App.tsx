@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { Navbar } from './components/Navbar';
@@ -8,14 +7,10 @@ import { ReceiptPage } from './pages/ReceiptPage';
 import { VerifyReceiptPage } from './pages/VerifyReceiptPage';
 import { AuthCallbackPage } from './pages/AuthCallbackPage';
 import { NotRegisteredPage } from './pages/NotRegisteredPage';
-import { DevLoginModal } from './components/DevLoginModal';
 import { Button, Panel } from './components/ui';
 import { ShieldCheck } from 'lucide-react';
 
 function App() {
-  const [isDevModalOpen, setIsDevModalOpen] = useState(false);
-  const openDevModal = import.meta.env.DEV ? () => setIsDevModalOpen(true) : undefined;
-
   return (
     <AuthProvider>
       <BrowserRouter>
@@ -28,13 +23,13 @@ function App() {
             Lompat ke konten utama
           </a>
 
-          <Navbar onOpenDevModal={openDevModal} />
+          <Navbar />
 
           <main id="konten-utama" className="flex-1">
             <Routes>
-              <Route path="/" element={<HomePage onOpenDevModal={openDevModal} />} />
-              <Route path="/vote" element={<VotingPage onOpenDevModal={openDevModal} />} />
-              <Route path="/booth" element={<VotingPage onOpenDevModal={openDevModal} />} />
+              <Route path="/" element={<HomePage />} />
+              <Route path="/vote" element={<VotingPage />} />
+              <Route path="/booth" element={<VotingPage />} />
               <Route path="/receipt" element={<ReceiptPage />} />
               <Route path="/verify-receipt" element={<VerifyReceiptPage />} />
               <Route path="/auth/callback" element={<AuthCallbackPage />} />
@@ -88,11 +83,6 @@ function App() {
               </div>
             </div>
           </footer>
-
-          {/* Modal simulasi login (hanya pada build pengembangan) */}
-          {import.meta.env.DEV && (
-            <DevLoginModal isOpen={isDevModalOpen} onClose={() => setIsDevModalOpen(false)} />
-          )}
         </div>
       </BrowserRouter>
     </AuthProvider>

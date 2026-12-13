@@ -69,7 +69,9 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
                 <div className="text-sm font-black text-ink mt-0.5">
                   {candidate ? (
                     <span className="break-words">
-                      #{candidate.ballotNumber} {candidate.leaderName}
+                      {candidate.ballotNumber === 0
+                        ? candidate.leaderName
+                        : `#${candidate.ballotNumber} ${candidate.leaderName}`}
                       {candidate.viceName && ` & ${candidate.viceName}`}
                     </span>
                   ) : (

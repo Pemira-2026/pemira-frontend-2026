@@ -8,15 +8,10 @@ import {
   LogOut,
   ShieldCheck,
   User,
-  Sparkles,
   Menu,
   X,
 } from 'lucide-react';
 import { Badge } from './ui';
-
-interface NavbarProps {
-  onOpenDevModal?: () => void;
-}
 
 const NAV_ITEMS = [
   { to: '/', label: 'Papan Utama' },
@@ -24,7 +19,7 @@ const NAV_ITEMS = [
   { to: '/verify-receipt', label: 'Verifikasi Suara', icon: ShieldCheck },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenDevModal }) => {
+export const Navbar: React.FC = () => {
   const { voter, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -171,16 +166,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDevModal }) => {
             </div>
           ) : (
             <div className="hidden md:flex items-center gap-2">
-              {onOpenDevModal && (
-                <button
-                  type="button"
-                  onClick={onOpenDevModal}
-                  className="px-3 py-2 text-xs font-black text-ink bg-white hover:bg-mist border-2 border-ink rounded-xl shadow-board-xs transition-all flex items-center gap-1.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-gold" />
-                  <span>Dev Simulasi</span>
-                </button>
-              )}
               <Link
                 to="/booth"
                 className="px-4 py-2 text-sm font-bebas text-base tracking-wider text-white bg-ink hover:bg-ink-deep border-2 border-ink rounded-xl shadow-board-sm transition-all flex items-center gap-1.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
@@ -244,17 +229,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenDevModal }) => {
                 <User className="w-4 h-4" />
                 <span>Masuk Bilik Suara</span>
               </Link>
-            )}
-
-            {onOpenDevModal && !voter && (
-              <button
-                type="button"
-                onClick={onOpenDevModal}
-                className="w-full py-2.5 text-xs font-black text-ink bg-white border-2 border-ink rounded-xl shadow-board-xs flex items-center justify-center gap-2"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-gold" />
-                <span>Dev Simulasi</span>
-              </button>
             )}
           </div>
         </div>

@@ -7,7 +7,6 @@ interface AuthContextType {
   token: string | null;
   isLoading: boolean;
   loginWithToken: (token: string) => Promise<void>;
-  devLogin: (payload: { email: string; nim: string; name: string; major: string }) => Promise<void>;
   logout: () => void;
   refreshVoter: () => Promise<void>;
 }
@@ -47,18 +46,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     await fetchProfile();
   };
 
-  const devLogin = async (payload: { email: string; nim: string; name: string; major: string }) => {
-    setIsLoading(true);
-    try {
-      const res = await api.mockLogin(payload);
-      localStorage.setItem('pemira_voter_token', res.token);
-      setToken(res.token);
-      setVoter(res.voter);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
   const logout = () => {
     localStorage.removeItem('pemira_voter_token');
     localStorage.removeItem('pemira_last_receipt');
@@ -79,7 +66,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         token,
         isLoading,
         loginWithToken,
-        devLogin,
         logout,
         refreshVoter,
       }}

@@ -32,6 +32,8 @@ export interface Chair {
   scope: string;
   maxSelection: number;
   isActive: boolean;
+  // false = kursi tampil-saja (visi & misi saja, tanpa surat suara)
+  isVotable?: boolean;
   candidates: CandidateGroup[];
 }
 

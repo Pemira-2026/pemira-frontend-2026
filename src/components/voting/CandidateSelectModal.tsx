@@ -124,10 +124,10 @@ export const CandidateSelectModal: React.FC<CandidateSelectModalProps> = ({
                   <div className="p-3 bg-paper-2 border-b-2 border-line flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <span className="w-7 h-7 rounded-lg bg-gold text-ink font-black font-mono text-sm flex items-center justify-center border border-ink">
-                        #{cand.ballotNumber}
+                        {cand.ballotNumber === 0 ? 'K' : `#${cand.ballotNumber}`}
                       </span>
                       <span className="text-xs font-black tracking-wider text-ink uppercase">
-                        Paslon {cand.ballotNumber}
+                        {cand.ballotNumber === 0 ? 'Kotak Kosong' : `Paslon ${cand.ballotNumber}`}
                       </span>
                     </div>
 
@@ -156,7 +156,7 @@ export const CandidateSelectModal: React.FC<CandidateSelectModalProps> = ({
                         </div>
                       )}
                       <span className="absolute bottom-0 inset-x-0 bg-muted text-[9px] text-center text-white py-0.5 font-bold">
-                        NO. {cand.ballotNumber}
+                        {cand.ballotNumber === 0 ? 'KOSONG' : `NO. ${cand.ballotNumber}`}
                       </span>
                     </div>
 

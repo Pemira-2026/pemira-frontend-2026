@@ -36,19 +36,6 @@ export const api = {
     return `${API_BASE_URL}/auth/google/login`;
   },
 
-  async mockLogin(payload: { email: string; nim: string; name: string; major: string }): Promise<{ token: string; voter: VoterProfile }> {
-    const res = await fetch(`${API_BASE_URL}/auth/mock-login`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    if (!res.ok) {
-      const err = await res.json();
-      throw new Error(err.error || 'Gagal melakukan login simulasi');
-    }
-    return res.json();
-  },
-
   async getMe(): Promise<VoterProfile> {
     const res = await fetch(`${API_BASE_URL}/auth/me`, {
       headers: getAuthHeader(),

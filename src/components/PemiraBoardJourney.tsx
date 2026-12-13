@@ -42,7 +42,7 @@ export const PemiraBoardJourney: React.FC = () => {
       dateBadge: 'FASE 1',
       color: 'var(--color-ink)',
       description: 'Titik awal perjalanan demokrasi mahasiswa. Pastikan NIM dan akun email kampus Anda telah terdaftar aktif pada DPT (Daftar Pemilih Tetap) sebelum memasuki bilik suara.',
-      actionText: voter ? 'Akun Anda Siap Memilih' : 'Coba Simulasi Login',
+      actionText: voter ? 'Akun Anda Siap Memilih' : 'Login Sekarang',
     },
     {
       id: 'step1',
@@ -50,7 +50,7 @@ export const PemiraBoardJourney: React.FC = () => {
       number: '1',
       title: 'SOMETHING BIG IS COMING',
       subtitle: 'PENETAPAN PASLON & NOMOR URUT',
-      badge: '2 PASLON BEM & 9 HMJ',
+      badge: 'BEM • MPM • KAHIM • MPM DISTRIK',
       dateBadge: '2026',
       color: 'var(--color-teal)',
       description: 'KPU secara resmi mempublikasikan berkas pasangan calon Presiden Mahasiswa (BEM), MPM, dan seluruh Ketua Himpunan Jurusan. Telusuri gagasan, visi misi, dan rekam jejak mereka.',
@@ -267,7 +267,7 @@ export const PemiraBoardJourney: React.FC = () => {
 
               <div className="text-[10px] font-bold text-teal flex items-center gap-1">
                 <Users className="w-3.5 h-3.5" />
-                <span>2 BEM • 9 HMJ</span>
+                <span>2 BEM • 2 MPM</span>
               </div>
             </div>
 

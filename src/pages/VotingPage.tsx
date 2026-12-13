@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { Vote, Zap, AlertCircle, User, ArrowRight, Sparkles } from 'lucide-react';
+import { Vote, Zap, AlertCircle, User, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 import type { Chair } from '../types';
@@ -12,17 +12,14 @@ import { VoteReceiptCard } from '../components/voting/VoteReceiptCard';
 import { TurnstileWidget } from '../components/voting/TurnstileWidget';
 import { Badge, Button, Modal, Panel } from '../components/ui';
 
-interface VotingPageProps {
-  onOpenDevModal?: () => void;
-}
-
 const CONTAINER = 'max-w-6xl mx-auto px-4 sm:px-6 lg:px-8';
 
-export const VotingPage: React.FC<VotingPageProps> = ({ onOpenDevModal }) => {
+export const VotingPage: React.FC = () => {
   const { voter, token, isLoading: authLoading } = useAuth();
 
   // Core Data States
   const [chairs, setChairs] = useState<Chair[]>([]);
+  const [displayChairs, setDisplayChairs] = useState<Chair[]>([]);
   const [selections, setSelections] = useState<Record<number, string>>({}); // chairId -> candidateGroupId
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -86,7 +83,9 @@ export const VotingPage: React.FC<VotingPageProps> = ({ onOpenDevModal }) => {
       setError(null);
       try {
         const data = await api.getBoothCandidates();
-        setChairs(data);
+        // Kursi tampil-saja (BEM, MPM Independent) tidak dipilih, hanya visi & misi.
+        setChairs(data.filter((chair) => chair.isVotable !== false));
+        setDisplayChairs(data.filter((chair) => chair.isVotable === false));
       } catch (err: any) {
         setError(err.message || 'Gagal memuat daftar kursi dan kandidat');
       } finally {
@@ -315,13 +314,6 @@ export const VotingPage: React.FC<VotingPageProps> = ({ onOpenDevModal }) => {
                 <User className="w-4 h-4" />
                 <span>Login dengan Email Kampus</span>
               </Button>
-
-              {onOpenDevModal && (
-                <Button variant="outline" size="lg" fullWidth onClick={onOpenDevModal}>
-                  <Sparkles className="w-4 h-4 text-gold" />
-                  <span>Simulasi Akun Mahasiswa (Dev Mock)</span>
-                </Button>
-              )}
             </div>
           </Panel>
         </motion.div>
@@ -435,6 +427,66 @@ export const VotingPage: React.FC<VotingPageProps> = ({ onOpenDevModal }) => {
           </div>
         )}
 
+        {/* ================= KURSI TANPA PEMILIHAN (VISI & MISI) ================= */}
+        {displayChairs.length > 0 && (
+          <Panel className="p-5 sm:p-6 space-y-4">
+            <div className="flex items-center gap-2 flex-wrap">
+              <Badge tone="teal" size="md">
+                TANPA PEMILIHAN
+              </Badge>
+              <h2 className="text-base sm:text-lg font-black text-ink uppercase tracking-wide">
+                Visi &amp; Misi BEM dan MPM Independent
+              </h2>
+            </div>
+            <p className="text-xs text-muted font-semibold">
+              Kursi ini tidak dipilih pada surat suara. Kandidatnya tetap ditampilkan sebagai
+              informasi.
+            </p>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              {displayChairs.map((chair) => (
+                <div
+                  key={chair.id}
+                  className="bg-white rounded-2xl border-2 border-ink shadow-board-sm p-4 space-y-3"
+                >
+                  <h3 className="text-sm font-black text-ink">{chair.name}</h3>
+                  {chair.candidates.map((cand) => (
+                    <div
+                      key={cand.id}
+                      className="bg-paper p-3 rounded-xl border border-line space-y-2"
+                    >
+                      <div className="text-xs font-black text-ink">
+                        {cand.leaderName}
+                        {cand.viceName ? ` & ${cand.viceName}` : ''}
+                      </div>
+                      {cand.vision && (
+                        <div>
+                          <div className="text-[10px] font-black uppercase tracking-wider text-warn">
+                            Visi
+                          </div>
+                          <p className="text-xs text-ink leading-relaxed break-words">
+                            {cand.vision}
+                          </p>
+                        </div>
+                      )}
+                      {cand.mission && (
+                        <div>
+                          <div className="text-[10px] font-black uppercase tracking-wider text-warn">
+                            Misi
+                          </div>
+                          <p className="text-xs text-muted leading-relaxed whitespace-pre-line break-words">
+                            {cand.mission}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </Panel>
+        )}
+
         {/* ================= PAPAN MONOPOLI / MODE CEPAT ================= */}
         {!isFastMode ? (
           <div className="space-y-6">
@@ -527,7 +579,7 @@ export const VotingPage: React.FC<VotingPageProps> = ({ onOpenDevModal }) => {
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <span className="w-8 h-8 rounded-lg bg-gold text-ink font-black text-sm flex items-center justify-center shrink-0 border-2 border-ink">
-                              #{cand.ballotNumber}
+                              {cand.ballotNumber === 0 ? 'K' : `#${cand.ballotNumber}`}
                             </span>
                             <div className="min-w-0">
                               <div className="text-sm font-black text-ink truncate">

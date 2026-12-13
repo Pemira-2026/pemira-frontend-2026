@@ -10,18 +10,13 @@ import {
   CheckCircle,
   FileText,
   AlertCircle,
-  Sparkles,
   ArrowRight,
   ShieldCheck,
   Award,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
-interface VotingBoothPageProps {
-  onOpenDevModal: () => void;
-}
-
-export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal }) => {
+export const VotingBoothPage: React.FC = () => {
   const { voter, token, isLoading: authLoading } = useAuth();
   const navigate = useNavigate();
 
@@ -164,14 +159,6 @@ export const VotingBoothPage: React.FC<VotingBoothPageProps> = ({ onOpenDevModal
               </svg>
               <span>Masuk dengan Google SSO Kampus</span>
             </a>
-
-            <button
-              onClick={onOpenDevModal}
-              className="w-full py-3.5 px-6 rounded-2xl bg-teal hover:bg-teal-deep text-white font-black text-sm border-2 border-ink shadow-board-sm transition-all flex items-center justify-center gap-2 active:translate-x-0.5 active:translate-y-0.5"
-            >
-              <Sparkles className="w-4 h-4 text-gold" />
-              <span>Simulasi Uji Coba Akun (Dev Mode)</span>
-            </button>
           </div>
 
           <div className="mt-6 pt-6 border-t-2 border-line-light text-[11px] text-muted-soft font-semibold flex items-center justify-center gap-2">
