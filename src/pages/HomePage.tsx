@@ -60,12 +60,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenDevModal }) => {
           </span>
         </h1>
 
-        <p className="mt-5 text-base sm:text-lg text-muted max-w-2xl mx-auto font-semibold leading-relaxed">
-          Sistem e-voting generasi baru berstandar{' '}
-          <strong className="text-ink underline decoration-gold decoration-4">Zero-Linkability</strong>.
-          Pilihan Anda dijamin 100% anonim dan tidak dapat dilacak oleh siapa pun.
-        </p>
-
         <div className="mt-8">
           <PemiraBoardJourney />
         </div>
@@ -156,8 +150,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenDevModal }) => {
             },
             {
               number: '02',
-              tone: 'paper',
-              icon: <FileCheck className="w-4 h-4 text-teal" />,
+              tone: 'gold',
+              icon: <FileCheck className="w-4 h-4 text-ink" />,
               title: 'Tanda Terima Kriptografis',
               body:
                 'Setelah mencoblos, Anda memperoleh token HMAC-SHA256 digital sebagai bukti sah bahwa hak suara Anda telah masuk ke kotak suara tanpa membuka siapa paslon pilihan Anda.',
@@ -185,6 +179,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenDevModal }) => {
                     ? 'bg-teal text-white'
                     : card.tone === 'clay'
                     ? 'bg-clay text-white'
+                    : card.tone === 'gold'
+                    ? 'bg-gold text-ink'
                     : 'bg-paper text-ink'
                 }`}
               >

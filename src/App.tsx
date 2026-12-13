@@ -19,7 +19,7 @@ function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
-        <div className="min-h-screen flex flex-col bg-paper text-ink selection:bg-gold selection:text-ink">
+        <div className="min-h-screen flex flex-col bg-pattern text-ink selection:bg-gold selection:text-ink">
           {/* Link lompat ke konten utama (aksesibilitas keyboard) */}
           <a
             href="#konten-utama"
