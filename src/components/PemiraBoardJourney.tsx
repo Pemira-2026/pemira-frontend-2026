@@ -3,10 +3,8 @@ import { Link } from 'react-router-dom';
 import { 
   ArrowRight, 
   Sparkles, 
-  Vote, 
-  Calendar, 
-  Users, 
-  CheckCircle2, 
+  Calendar,
+  CheckCircle2,
   Award
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -70,18 +68,6 @@ export const PemiraBoardJourney: React.FC = () => {
       actionText: 'Buka Jadwal Debat',
     },
     {
-      id: 'chance',
-      type: 'chance',
-      number: '?',
-      title: 'CHANCE CARD',
-      subtitle: 'SUARA EMAS MAHASISWA',
-      badge: 'KOTAK MISTERI',
-      dateBadge: 'LUBER JURDIL',
-      color: 'var(--color-clay)',
-      description: 'Kartu Kesempatan! Hak suara Anda adalah penentu arah kebijakan ormawa dan advokasi kampus 1 tahun ke depan. Jangan golput, satu suara Anda sangat bernilai!',
-      actionText: 'Tarik Kartu Aspirasi',
-    },
-    {
       id: 'booth',
       type: 'booth',
       number: '3',
@@ -94,6 +80,19 @@ export const PemiraBoardJourney: React.FC = () => {
       actionText: voter?.hasVoted ? 'Lihat Bukti Coblos' : 'Coblos Sekarang!',
       actionLink: '/booth',
     },
+    {
+      id: 'chance',
+      type: 'chance',
+      number: '4',
+      title: 'MASA SENGKETA',
+      subtitle: 'PENYELESAIAN SENGKETA HASIL PEMILIHAN',
+      badge: 'SENGKETA',
+      dateBadge: 'SEBELUM REKAP',
+      color: 'var(--color-clay)',
+      description: 'Masa sengketa hasil pemilihan! Pemilih maupun paslon dapat menyampaikan sanggahan atau keberatan melalui panel resmi KPU sebelum rekapitulasi final. Setiap laporan ditindaklanjuti secara transparan dan putusannya diumumkan sebelum pengumuman pemenang.',
+      actionText: 'Ajukan Sanggahan',
+    },
+
     {
       id: 'reveal',
       type: 'reveal',
@@ -264,11 +263,6 @@ export const PemiraBoardJourney: React.FC = () => {
                   Penetapan Paslon & Publikasi Visi Misi
                 </div>
               </div>
-
-              <div className="text-[10px] font-bold text-teal flex items-center gap-1">
-                <Users className="w-3.5 h-3.5" />
-                <span>2 BEM • 2 MPM</span>
-              </div>
             </div>
 
             {/* TILE 2: SAVE THE DATE */}
@@ -298,45 +292,14 @@ export const PemiraBoardJourney: React.FC = () => {
 
               <div className="text-[10px] font-bold text-gold flex items-center gap-1">
                 <Calendar className="w-3.5 h-3.5" />
-                <span>15 - 20 Maret</span>
+                <span>16 - 17 Desember</span>
               </div>
             </div>
 
-            {/* TILE 3: THE HALFTONE QUESTION MARK "?" (CHANCE CARD) */}
-            <div
-              onClick={() => setSelectedTileId('chance')}
-              className={`cursor-pointer rounded-2xl p-4 border-3 transition-all relative flex flex-col justify-between min-h-[140px] group overflow-hidden ${
-                selectedTileId === 'chance'
-                  ? 'bg-white border-clay shadow-board-md-clay ring-2 ring-clay/30'
-                  : 'bg-white/80 border-ink/60 hover:border-clay hover:bg-white shadow-board-sm'
-              }`}
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-[9px] font-black bg-clay text-white px-2 py-0.5 rounded border border-ink">
-                  CHANCE
-                </span>
-                <Sparkles className="w-3.5 h-3.5 text-gold animate-spin" />
-              </div>
-
-              {/* Iconic Halftone Mystery '?' */}
-              <div className="my-1 text-center relative">
-                <span className="font-anton text-4xl sm:text-5xl text-clay leading-none drop-shadow-[2px_2px_0px_var(--color-ink)]">
-                  ?
-                </span>
-                <span className="block text-[10px] font-black text-ink uppercase tracking-wider mt-0.5">
-                  KOTAK MISTERI
-                </span>
-              </div>
-
-              <div className="text-[10px] font-bold text-clay text-center">
-                Aspirasi Mahasiswa
-              </div>
-            </div>
-
-            {/* TILE 4: BILIK SUARA RESMI (VOTING BOOTH) */}
+            {/* TILE 3: BILIK SUARA RESMI (VOTING BOOTH) */}
             <div
               onClick={() => setSelectedTileId('booth')}
-              className={`cursor-pointer rounded-2xl p-4 border-3 transition-all relative flex flex-col justify-between min-h-[140px] group ${
+              className={`cursor-pointer rounded-2xl p-4 border-3 transition-all relative flex flex-col justify-between min-h-[150px] group ${
                 selectedTileId === 'booth'
                   ? 'bg-white border-ink shadow-board-md ring-2 ring-ink/30'
                   : 'bg-white/80 border-ink/60 hover:border-ink hover:bg-white shadow-board-sm'
@@ -349,18 +312,49 @@ export const PemiraBoardJourney: React.FC = () => {
                 </span>
               </div>
 
-              <div className="my-1.5">
+              <div className="my-1.5 text-center">
                 <div className="text-xs sm:text-sm font-black text-ink leading-tight font-anton uppercase tracking-wider">
                   BILIK SUARA
                 </div>
+                <img
+                  src="/icons/vote-box.png"
+                  alt="Kotak suara: tangan memasukkan surat suara"
+                  className="h-9 sm:h-11 w-auto mx-auto my-1.5"
+                />
                 <div className="text-[10px] font-semibold text-muted mt-1 line-clamp-2">
-                  Zero-Linkability & Enkripsi HMAC
+                  Pencoblosan/Pemungutan Suara
                 </div>
               </div>
 
-              <div className="text-[10px] font-black text-success flex items-center gap-1">
-                <Vote className="w-3.5 h-3.5 text-success" />
-                <span>Pencoblosan</span>
+            </div>
+
+            {/* TILE 4: MASA SENGKETA (CHANCE CARD) */}
+            <div
+              onClick={() => setSelectedTileId('chance')}
+              className={`cursor-pointer rounded-2xl p-4 border-3 transition-all relative flex flex-col justify-between min-h-[140px] group overflow-hidden ${
+                selectedTileId === 'chance'
+                  ? 'bg-white border-clay shadow-board-md-clay ring-2 ring-clay/30'
+                  : 'bg-white/80 border-ink/60 hover:border-clay hover:bg-white shadow-board-sm'
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-xl font-black font-anton text-clay">4</span>
+                <span className="text-[9px] font-black bg-clay text-white px-2 py-0.5 rounded border border-ink">
+                  SENGKETA
+                </span>
+              </div>
+
+              <div className="my-1.5">
+                <div className="text-xs sm:text-sm font-black text-ink leading-tight font-serif uppercase tracking-tight">
+                  MASA SENGKETA
+                </div>
+                <div className="text-[10px] font-semibold text-muted mt-1 line-clamp-2">
+                  Penyelesaian Sengketa & Ajuan Keberatan
+                </div>
+              </div>
+
+              <div className="text-[10px] font-bold text-clay text-center">
+                Sanggahan & Keberatan
               </div>
             </div>
 
@@ -414,7 +408,7 @@ export const PemiraBoardJourney: React.FC = () => {
                 onClick={() => setSelectedTileId('chance')}
                 className="w-20 h-12 bg-teal rounded-lg border-2 border-white shadow-md rotate-[-2deg] flex items-center justify-center hover:rotate-0 hover:scale-110 hover:z-20 transition-all cursor-pointer"
               >
-                <span className="text-white font-bebas text-xs tracking-wider">CHANCE</span>
+                <span className="text-white font-bebas text-xs tracking-wider">SENGKETA</span>
               </div>
               <div 
                 onClick={() => setSelectedTileId('booth')}

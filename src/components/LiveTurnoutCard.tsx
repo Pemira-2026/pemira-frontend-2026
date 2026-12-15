@@ -42,7 +42,6 @@ export const LiveTurnoutCard: React.FC = () => {
 
   const voted = turnout?.votedCount ?? 0;
   const total = turnout?.totalVoters ?? 0;
-  const notVoted = turnout?.notVoted ?? 0;
   const percentage = turnout?.percentage ?? 0;
   const loading = turnout === null && !failed;
   const barWidth = total > 0 ? Math.min(100, (voted / total) * 100) : 0;
@@ -65,9 +64,6 @@ export const LiveTurnoutCard: React.FC = () => {
         <span className="text-4xl sm:text-5xl font-black font-mono text-ink leading-none">
           {loading ? '—' : voted.toLocaleString('id-ID')}
         </span>
-        <span className="text-sm font-bold text-muted pb-1">
-          / {loading ? '—' : total.toLocaleString('id-ID')} DPT
-        </span>
       </div>
 
       <p className="mt-2 text-center text-xs font-bold text-muted uppercase tracking-wider">
@@ -82,10 +78,6 @@ export const LiveTurnoutCard: React.FC = () => {
         />
       </div>
 
-      <div className="mt-2 flex items-center justify-between text-[11px] font-bold">
-        <span className="text-teal">Hadir: {loading ? '—' : voted.toLocaleString('id-ID')}</span>
-        <span className="text-clay">Belum: {loading ? '—' : notVoted.toLocaleString('id-ID')}</span>
-      </div>
 
       {failed && (
         <p className="mt-2 text-center text-[11px] font-bold text-clay">

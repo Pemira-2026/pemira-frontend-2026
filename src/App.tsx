@@ -8,7 +8,6 @@ import { VerifyReceiptPage } from './pages/VerifyReceiptPage';
 import { AuthCallbackPage } from './pages/AuthCallbackPage';
 import { NotRegisteredPage } from './pages/NotRegisteredPage';
 import { Button, Panel } from './components/ui';
-import { ShieldCheck } from 'lucide-react';
 
 function App() {
   return (
@@ -56,31 +55,10 @@ function App() {
 
           {/* Footer papan permainan */}
           <footer className="mt-16 bg-white border-t-4 border-ink py-8 px-4 text-xs text-muted shadow-[0_-4px_10px_rgba(33,46,93,0.04)] print:hidden">
-            <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
-              <div className="flex items-center gap-3">
-                <div className="bg-teal text-white font-title text-sm px-3 py-1 rounded border-2 border-ink shadow-board-xs">
-                  PEMIRA IKM PNJ
-                </div>
-                <div>
-                  <div className="font-anton text-base tracking-wide text-ink">
-                    EDISI KHUSUS DEMOKRASI KAMPUS 2026
-                  </div>
-                  <div className="text-[11px] text-muted font-semibold">
-                    Komisi Pemilihan Umum Mahasiswa • Papan Pemilihan Terverifikasi
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <div className="flex items-center gap-1.5 font-bold text-teal">
-                  <ShieldCheck className="w-4 h-4" />
-                  <span>Zero-Linkability Guard</span>
-                </div>
-                <div className="h-4 w-px bg-line" aria-hidden="true" />
-                <div className="rotate-[-2deg] border-2 border-dashed border-clay text-clay font-title px-3 py-0.5 rounded text-sm uppercase tracking-wider">
-                  LUBER JURDIL
-                </div>
-              </div>
+            <div className="max-w-6xl mx-auto text-center">
+              <p className="text-[11px] sm:text-xs font-semibold text-muted">
+                © 2026 Pemira. All rights reserved.
+              </p>
             </div>
           </footer>
         </div>
