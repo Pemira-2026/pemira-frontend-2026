@@ -53,10 +53,10 @@ export const Navbar: React.FC = () => {
 
   const navLinkClass = (to: string) =>
     [
-      'px-4 py-2 rounded-xl font-bold transition-all flex items-center gap-1.5',
+      'px-3.5 py-1.5 rounded-xl font-bold whitespace-nowrap transition-all flex items-center gap-1.5 border-2',
       isActive(to)
-        ? 'bg-paper text-ink border-2 border-ink shadow-board-xs'
-        : 'text-muted hover:text-ink hover:bg-mist',
+        ? 'bg-white text-ink border-ink shadow-board-xs'
+        : 'border-transparent text-muted hover:text-ink hover:bg-white/80 hover:border-line',
     ].join(' ');
 
   return (
@@ -81,13 +81,13 @@ export const Navbar: React.FC = () => {
         </Link>
 
         {/* Navigasi desktop */}
-        <nav className="hidden md:flex items-center gap-2 text-sm">
+        <nav className="hidden md:flex items-center gap-1 p-1 rounded-2xl bg-paper border-2 border-line text-xs lg:text-sm shrink-0">
           {NAV_ITEMS.map((item) => (
             <Link key={item.to} to={item.to} className={navLinkClass(item.to)}>
-              {item.icon && <item.icon className="w-4 h-4 text-teal" />}
+              {item.icon && <item.icon className="w-4 h-4 text-teal shrink-0" />}
               <span>{item.label}</span>
               {item.live && (
-                <span className="w-2 h-2 rounded-full bg-success animate-pulse" aria-hidden="true" />
+                <span className="w-2 h-2 rounded-full bg-success animate-pulse shrink-0" aria-hidden="true" />
               )}
             </Link>
           ))}
@@ -105,7 +105,7 @@ export const Navbar: React.FC = () => {
                 className="flex items-center gap-2.5 p-1.5 pl-3.5 bg-white hover:bg-paper-2 border-2 border-ink rounded-full shadow-board-xs transition-all"
               >
                 <div className="text-right hidden sm:block">
-                  <div className="text-xs font-black text-ink leading-tight">{voter.fullName}</div>
+                  <div className="text-xs font-black text-ink leading-tight max-w-[130px] lg:max-w-[180px] truncate">{voter.fullName}</div>
                   <div className="text-[10px] text-muted font-mono font-bold">{voter.nim}</div>
                 </div>
 
@@ -116,8 +116,8 @@ export const Navbar: React.FC = () => {
                   </Badge>
                 ) : (
                   <Badge tone="warn" icon={<AlertCircle className="w-3 h-3" />}>
-                    <span className="hidden sm:inline">Pion Aktif</span>
-                    <span className="sm:hidden">Aktif</span>
+                    <span className="hidden sm:inline">Belum Memilih</span>
+                    <span className="sm:hidden">Belum</span>
                   </Badge>
                 )}
 

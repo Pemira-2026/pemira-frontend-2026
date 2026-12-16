@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { Vote, Zap, AlertCircle, User, ArrowRight } from 'lucide-react';
+import { Vote, Zap, AlertCircle, User, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 import type { Chair } from '../types';
@@ -20,6 +20,7 @@ export const VotingPage: React.FC = () => {
   // Core Data States
   const [chairs, setChairs] = useState<Chair[]>([]);
   const [displayChairs, setDisplayChairs] = useState<Chair[]>([]);
+  const [displaySlideIndex, setDisplaySlideIndex] = useState<Record<number, number>>({});
   const [selections, setSelections] = useState<Record<number, string>>({}); // chairId -> candidateGroupId
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -443,46 +444,150 @@ export const VotingPage: React.FC = () => {
               informasi.
             </p>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              {displayChairs.map((chair) => (
-                <div
-                  key={chair.id}
-                  className="bg-white rounded-2xl border-2 border-ink shadow-board-sm p-4 space-y-3"
-                >
-                  <h3 className="text-sm font-black text-ink">{chair.name}</h3>
-                  {chair.candidates.map((cand) => (
-                    <div
-                      key={cand.id}
-                      className="bg-paper p-3 rounded-xl border border-line space-y-2"
-                    >
-                      <div className="text-xs font-black text-ink">
-                        {cand.leaderName}
-                        {cand.viceName ? ` & ${cand.viceName}` : ''}
-                      </div>
-                      {cand.vision && (
-                        <div>
-                          <div className="text-[10px] font-black uppercase tracking-wider text-warn">
-                            Visi
-                          </div>
-                          <p className="text-xs text-ink leading-relaxed break-words">
-                            {cand.vision}
-                          </p>
-                        </div>
-                      )}
-                      {cand.mission && (
-                        <div>
-                          <div className="text-[10px] font-black uppercase tracking-wider text-warn">
-                            Misi
-                          </div>
-                          <p className="text-xs text-muted leading-relaxed whitespace-pre-line break-words">
-                            {cand.mission}
-                          </p>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+              {displayChairs.map((chair) => {
+                const total = chair.candidates.length;
+                const isCarousel = total > 1;
+                const activeIdx = isCarousel
+                  ? ((displaySlideIndex[chair.id] ?? 0) % total + total) % total
+                  : 0;
+                const visibleCandidates =
+                  total > 0 ? (isCarousel ? [chair.candidates[activeIdx]] : chair.candidates) : [];
+
+                const stepSlide = (delta: number) => {
+                  setDisplaySlideIndex((prev) => ({
+                    ...prev,
+                    [chair.id]: (((prev[chair.id] ?? 0) + delta) % total + total) % total,
+                  }));
+                };
+
+                return (
+                  <div
+                    key={chair.id}
+                    className="bg-white rounded-2xl border-2 border-ink shadow-board-sm overflow-hidden flex flex-col"
+                  >
+                    <div className="bg-paper-2 border-b-2 border-ink px-4 py-3 flex items-center justify-between gap-2">
+                      <h3 className="text-sm sm:text-base font-black text-ink tracking-tight">
+                        {chair.name}
+                      </h3>
+                      {isCarousel && (
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => stepSlide(-1)}
+                            aria-label={`Calon sebelumnya (${chair.name})`}
+                            className="w-7 h-7 rounded-lg border-2 border-ink bg-white hover:bg-gold shadow-board-xs flex items-center justify-center text-ink transition-colors"
+                          >
+                            <ChevronLeft className="w-4 h-4" />
+                          </button>
+                          <span className="text-[11px] font-black font-mono text-ink px-1.5">
+                            {activeIdx + 1} / {total}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => stepSlide(1)}
+                            aria-label={`Calon berikutnya (${chair.name})`}
+                            className="w-7 h-7 rounded-lg border-2 border-ink bg-white hover:bg-gold shadow-board-xs flex items-center justify-center text-ink transition-colors"
+                          >
+                            <ChevronRight className="w-4 h-4" />
+                          </button>
                         </div>
                       )}
                     </div>
-                  ))}
-                </div>
-              ))}
+
+                    <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+                      {visibleCandidates.map((cand) => (
+                        <motion.div
+                          key={cand.id}
+                          initial={{ opacity: 0, x: 10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.18 }}
+                          className="space-y-3"
+                        >
+                          {cand.imageUrl && (
+                            <div
+                              className={`relative w-full rounded-xl overflow-hidden border-2 border-ink shadow-board-xs bg-paper-2 ${
+                                cand.viceName ? 'aspect-[16/10]' : 'aspect-[4/3] lg:aspect-[16/10]'
+                              }`}
+                            >
+                              <img
+                                src={cand.imageUrl}
+                                alt={cand.leaderName}
+                                className={`w-full h-full object-cover ${
+                                  cand.viceName ? 'object-top' : 'object-[50%_25%]'
+                                }`}
+                                loading="lazy"
+                              />
+                              <div
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-ink/35 to-transparent"
+                              />
+                              <span className="absolute bottom-2.5 left-2.5 bg-gold text-ink text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-md border border-ink shadow-board-xs">
+                                {cand.viceName ? 'PASLON' : 'CALON'} #{cand.ballotNumber}
+                              </span>
+                            </div>
+                          )}
+
+                          <div className="text-sm sm:text-base font-black text-ink leading-snug">
+                            {cand.leaderName}
+                            {cand.viceName && (
+                              <>
+                                {' '}
+                                <span className="text-gold-deep">&amp;</span> {cand.viceName}
+                              </>
+                            )}
+                          </div>
+
+                          {cand.vision && (
+                            <div className="bg-paper rounded-xl border border-line border-l-4 border-l-gold p-3 space-y-1">
+                              <div className="text-[10px] font-black uppercase tracking-wider text-ink">
+                                Visi
+                              </div>
+                              <p className="text-xs text-ink leading-relaxed break-words">
+                                {cand.vision}
+                              </p>
+                            </div>
+                          )}
+
+                          {cand.mission && (
+                            <div className="bg-paper rounded-xl border border-line border-l-4 border-l-teal p-3 space-y-1">
+                              <div className="text-[10px] font-black uppercase tracking-wider text-teal">
+                                Misi
+                              </div>
+                              <p className="text-xs text-ink/90 leading-relaxed whitespace-pre-line break-words">
+                                {cand.mission}
+                              </p>
+                            </div>
+                          )}
+                        </motion.div>
+                      ))}
+
+                      {isCarousel && (
+                        <div className="pt-3 border-t border-line flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-semibold text-muted">
+                            Geser untuk melihat calon lain
+                          </span>
+                          <div className="flex items-center gap-1.5">
+                            {chair.candidates.map((cand, idx) => (
+                              <button
+                                key={cand.id}
+                                type="button"
+                                onClick={() =>
+                                  setDisplaySlideIndex((prev) => ({ ...prev, [chair.id]: idx }))
+                                }
+                                aria-label={`Lihat ${cand.leaderName}`}
+                                className={`h-2 rounded-full transition-all border border-ink ${
+                                  idx === activeIdx ? 'w-6 bg-gold' : 'w-2 bg-paper hover:bg-gold/60'
+                                }`}
+                              />
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </Panel>
         )}
@@ -500,32 +605,43 @@ export const VotingPage: React.FC = () => {
             />
 
             {/* Bilah tahap berjalan */}
-            <Panel className="p-4 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <span className="text-xs font-bold text-muted">Tahap Saat Ini:</span>
-                <Badge tone="gold" size="md" className="shadow-board-xs">
+            <Panel className="p-4 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3 sm:gap-4">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
+                <span className="text-xs font-bold text-muted shrink-0">Tahap Saat Ini:</span>
+                <Badge
+                  tone="gold"
+                  size="md"
+                  className="shadow-board-xs whitespace-normal text-left leading-snug break-words max-w-full"
+                >
                   {boardSteps[currentStepIndex]?.title}
                 </Badge>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto min-w-0">
                 {currentStepIndex > 0 && currentStepIndex <= chairs.length && (
-                  <Button variant="gold" onClick={() => openModalForIndex(currentStepIndex)}>
-                    <Vote className="w-4 h-4" />
-                    <span>Buka Bilik Paslon ({chairs[currentStepIndex - 1]?.name})</span>
+                  <Button
+                    variant="gold"
+                    className="w-full sm:w-auto whitespace-normal text-left sm:text-center leading-snug max-w-full"
+                    onClick={() => openModalForIndex(currentStepIndex)}
+                  >
+                    <Vote className="w-4 h-4 shrink-0" />
+                    <span className="break-words">
+                      Buka Bilik Paslon ({chairs[currentStepIndex - 1]?.name})
+                    </span>
                   </Button>
                 )}
 
                 {allChairsChosen && (
                   <Button
                     variant="teal"
+                    className="w-full sm:w-auto whitespace-normal"
                     onClick={() => {
                       setCurrentStepIndex(chairs.length + 1);
                       setIsSubmitReviewOpen(true);
                     }}
                   >
                     <span>Lanjut ke Kotak Suara</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4 shrink-0" />
                   </Button>
                 )}
               </div>
