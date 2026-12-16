@@ -18,27 +18,103 @@ import { Badge, Button, Panel } from '../components/ui';
 /** Kontainer standar seluruh halaman: lebar & padding yang sama. */
 const CONTAINER = 'max-w-6xl mx-auto px-4 sm:px-6 lg:px-8';
 
+/** Lama masa pemilihan berlangsung setelah pembukaan (hari). */
+const VOTING_PERIOD_DAYS = 2;
+
+/** Jam pembukaan pemilihan (format 24 jam). */
+const OPEN_HOUR = 15;
+
+interface ElectionWindow {
+  open: Date;
+  close: Date;
+}
+
+/** Pemilihan dibuka besok pukul 15.00 WIB dan ditutup 2 hari setelahnya. */
+const buildElectionWindow = (): ElectionWindow => {
+  const now = new Date();
+  const open = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate() + 1,
+    OPEN_HOUR,
+    0,
+    0,
+    0
+  );
+  const close = new Date(open);
+  close.setDate(close.getDate() + VOTING_PERIOD_DAYS);
+  return { open, close };
+};
+
+/** Ubah selisih milidetik menjadi jam/menit/detik (tidak pernah negatif). */
+const formatDuration = (ms: number) => {
+  const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+  return {
+    hours: Math.floor(totalSeconds / 3600),
+    minutes: Math.floor((totalSeconds % 3600) / 60),
+    seconds: totalSeconds % 60,
+  };
+};
+
+/** Format jadwal: "Kamis, 17 Desember 2026 • 15.00 WIB". */
+const formatSchedule = (date: Date) =>
+  `${date.toLocaleDateString('id-ID', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })} • ${String(date.getHours()).padStart(2, '0')}.${String(
+    date.getMinutes()
+  ).padStart(2, '0')} WIB`;
+
 export const HomePage: React.FC = () => {
   const { voter } = useAuth();
-  const [timeLeft, setTimeLeft] = useState({ hours: 14, minutes: 28, seconds: 45 });
+
+  // Jendela pemilihan dihitung sekali saat mount supaya tidak bergeser saat tick berjalan.
+  const [electionWindow] = useState(buildElectionWindow);
+  const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev.seconds > 0) return { ...prev, seconds: prev.seconds - 1 };
-        if (prev.minutes > 0) return { ...prev, minutes: prev.minutes - 1, seconds: 59 };
-        if (prev.hours > 0) return { hours: prev.hours - 1, minutes: 59, seconds: 59 };
-        return prev;
-      });
-    }, 1000);
+    const timer = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(timer);
   }, []);
 
+  // Fase: sebelum buka -> menghitung mundur pembukaan, sesudah buka -> penutupan.
+  const phase: 'upcoming' | 'open' | 'closed' =
+    now >= electionWindow.close.getTime()
+      ? 'closed'
+      : now >= electionWindow.open.getTime()
+      ? 'open'
+      : 'upcoming';
+
+  const remainingMs =
+    phase === 'upcoming'
+      ? electionWindow.open.getTime() - now
+      : phase === 'open'
+      ? electionWindow.close.getTime() - now
+      : 0;
+
+  const { hours, minutes, seconds } = formatDuration(remainingMs);
+
   const timeCells = [
-    { label: 'Jam', value: timeLeft.hours },
-    { label: 'Menit', value: timeLeft.minutes },
-    { label: 'Detik', value: timeLeft.seconds, accent: true },
+    { label: 'Jam', value: hours },
+    { label: 'Menit', value: minutes },
+    { label: 'Detik', value: seconds, accent: true },
   ];
+
+  const countdownLabel =
+    phase === 'upcoming'
+      ? 'PEMILIHAN DIBUKA DALAM'
+      : phase === 'open'
+      ? 'PEMILIHAN DITUTUP DALAM'
+      : 'PEMILIHAN TELAH DITUTUP';
+
+  const scheduleNote =
+    phase === 'upcoming'
+      ? `Buka ${formatSchedule(electionWindow.open)}`
+      : phase === 'open'
+      ? `Ditutup ${formatSchedule(electionWindow.close)}`
+      : 'Silakan tunggu pengumuman hasil akhir.';
 
   return (
     <div className="relative overflow-hidden pb-20 text-ink">
@@ -61,13 +137,11 @@ export const HomePage: React.FC = () => {
           <PemiraBoardJourney />
         </div>
 
-        {/* Hitung mundur */}
+        {/* Hitung mundur: pembukaan -> penutupan */}
         <Panel className="mt-8 max-w-md mx-auto p-4 sm:p-5">
           <div className="flex items-center justify-center gap-2 mb-3">
             <Clock className="w-4 h-4 text-clay" />
-            <span className="font-title text-sm tracking-wider text-ink">
-              SISA WAKTU PEMILIHAN HARI INI
-            </span>
+            <span className="font-title text-sm tracking-wider text-ink">{countdownLabel}</span>
           </div>
 
           <div className="flex items-center justify-center gap-2 sm:gap-3">
@@ -77,7 +151,7 @@ export const HomePage: React.FC = () => {
                 <div className="flex flex-col items-center bg-paper px-3 py-2 rounded-xl border-2 border-line min-w-[60px]">
                   <span
                     className={`text-xl sm:text-2xl lg:text-3xl font-black font-mono ${
-                      cell.accent ? 'text-clay' : 'text-ink'
+                      cell.accent && phase !== 'closed' ? 'text-clay' : 'text-ink'
                     }`}
                   >
                     {String(cell.value).padStart(2, '0')}
@@ -87,6 +161,8 @@ export const HomePage: React.FC = () => {
               </React.Fragment>
             ))}
           </div>
+
+          <p className="mt-3 text-center text-[11px] font-semibold text-muted">{scheduleNote}</p>
         </Panel>
 
         {/* Hitungan partisipasi real-time */}
@@ -136,7 +212,7 @@ export const HomePage: React.FC = () => {
               icon: <FileCheck className="w-4 h-4 text-ink" />,
               title: 'Tanda Terima Kriptografis',
               body:
-                'Setelah mencoblos, Anda memperoleh token HMAC-SHA256 digital sebagai bukti sah bahwa hak suara Anda telah masuk ke kotak suara tanpa membuka siapa paslon pilihan Anda.',
+                'Setelah mencoblos, Anda memperoleh token digital sebagai bukti sah bahwa hak suara Anda telah masuk ke kotak suara tanpa membuka siapa paslon pilihan Anda.',
               footer: 'Token Digital Unik & Teruji',
               footerClass: 'text-success',
             },
@@ -199,7 +275,6 @@ export const HomePage: React.FC = () => {
                 Ikuti urutan petak permainan dari awal hingga stempel selesai
               </p>
             </div>
-            <div className="stamp-rubber">LANGKAH RESMI</div>
           </div>
 
           <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 list-none p-0 m-0">

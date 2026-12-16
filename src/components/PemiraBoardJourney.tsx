@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  ArrowRight, 
-  Sparkles, 
+import {
+  ArrowRight,
+  Sparkles,
   Calendar,
   CheckCircle2,
   Award
@@ -51,7 +51,7 @@ export const PemiraBoardJourney: React.FC = () => {
       badge: 'BEM • MPM • KAHIM • MPM DISTRIK',
       dateBadge: '2026',
       color: 'var(--color-teal)',
-      description: 'KPU secara resmi mempublikasikan berkas pasangan calon Presiden Mahasiswa (BEM), MPM, dan seluruh Ketua Himpunan Jurusan. Telusuri gagasan, visi misi, dan rekam jejak mereka.',
+      description: 'Daftar resmi calon Ketua & Wakil Ketua BEM, MPM Independen, MPM Distrik, serta Ketua Himpunan Jurusan PNJ 2026 telah dirilis. Pelajari visi, misi, dan gagasan mereka sebelum menentukan pilihan.',
       actionText: 'Lihat Daftar Calon',
       actionLink: '/booth',
     },
@@ -59,13 +59,13 @@ export const PemiraBoardJourney: React.FC = () => {
       id: 'step2',
       type: 'event',
       number: '2',
-      title: 'SAVE THE DATE',
-      subtitle: 'DEBAT TERBUKA & UJI GAGASAN',
-      badge: 'LIVE STREAMING',
-      dateBadge: '15 - 20 MARET',
+      title: 'KAMPANYE MPM & KAMPANYE TERPUSAT',
+      subtitle: 'MASA KAMPANYE & DEBAT PUBLIK',
+      badge: 'KAMPANYE',
+      dateBadge: '18 NOV - 1 DES & 11 DES',
       color: 'var(--color-gold)',
-      description: 'Panggung adu ide dan solusi konkret atas problematika mahasiswa. Simak paparan program kerja unggulan dari masing-masing kandidat secara terbuka dan transparan.',
-      actionText: 'Buka Jadwal Debat',
+      description: 'Masa kampanye terbuka bagi seluruh pasangan calon. Sampaikan gagasan, visi misi, dan program kerja kepada pemilih melalui debat publik, kunjungan kelas, dan media kampus secara terbuka dan transparan.',
+      actionText: 'Lihat Jadwal Kampanye',
     },
     {
       id: 'booth',
@@ -76,7 +76,7 @@ export const PemiraBoardJourney: React.FC = () => {
       badge: 'HARI PEMILIHAN',
       dateBadge: 'HARI INI BUKA',
       color: 'var(--color-ink)',
-      description: 'Masuk ke bilik suara digital aman dan terenkripsi. Coblos pilihan terbaik Anda secara rahasia dan terima tanda terima digital HMAC-SHA256 tanpa bisa dilacak.',
+      description: 'Masuk ke bilik suara digital aman dan terenkripsi. Coblos pilihan terbaik Anda secara rahasia.',
       actionText: voter?.hasVoted ? 'Lihat Bukti Coblos' : 'Coblos Sekarang!',
       actionLink: '/booth',
     },
@@ -89,7 +89,7 @@ export const PemiraBoardJourney: React.FC = () => {
       badge: 'SENGKETA',
       dateBadge: 'SEBELUM REKAP',
       color: 'var(--color-clay)',
-      description: 'Masa sengketa hasil pemilihan! Pemilih maupun paslon dapat menyampaikan sanggahan atau keberatan melalui panel resmi KPU sebelum rekapitulasi final. Setiap laporan ditindaklanjuti secara transparan dan putusannya diumumkan sebelum pengumuman pemenang.',
+      description: 'Masa sengketa hasil pemilihan! Pemilih maupun paslon dapat menyampaikan sanggahan atau keberatan sebelum rekapitulasi final.',
       actionText: 'Ajukan Sanggahan',
     },
 
@@ -102,7 +102,7 @@ export const PemiraBoardJourney: React.FC = () => {
       badge: 'SELESAI PEMILIHAN',
       dateBadge: 'FINAL REKAP',
       color: 'var(--color-ink-deep)',
-      description: 'Puncak pesta demokrasi! Buka kunci suara bersama oleh KPU dan Bawaslu melalui Dual-Control Key untuk mengumumkan pimpinan mahasiswa terpilih periode 2026/2027.',
+      description: 'Puncak pesta demokrasi PNJ! Hasil penghitungan suara dibuka secara transparan melalui verifikasi bersama panitia dan pengawas untuk menetapkan pemimpin IKM PNJ terpilih periode 2026/2027.',
       actionText: 'Lihat Panel Rekapitulasi',
     },
   ];
@@ -133,9 +133,9 @@ export const PemiraBoardJourney: React.FC = () => {
 
   return (
     <div className="relative w-full max-w-6xl mx-auto my-6 p-4 sm:p-6 md:p-8 lg:p-10 rounded-3xl bg-paper-2 text-ink shadow-[0_20px_50px_rgba(33,46,93,0.15)] border-4 border-ink select-none overflow-hidden font-sans">
-      
+
       {/* Background Subtle Halftone Grid Texture */}
-      <div 
+      <div
         className="absolute inset-0 opacity-[0.04] pointer-events-none"
         style={{
           backgroundImage: `radial-gradient(#212e5d 1.5px, transparent 1.5px)`,
@@ -145,7 +145,7 @@ export const PemiraBoardJourney: React.FC = () => {
 
       {/* TOP HEADER: 3D DICE & "COMING SOON / THE ELECTION JOURNEY" HERO TITLE */}
       <div className="relative z-10 flex flex-col md:flex-row items-center justify-between pb-6 border-b-4 border-ink gap-4">
-        
+
         {/* Left: 3D Dice Pair & Roll Trigger */}
         <div className="flex items-center gap-4">
           <button
@@ -207,11 +207,10 @@ export const PemiraBoardJourney: React.FC = () => {
             {/* TILE 0: THE ICONIC "GO!" CORNER TILE */}
             <div
               onClick={() => setSelectedTileId('go')}
-              className={`cursor-pointer rounded-2xl p-4 border-3 transition-all relative flex flex-col justify-between min-h-[140px] group ${
-                selectedTileId === 'go'
-                  ? 'bg-white border-ink shadow-board-md ring-2 ring-ink/30'
-                  : 'bg-white/80 border-ink/60 hover:border-ink hover:bg-white shadow-board-sm'
-              }`}
+              className={`cursor-pointer rounded-2xl p-4 border-3 transition-all relative flex flex-col justify-between min-h-[140px] group ${selectedTileId === 'go'
+                ? 'bg-white border-ink shadow-board-md ring-2 ring-ink/30'
+                : 'bg-white/80 border-ink/60 hover:border-ink hover:bg-white shadow-board-sm'
+                }`}
             >
               {/* Corner Badge */}
               <div className="flex items-center justify-between">
@@ -242,11 +241,10 @@ export const PemiraBoardJourney: React.FC = () => {
             {/* TILE 1: SOMETHING BIG IS COMING 2026 */}
             <div
               onClick={() => setSelectedTileId('step1')}
-              className={`cursor-pointer rounded-2xl p-4 border-3 transition-all relative flex flex-col justify-between min-h-[140px] group ${
-                selectedTileId === 'step1'
-                  ? 'bg-white border-teal shadow-board-md-teal ring-2 ring-teal/30'
-                  : 'bg-white/80 border-ink/60 hover:border-teal hover:bg-white shadow-board-sm'
-              }`}
+              className={`cursor-pointer rounded-2xl p-4 border-3 transition-all relative flex flex-col justify-between min-h-[140px] group ${selectedTileId === 'step1'
+                ? 'bg-white border-teal shadow-board-md-teal ring-2 ring-teal/30'
+                : 'bg-white/80 border-ink/60 hover:border-teal hover:bg-white shadow-board-sm'
+                }`}
             >
               <div className="flex items-center justify-between">
                 <span className="text-xl font-black font-anton text-teal">1</span>
@@ -265,45 +263,43 @@ export const PemiraBoardJourney: React.FC = () => {
               </div>
             </div>
 
-            {/* TILE 2: SAVE THE DATE */}
+            {/* TILE 2: KAMPANYE MPM & KAMPANYE TERPUSAT */}
             <div
               onClick={() => setSelectedTileId('step2')}
-              className={`cursor-pointer rounded-2xl p-4 border-3 transition-all relative flex flex-col justify-between min-h-[140px] group ${
-                selectedTileId === 'step2'
-                  ? 'bg-white border-gold shadow-board-md-gold ring-2 ring-gold/30'
-                  : 'bg-white/80 border-ink/60 hover:border-gold hover:bg-white shadow-board-sm'
-              }`}
+              className={`cursor-pointer rounded-2xl p-4 border-3 transition-all relative flex flex-col justify-between min-h-[140px] group ${selectedTileId === 'step2'
+                ? 'bg-white border-gold shadow-board-md-gold ring-2 ring-gold/30'
+                : 'bg-white/80 border-ink/60 hover:border-gold hover:bg-white shadow-board-sm'
+                }`}
             >
               <div className="flex items-center justify-between">
                 <span className="text-xl font-black font-anton text-gold">2</span>
                 <span className="text-[9px] font-black bg-gold/20 text-ink px-1.5 py-0.5 rounded border border-gold">
-                  DEBAT
+                  KAMPANYE
                 </span>
               </div>
 
               <div className="my-1.5">
-                <div className="text-xs sm:text-sm font-black text-ink leading-tight font-serif uppercase tracking-tight">
-                  SAVE THE DATE
+                <div className="text-[11px] sm:text-xs font-black text-ink leading-tight font-serif uppercase tracking-tight">
+                  KAMPANYE MPM & KAMPANYE TERPUSAT
                 </div>
                 <div className="text-[10px] font-semibold text-muted mt-1 line-clamp-2">
-                  Panggung Debat & Uji Gagasan Terbuka
+                  Masa Kampanye & Debat Publik
                 </div>
               </div>
 
               <div className="text-[10px] font-bold text-gold flex items-center gap-1">
                 <Calendar className="w-3.5 h-3.5" />
-                <span>16 - 17 Desember</span>
+                <span>18 Nov - 1 Des & 11 Des</span>
               </div>
             </div>
 
             {/* TILE 3: BILIK SUARA RESMI (VOTING BOOTH) */}
             <div
               onClick={() => setSelectedTileId('booth')}
-              className={`cursor-pointer rounded-2xl p-4 border-3 transition-all relative flex flex-col justify-between min-h-[150px] group ${
-                selectedTileId === 'booth'
-                  ? 'bg-white border-ink shadow-board-md ring-2 ring-ink/30'
-                  : 'bg-white/80 border-ink/60 hover:border-ink hover:bg-white shadow-board-sm'
-              }`}
+              className={`cursor-pointer rounded-2xl p-4 border-3 transition-all relative flex flex-col justify-between min-h-[150px] group ${selectedTileId === 'booth'
+                ? 'bg-white border-ink shadow-board-md ring-2 ring-ink/30'
+                : 'bg-white/80 border-ink/60 hover:border-ink hover:bg-white shadow-board-sm'
+                }`}
             >
               <div className="flex items-center justify-between">
                 <span className="text-xl font-black font-anton text-ink">3</span>
@@ -331,11 +327,10 @@ export const PemiraBoardJourney: React.FC = () => {
             {/* TILE 4: MASA SENGKETA (CHANCE CARD) */}
             <div
               onClick={() => setSelectedTileId('chance')}
-              className={`cursor-pointer rounded-2xl p-4 border-3 transition-all relative flex flex-col justify-between min-h-[140px] group overflow-hidden ${
-                selectedTileId === 'chance'
-                  ? 'bg-white border-clay shadow-board-md-clay ring-2 ring-clay/30'
-                  : 'bg-white/80 border-ink/60 hover:border-clay hover:bg-white shadow-board-sm'
-              }`}
+              className={`cursor-pointer rounded-2xl p-4 border-3 transition-all relative flex flex-col justify-between min-h-[140px] group overflow-hidden ${selectedTileId === 'chance'
+                ? 'bg-white border-clay shadow-board-md-clay ring-2 ring-clay/30'
+                : 'bg-white/80 border-ink/60 hover:border-clay hover:bg-white shadow-board-sm'
+                }`}
             >
               <div className="flex items-center justify-between">
                 <span className="text-xl font-black font-anton text-clay">4</span>
@@ -361,11 +356,10 @@ export const PemiraBoardJourney: React.FC = () => {
             {/* TILE 5: REVEAL KABINET */}
             <div
               onClick={() => setSelectedTileId('reveal')}
-              className={`cursor-pointer rounded-2xl p-4 border-3 transition-all relative flex flex-col justify-between min-h-[140px] group overflow-hidden ${
-                selectedTileId === 'reveal'
-                  ? 'bg-white border-ink-deep shadow-board-md-ink-deep ring-2 ring-ink-deep/30'
-                  : 'bg-white/80 border-ink/60 hover:border-ink-deep hover:bg-white shadow-board-sm'
-              }`}
+              className={`cursor-pointer rounded-2xl p-4 border-3 transition-all relative flex flex-col justify-between min-h-[140px] group overflow-hidden ${selectedTileId === 'reveal'
+                ? 'bg-white border-ink-deep shadow-board-md-ink-deep ring-2 ring-ink-deep/30'
+                : 'bg-white/80 border-ink/60 hover:border-ink-deep hover:bg-white shadow-board-sm'
+                }`}
             >
               <div className="flex items-center justify-between">
                 <span className="text-[9px] font-black bg-ink-deep text-white px-2 py-0.5 rounded border border-ink">
@@ -398,19 +392,19 @@ export const PemiraBoardJourney: React.FC = () => {
               KARTU PINTASAN PEMIRA:
             </span>
             <div className="flex items-center -space-x-3">
-              <div 
+              <div
                 onClick={() => setSelectedTileId('go')}
                 className="w-20 h-12 bg-paper rounded-lg border-2 border-line shadow-md rotate-[-8deg] flex items-center justify-center hover:rotate-0 hover:scale-110 hover:z-20 transition-all cursor-pointer"
               >
                 <span className="text-ink font-bebas text-xs tracking-wider">START</span>
               </div>
-              <div 
+              <div
                 onClick={() => setSelectedTileId('chance')}
                 className="w-20 h-12 bg-teal rounded-lg border-2 border-white shadow-md rotate-[-2deg] flex items-center justify-center hover:rotate-0 hover:scale-110 hover:z-20 transition-all cursor-pointer"
               >
                 <span className="text-white font-bebas text-xs tracking-wider">SENGKETA</span>
               </div>
-              <div 
+              <div
                 onClick={() => setSelectedTileId('booth')}
                 className="w-20 h-12 bg-clay rounded-lg border-2 border-white shadow-md rotate-[6deg] flex items-center justify-center hover:rotate-0 hover:scale-110 hover:z-20 transition-all cursor-pointer"
               >
@@ -424,7 +418,7 @@ export const PemiraBoardJourney: React.FC = () => {
         <div className="md:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border-3 border-ink shadow-board-lg flex flex-col justify-between">
           <div>
             {/* Header Ribbon of the Card */}
-            <div 
+            <div
               className="p-3 -mx-5 -mt-5 sm:-mx-6 sm:-mt-6 rounded-t-xl text-white font-bebas text-sm sm:text-base tracking-widest flex items-center justify-between border-b-3 border-ink"
               style={{ backgroundColor: selectedTile.color }}
             >
