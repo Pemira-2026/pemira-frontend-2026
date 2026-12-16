@@ -18,33 +18,15 @@ import { Badge, Button, Panel } from '../components/ui';
 /** Kontainer standar seluruh halaman: lebar & padding yang sama. */
 const CONTAINER = 'max-w-6xl mx-auto px-4 sm:px-6 lg:px-8';
 
+/** Jadwal pembukaan pemilihan (waktu absolut, UTC) sehingga sama untuk semua zona waktu:
+ *  Kamis, 17 Desember 2026 pukul 15.00 WIB (UTC+7). */
+const ELECTION_OPEN_UTC = Date.UTC(2026, 11, 17, 8, 0, 0);
+
 /** Lama masa pemilihan berlangsung setelah pembukaan (hari). */
 const VOTING_PERIOD_DAYS = 2;
 
-/** Jam pembukaan pemilihan (format 24 jam). */
-const OPEN_HOUR = 15;
-
-interface ElectionWindow {
-  open: Date;
-  close: Date;
-}
-
-/** Pemilihan dibuka besok pukul 15.00 WIB dan ditutup 2 hari setelahnya. */
-const buildElectionWindow = (): ElectionWindow => {
-  const now = new Date();
-  const open = new Date(
-    now.getFullYear(),
-    now.getMonth(),
-    now.getDate() + 1,
-    OPEN_HOUR,
-    0,
-    0,
-    0
-  );
-  const close = new Date(open);
-  close.setDate(close.getDate() + VOTING_PERIOD_DAYS);
-  return { open, close };
-};
+/** Jadwal penutupan pemilihan: 2 hari setelah pembukaan. */
+const ELECTION_CLOSE_UTC = ELECTION_OPEN_UTC + VOTING_PERIOD_DAYS * 24 * 60 * 60 * 1000;
 
 /** Ubah selisih milidetik menjadi jam/menit/detik (tidak pernah negatif). */
 const formatDuration = (ms: number) => {
@@ -56,22 +38,27 @@ const formatDuration = (ms: number) => {
   };
 };
 
-/** Format jadwal: "Kamis, 17 Desember 2026 • 15.00 WIB". */
-const formatSchedule = (date: Date) =>
-  `${date.toLocaleDateString('id-ID', {
+/** Format jadwal dalam zona Asia/Jakarta: "Kamis, 17 Desember 2026 • 15.00 WIB". */
+const formatSchedule = (ms: number) => {
+  const date = new Date(ms);
+  const tanggal = date.toLocaleDateString('id-ID', {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
     year: 'numeric',
-  })} • ${String(date.getHours()).padStart(2, '0')}.${String(
-    date.getMinutes()
-  ).padStart(2, '0')} WIB`;
+    timeZone: 'Asia/Jakarta',
+  });
+  const jam = date.toLocaleTimeString('id-ID', {
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'Asia/Jakarta',
+  });
+  return `${tanggal} • ${jam} WIB`;
+};
 
 export const HomePage: React.FC = () => {
   const { voter } = useAuth();
 
-  // Jendela pemilihan dihitung sekali saat mount supaya tidak bergeser saat tick berjalan.
-  const [electionWindow] = useState(buildElectionWindow);
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
@@ -81,17 +68,17 @@ export const HomePage: React.FC = () => {
 
   // Fase: sebelum buka -> menghitung mundur pembukaan, sesudah buka -> penutupan.
   const phase: 'upcoming' | 'open' | 'closed' =
-    now >= electionWindow.close.getTime()
+    now >= ELECTION_CLOSE_UTC
       ? 'closed'
-      : now >= electionWindow.open.getTime()
+      : now >= ELECTION_OPEN_UTC
       ? 'open'
       : 'upcoming';
 
   const remainingMs =
     phase === 'upcoming'
-      ? electionWindow.open.getTime() - now
+      ? ELECTION_OPEN_UTC - now
       : phase === 'open'
-      ? electionWindow.close.getTime() - now
+      ? ELECTION_CLOSE_UTC - now
       : 0;
 
   const { hours, minutes, seconds } = formatDuration(remainingMs);
@@ -111,9 +98,9 @@ export const HomePage: React.FC = () => {
 
   const scheduleNote =
     phase === 'upcoming'
-      ? `Buka ${formatSchedule(electionWindow.open)}`
+      ? `Buka ${formatSchedule(ELECTION_OPEN_UTC)}`
       : phase === 'open'
-      ? `Ditutup ${formatSchedule(electionWindow.close)}`
+      ? `Ditutup ${formatSchedule(ELECTION_CLOSE_UTC)}`
       : 'Silakan tunggu pengumuman hasil akhir.';
 
   return (
