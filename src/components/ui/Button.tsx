@@ -64,9 +64,16 @@ type ButtonProps = CommonProps &
  * - `href` → tautan eksternal
  * - lainnya → elemen <button>
  */
-export const Button: React.FC<ButtonProps> = (props) => {
-  const { variant = 'primary', size = 'md', fullWidth = false, className, children } = props;
-
+export const Button: React.FC<ButtonProps> = ({
+  variant = 'primary',
+  size = 'md',
+  fullWidth = false,
+  className,
+  children,
+  to,
+  href,
+  ...rest
+}) => {
   const classes = twMerge(
     BASE,
     VARIANTS[variant],
@@ -74,12 +81,6 @@ export const Button: React.FC<ButtonProps> = (props) => {
     fullWidth && 'w-full',
     className
   );
-
-  const { to, href, ...rest } = props as CommonProps &
-    Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, keyof CommonProps> & {
-      to?: string;
-      href?: string;
-    };
 
   if (to) {
     const { onClick, title, id, tabIndex } = rest;

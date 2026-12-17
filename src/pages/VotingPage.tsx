@@ -845,7 +845,7 @@ export const VotingPage: React.FC = () => {
               size="lg"
               onClick={handleFinalSubmit}
               disabled={isSubmitting || !allChairsChosen || !turnstileToken}
-              className="flex-2"
+              className="flex-1"
             >
               {isSubmitting ? (
                 <>
@@ -854,7 +854,7 @@ export const VotingPage: React.FC = () => {
                 </>
               ) : (
                 <>
-                  <Vote className="w-4 h-4" />
+                  <Vote className="w-4 h-4 shrink-0" />
                   <span>Masukkan ke Kotak Suara</span>
                 </>
               )}
