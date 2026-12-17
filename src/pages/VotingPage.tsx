@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { Vote, Zap, AlertCircle, User, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Vote, Zap, AlertCircle, User, ArrowRight, ChevronLeft, ChevronRight, Clock, Lock, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 import type { Chair } from '../types';
@@ -11,6 +11,13 @@ import { CandidateSelectModal } from '../components/voting/CandidateSelectModal'
 import { VoteReceiptCard } from '../components/voting/VoteReceiptCard';
 import { TurnstileWidget } from '../components/voting/TurnstileWidget';
 import { Badge, Button, Modal, Panel } from '../components/ui';
+import {
+  ELECTION_OPEN_UTC,
+  ELECTION_CLOSE_UTC,
+  getElectionPhase,
+  formatDuration,
+  formatSchedule,
+} from '../utils/electionSchedule';
 
 const CONTAINER = 'max-w-6xl mx-auto px-4 sm:px-6 lg:px-8';
 
@@ -49,6 +56,14 @@ export const VotingPage: React.FC = () => {
   const [isFastMode, setIsFastMode] = useState<boolean>(() => {
     return localStorage.getItem('pemira_fast_mode') === 'true';
   });
+
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  const electionPhase = getElectionPhase(now);
+  const isVotingOpen = electionPhase === 'open';
 
   const toggleFastMode = () => {
     setIsFastMode((prev) => {
@@ -99,14 +114,14 @@ export const VotingPage: React.FC = () => {
 
   // 2. Automatically trigger Tutorial Modal once voter and board are loaded
   useEffect(() => {
-    if (!loading && voter && !voter.hasVoted && chairs.length > 0 && !hasShownTutorial && !receiptData) {
+    if (!loading && voter && !voter.hasVoted && chairs.length > 0 && !hasShownTutorial && !receiptData && isVotingOpen) {
       const timer = setTimeout(() => {
         setIsTutorialOpen(true);
         setHasShownTutorial(true);
       }, 600);
       return () => clearTimeout(timer);
     }
-  }, [loading, voter, chairs, hasShownTutorial, receiptData]);
+  }, [loading, voter, chairs, hasShownTutorial, receiptData, isVotingOpen]);
 
   // Prepare Board Steps (Start -> Chairs -> Finish)
   const boardSteps: BoardStep[] = React.useMemo(() => {
@@ -163,7 +178,7 @@ export const VotingPage: React.FC = () => {
 
   // Handle Tile Click / Hop Request
   const handleTileClick = (targetIndex: number) => {
-    if (isPawnMoving || receiptData) return;
+    if (!isVotingOpen || isPawnMoving || receiptData) return;
 
     if (targetIndex === currentStepIndex) {
       // Re-open current modal if on chair or finish
@@ -234,6 +249,10 @@ export const VotingPage: React.FC = () => {
 
   // Final Submit Vote API Call
   const handleFinalSubmit = async () => {
+    if (!isVotingOpen) {
+      setError('Pemungutan suara belum dibuka atau telah ditutup.');
+      return;
+    }
     setIsSubmitting(true);
     setError(null);
     try {
@@ -372,6 +391,10 @@ export const VotingPage: React.FC = () => {
                 <span className="text-[10px] font-mono bg-gold text-ink font-bold px-2 py-0.5 rounded border border-ink">
                   {voter.nim}
                 </span>
+                <Badge tone="teal" size="sm" className="inline-flex items-center gap-1">
+                  <CheckCircle2 className="w-3 h-3" />
+                  TERDAFTAR DI DPT
+                </Badge>
               </div>
               <p className="text-xs text-muted font-semibold">
                 Jurusan: <strong className="text-ink">{voter.major}</strong> • Hak Suara:{' '}
@@ -381,33 +404,41 @@ export const VotingPage: React.FC = () => {
           </div>
 
           {/* Kontrol kanan */}
-          <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
-            <div className="bg-paper px-3.5 py-2 rounded-xl border-2 border-line flex items-center gap-2">
-              <span className="text-xs font-bold text-muted">Pilihan:</span>
-              <span
-                className={`text-xs font-mono font-black ${
-                  allChairsChosen ? 'text-teal' : 'text-warn'
+          {isVotingOpen ? (
+            <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
+              <div className="bg-paper px-3.5 py-2 rounded-xl border-2 border-line flex items-center gap-2">
+                <span className="text-xs font-bold text-muted">Pilihan:</span>
+                <span
+                  className={`text-xs font-mono font-black ${
+                    allChairsChosen ? 'text-teal' : 'text-warn'
+                  }`}
+                >
+                  {chosenCount} / {totalChairs} Kursi
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={toggleFastMode}
+                title="Aktifkan mode tampilan formulir cepat tanpa animasi untuk koneksi lambat"
+                aria-pressed={isFastMode}
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 border-2 transition-all cursor-pointer active:translate-x-0.5 active:translate-y-0.5 ${
+                  isFastMode
+                    ? 'bg-gold text-ink border-ink font-black shadow-board-xs'
+                    : 'bg-white hover:bg-paper text-ink border-ink shadow-board-xs'
                 }`}
               >
-                {chosenCount} / {totalChairs} Kursi
-              </span>
+                <Zap className={`w-3.5 h-3.5 ${isFastMode ? 'fill-current text-ink' : 'text-gold'}`} />
+                <span>{isFastMode ? 'Mode Cepat: ON' : 'Mode Cepat'}</span>
+              </button>
             </div>
-
-            <button
-              type="button"
-              onClick={toggleFastMode}
-              title="Aktifkan mode tampilan formulir cepat tanpa animasi untuk koneksi lambat"
-              aria-pressed={isFastMode}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 border-2 transition-all cursor-pointer active:translate-x-0.5 active:translate-y-0.5 ${
-                isFastMode
-                  ? 'bg-gold text-ink border-ink font-black shadow-board-xs'
-                  : 'bg-white hover:bg-paper text-ink border-ink shadow-board-xs'
-              }`}
-            >
-              <Zap className={`w-3.5 h-3.5 ${isFastMode ? 'fill-current text-ink' : 'text-gold'}`} />
-              <span>{isFastMode ? 'Mode Cepat: ON' : 'Mode Cepat'}</span>
-            </button>
-          </div>
+          ) : (
+            <div className="flex items-center gap-2 shrink-0">
+              <Badge tone={electionPhase === 'upcoming' ? 'gold' : 'clay'} size="md">
+                {electionPhase === 'upcoming' ? 'Belum Dibuka' : 'Pemilihan Ditutup'}
+              </Badge>
+            </div>
+          )}
         </Panel>
 
         {/* Notifikasi error */}
@@ -593,7 +624,90 @@ export const VotingPage: React.FC = () => {
         )}
 
         {/* ================= PAPAN MONOPOLI / MODE CEPAT ================= */}
-        {!isFastMode ? (
+        {!isVotingOpen ? (
+          <Panel size="lg" className="p-6 sm:p-8 text-center space-y-5">
+            {electionPhase === 'upcoming' ? (
+              <>
+                <div className="flex justify-center">
+                  <Badge tone="gold" size="md" className="inline-flex items-center gap-1.5 shadow-board-xs">
+                    <Lock className="w-3.5 h-3.5" />
+                    BILIK SUARA BELUM DIBUKA
+                  </Badge>
+                </div>
+
+                <div className="space-y-2 max-w-xl mx-auto">
+                  <h2 className="text-xl sm:text-2xl font-black text-ink">
+                    Anda Terdaftar di DPT — Menunggu Jam Buka
+                  </h2>
+                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
+                    Data Anda terverifikasi untuk jurusan <strong className="text-ink">{voter.major}</strong>{' '}
+                    ({voter.faculty}). Bilik pemilihan untuk kursi{' '}
+                    <strong className="text-ink">
+                      {chairs.length > 0 ? chairs.map((c) => c.name).join(', ') : `${totalChairs} kursi`}
+                    </strong>{' '}
+                    akan terbuka otomatis saat hitungan mundur mencapai 00:00:00.
+                  </p>
+                </div>
+
+                {(() => {
+                  const { hours, minutes, seconds } = formatDuration(ELECTION_OPEN_UTC - now);
+                  const cells = [
+                    { label: 'Jam', value: hours, accent: false },
+                    { label: 'Menit', value: minutes, accent: false },
+                    { label: 'Detik', value: seconds, accent: true },
+                  ];
+                  return (
+                    <div className="flex items-center justify-center gap-2 sm:gap-3 pt-1">
+                      {cells.map((cell, index) => (
+                        <React.Fragment key={cell.label}>
+                          {index > 0 && <span className="text-2xl font-black text-line">:</span>}
+                          <div className="flex flex-col items-center bg-paper px-3.5 py-2.5 rounded-xl border-2 border-ink min-w-[68px] shadow-board-xs">
+                            <span
+                              className={`text-xl sm:text-2xl lg:text-3xl font-black font-mono ${
+                                cell.accent ? 'text-clay' : 'text-ink'
+                              }`}
+                            >
+                              {String(cell.value).padStart(2, '0')}
+                            </span>
+                            <span className="text-[10px] text-muted font-bold uppercase">
+                              {cell.label}
+                            </span>
+                          </div>
+                        </React.Fragment>
+                      ))}
+                    </div>
+                  );
+                })()}
+
+                <div className="inline-flex items-center justify-center gap-2 text-xs font-semibold text-ink bg-paper px-4 py-2.5 rounded-xl border-2 border-line">
+                  <Clock className="w-4 h-4 text-clay shrink-0" />
+                  <span>
+                    Dibuka {formatSchedule(ELECTION_OPEN_UTC)} s.d. {formatSchedule(ELECTION_CLOSE_UTC)}
+                  </span>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="flex justify-center">
+                  <Badge tone="clay" size="md" className="inline-flex items-center gap-1.5 shadow-board-xs">
+                    <Lock className="w-3.5 h-3.5" />
+                    PEMILIHAN TELAH DITUTUP
+                  </Badge>
+                </div>
+
+                <div className="space-y-2 max-w-xl mx-auto">
+                  <h2 className="text-xl sm:text-2xl font-black text-ink">
+                    Masa Pemungutan Suara Telah Berakhir
+                  </h2>
+                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
+                    Ditutup {formatSchedule(ELECTION_CLOSE_UTC)}. Silakan tunggu pengumuman hasil resmi
+                    dari panitia PEMIRA PNJ 2026.
+                  </p>
+                </div>
+              </>
+            )}
+          </Panel>
+        ) : !isFastMode ? (
           <div className="space-y-6">
             <MonopolyBoard
               steps={boardSteps}
