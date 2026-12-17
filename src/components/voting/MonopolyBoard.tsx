@@ -148,10 +148,10 @@ export const MonopolyBoard: React.FC<MonopolyBoardProps> = ({
           initial={{ opacity: 0, scale: 0.92, rotateX: 20 }}
           animate={{ opacity: 1, scale: 1, rotateX: 0 }}
           transition={{ duration: 0.7, ease: 'easeOut' }}
-          className="min-w-full flex items-center justify-between gap-4 sm:gap-6 relative pt-12 pb-6"
+          className="w-max min-w-full flex items-center justify-between gap-4 sm:gap-6 relative pt-12 pb-6"
         >
           {/* Animated Connecting Track Rail */}
-          <div className="absolute top-1/2 left-8 right-8 h-3 -translate-y-1 bg-gradient-to-r from-gold via-teal to-clay rounded-full shadow-[0_2px_0px_var(--color-ink)] opacity-60 z-0" />
+          <div className="absolute top-1/2 left-16 right-16 h-3 -translate-y-1 bg-gradient-to-r from-gold via-teal to-clay rounded-full shadow-[0_2px_0px_var(--color-ink)] opacity-60 z-0" />
 
           {/* Render Tiles */}
           {steps.map((step, index) => {
@@ -164,7 +164,7 @@ export const MonopolyBoard: React.FC<MonopolyBoardProps> = ({
                 key={step.id}
                 data-tile-index={index}
                 onClick={() => onTileClick(index)}
-                className="relative z-10 flex-1 max-w-[210px] cursor-pointer group select-none"
+                className="relative z-10 shrink-0 w-[195px] sm:w-[210px] cursor-pointer group select-none"
               >
                 {/* Pawn Indicator (Rendered above active tile) */}
                 {isCurrent && (
@@ -209,12 +209,12 @@ export const MonopolyBoard: React.FC<MonopolyBoardProps> = ({
                 <motion.div
                   whileHover={{ y: -4, transition: { duration: 0.2 } }}
                   whileTap={{ y: 0 }}
-                  className={`relative rounded-2xl p-4 transition-all duration-300 border-3 flex flex-col justify-between min-h-[160px] ${
+                  className={`relative rounded-2xl p-4 transition-all duration-300 border-3 flex flex-col justify-between h-[180px] ${
                     isCurrent
                       ? 'bg-white border-ink shadow-[0_8px_0px_0px_#212e5d] scale-105 z-20 ring-2 ring-gold'
                       : isPassed
                       ? 'bg-paper border-teal shadow-[0_5px_0px_0px_#00828a]'
-                      : 'bg-paper/70 border-line shadow-[0_4px_0px_0px_#c8d1d9] opacity-75 hover:opacity-100 hover:border-muted'
+                      : 'bg-paper border-line shadow-[0_4px_0px_0px_#c8d1d9] hover:border-muted'
                   }`}
                 >
                   {/* Top Bar of Tile */}

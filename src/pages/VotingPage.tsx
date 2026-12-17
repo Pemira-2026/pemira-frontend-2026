@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import confetti from 'canvas-confetti';
-import { Vote, Zap, AlertCircle, User, ArrowRight } from 'lucide-react';
+import { Vote, Zap, AlertCircle, User, ArrowRight, ChevronLeft, ChevronRight, Clock, Lock, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 import type { Chair } from '../types';
@@ -11,6 +11,13 @@ import { CandidateSelectModal } from '../components/voting/CandidateSelectModal'
 import { VoteReceiptCard } from '../components/voting/VoteReceiptCard';
 import { TurnstileWidget } from '../components/voting/TurnstileWidget';
 import { Badge, Button, Modal, Panel } from '../components/ui';
+import {
+  ELECTION_OPEN_UTC,
+  ELECTION_CLOSE_UTC,
+  getElectionPhase,
+  formatDuration,
+  formatSchedule,
+} from '../utils/electionSchedule';
 
 const CONTAINER = 'max-w-6xl mx-auto px-4 sm:px-6 lg:px-8';
 
@@ -20,6 +27,7 @@ export const VotingPage: React.FC = () => {
   // Core Data States
   const [chairs, setChairs] = useState<Chair[]>([]);
   const [displayChairs, setDisplayChairs] = useState<Chair[]>([]);
+  const [displaySlideIndex, setDisplaySlideIndex] = useState<Record<number, number>>({});
   const [selections, setSelections] = useState<Record<number, string>>({}); // chairId -> candidateGroupId
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -48,6 +56,14 @@ export const VotingPage: React.FC = () => {
   const [isFastMode, setIsFastMode] = useState<boolean>(() => {
     return localStorage.getItem('pemira_fast_mode') === 'true';
   });
+
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  const electionPhase = getElectionPhase(now);
+  const isVotingOpen = electionPhase === 'open';
 
   const toggleFastMode = () => {
     setIsFastMode((prev) => {
@@ -98,14 +114,14 @@ export const VotingPage: React.FC = () => {
 
   // 2. Automatically trigger Tutorial Modal once voter and board are loaded
   useEffect(() => {
-    if (!loading && voter && !voter.hasVoted && chairs.length > 0 && !hasShownTutorial && !receiptData) {
+    if (!loading && voter && !voter.hasVoted && chairs.length > 0 && !hasShownTutorial && !receiptData && isVotingOpen) {
       const timer = setTimeout(() => {
         setIsTutorialOpen(true);
         setHasShownTutorial(true);
       }, 600);
       return () => clearTimeout(timer);
     }
-  }, [loading, voter, chairs, hasShownTutorial, receiptData]);
+  }, [loading, voter, chairs, hasShownTutorial, receiptData, isVotingOpen]);
 
   // Prepare Board Steps (Start -> Chairs -> Finish)
   const boardSteps: BoardStep[] = React.useMemo(() => {
@@ -162,7 +178,7 @@ export const VotingPage: React.FC = () => {
 
   // Handle Tile Click / Hop Request
   const handleTileClick = (targetIndex: number) => {
-    if (isPawnMoving || receiptData) return;
+    if (!isVotingOpen || isPawnMoving || receiptData) return;
 
     if (targetIndex === currentStepIndex) {
       // Re-open current modal if on chair or finish
@@ -233,6 +249,10 @@ export const VotingPage: React.FC = () => {
 
   // Final Submit Vote API Call
   const handleFinalSubmit = async () => {
+    if (!isVotingOpen) {
+      setError('Pemungutan suara belum dibuka atau telah ditutup.');
+      return;
+    }
     setIsSubmitting(true);
     setError(null);
     try {
@@ -371,6 +391,10 @@ export const VotingPage: React.FC = () => {
                 <span className="text-[10px] font-mono bg-gold text-ink font-bold px-2 py-0.5 rounded border border-ink">
                   {voter.nim}
                 </span>
+                <Badge tone="teal" size="sm" className="inline-flex items-center gap-1">
+                  <CheckCircle2 className="w-3 h-3" />
+                  TERDAFTAR DI DPT
+                </Badge>
               </div>
               <p className="text-xs text-muted font-semibold">
                 Jurusan: <strong className="text-ink">{voter.major}</strong> • Hak Suara:{' '}
@@ -380,33 +404,41 @@ export const VotingPage: React.FC = () => {
           </div>
 
           {/* Kontrol kanan */}
-          <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
-            <div className="bg-paper px-3.5 py-2 rounded-xl border-2 border-line flex items-center gap-2">
-              <span className="text-xs font-bold text-muted">Pilihan:</span>
-              <span
-                className={`text-xs font-mono font-black ${
-                  allChairsChosen ? 'text-teal' : 'text-warn'
+          {isVotingOpen ? (
+            <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
+              <div className="bg-paper px-3.5 py-2 rounded-xl border-2 border-line flex items-center gap-2">
+                <span className="text-xs font-bold text-muted">Pilihan:</span>
+                <span
+                  className={`text-xs font-mono font-black ${
+                    allChairsChosen ? 'text-teal' : 'text-warn'
+                  }`}
+                >
+                  {chosenCount} / {totalChairs} Kursi
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={toggleFastMode}
+                title="Aktifkan mode tampilan formulir cepat tanpa animasi untuk koneksi lambat"
+                aria-pressed={isFastMode}
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 border-2 transition-all cursor-pointer active:translate-x-0.5 active:translate-y-0.5 ${
+                  isFastMode
+                    ? 'bg-gold text-ink border-ink font-black shadow-board-xs'
+                    : 'bg-white hover:bg-paper text-ink border-ink shadow-board-xs'
                 }`}
               >
-                {chosenCount} / {totalChairs} Kursi
-              </span>
+                <Zap className={`w-3.5 h-3.5 ${isFastMode ? 'fill-current text-ink' : 'text-gold'}`} />
+                <span>{isFastMode ? 'Mode Cepat: ON' : 'Mode Cepat'}</span>
+              </button>
             </div>
-
-            <button
-              type="button"
-              onClick={toggleFastMode}
-              title="Aktifkan mode tampilan formulir cepat tanpa animasi untuk koneksi lambat"
-              aria-pressed={isFastMode}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 border-2 transition-all cursor-pointer active:translate-x-0.5 active:translate-y-0.5 ${
-                isFastMode
-                  ? 'bg-gold text-ink border-ink font-black shadow-board-xs'
-                  : 'bg-white hover:bg-paper text-ink border-ink shadow-board-xs'
-              }`}
-            >
-              <Zap className={`w-3.5 h-3.5 ${isFastMode ? 'fill-current text-ink' : 'text-gold'}`} />
-              <span>{isFastMode ? 'Mode Cepat: ON' : 'Mode Cepat'}</span>
-            </button>
-          </div>
+          ) : (
+            <div className="flex items-center gap-2 shrink-0">
+              <Badge tone={electionPhase === 'upcoming' ? 'gold' : 'clay'} size="md">
+                {electionPhase === 'upcoming' ? 'Belum Dibuka' : 'Pemilihan Ditutup'}
+              </Badge>
+            </div>
+          )}
         </Panel>
 
         {/* Notifikasi error */}
@@ -443,52 +475,239 @@ export const VotingPage: React.FC = () => {
               informasi.
             </p>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              {displayChairs.map((chair) => (
-                <div
-                  key={chair.id}
-                  className="bg-white rounded-2xl border-2 border-ink shadow-board-sm p-4 space-y-3"
-                >
-                  <h3 className="text-sm font-black text-ink">{chair.name}</h3>
-                  {chair.candidates.map((cand) => (
-                    <div
-                      key={cand.id}
-                      className="bg-paper p-3 rounded-xl border border-line space-y-2"
-                    >
-                      <div className="text-xs font-black text-ink">
-                        {cand.leaderName}
-                        {cand.viceName ? ` & ${cand.viceName}` : ''}
-                      </div>
-                      {cand.vision && (
-                        <div>
-                          <div className="text-[10px] font-black uppercase tracking-wider text-warn">
-                            Visi
-                          </div>
-                          <p className="text-xs text-ink leading-relaxed break-words">
-                            {cand.vision}
-                          </p>
-                        </div>
-                      )}
-                      {cand.mission && (
-                        <div>
-                          <div className="text-[10px] font-black uppercase tracking-wider text-warn">
-                            Misi
-                          </div>
-                          <p className="text-xs text-muted leading-relaxed whitespace-pre-line break-words">
-                            {cand.mission}
-                          </p>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+              {displayChairs.map((chair) => {
+                const total = chair.candidates.length;
+                const isCarousel = total > 1;
+                const activeIdx = isCarousel
+                  ? ((displaySlideIndex[chair.id] ?? 0) % total + total) % total
+                  : 0;
+                const visibleCandidates =
+                  total > 0 ? (isCarousel ? [chair.candidates[activeIdx]] : chair.candidates) : [];
+
+                const stepSlide = (delta: number) => {
+                  setDisplaySlideIndex((prev) => ({
+                    ...prev,
+                    [chair.id]: (((prev[chair.id] ?? 0) + delta) % total + total) % total,
+                  }));
+                };
+
+                return (
+                  <div
+                    key={chair.id}
+                    className="bg-white rounded-2xl border-2 border-ink shadow-board-sm overflow-hidden flex flex-col"
+                  >
+                    <div className="bg-paper-2 border-b-2 border-ink px-4 py-3 flex items-center justify-between gap-2">
+                      <h3 className="text-sm sm:text-base font-black text-ink tracking-tight">
+                        {chair.name}
+                      </h3>
+                      {isCarousel && (
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => stepSlide(-1)}
+                            aria-label={`Calon sebelumnya (${chair.name})`}
+                            className="w-7 h-7 rounded-lg border-2 border-ink bg-white hover:bg-gold shadow-board-xs flex items-center justify-center text-ink transition-colors"
+                          >
+                            <ChevronLeft className="w-4 h-4" />
+                          </button>
+                          <span className="text-[11px] font-black font-mono text-ink px-1.5">
+                            {activeIdx + 1} / {total}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => stepSlide(1)}
+                            aria-label={`Calon berikutnya (${chair.name})`}
+                            className="w-7 h-7 rounded-lg border-2 border-ink bg-white hover:bg-gold shadow-board-xs flex items-center justify-center text-ink transition-colors"
+                          >
+                            <ChevronRight className="w-4 h-4" />
+                          </button>
                         </div>
                       )}
                     </div>
-                  ))}
-                </div>
-              ))}
+
+                    <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+                      {visibleCandidates.map((cand) => (
+                        <motion.div
+                          key={cand.id}
+                          initial={{ opacity: 0, x: 10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ duration: 0.18 }}
+                          className="space-y-3"
+                        >
+                          {cand.imageUrl && (
+                            <div
+                              className={`relative w-full rounded-xl overflow-hidden border-2 border-ink shadow-board-xs bg-paper-2 ${
+                                cand.viceName ? 'aspect-[16/10]' : 'aspect-[4/3] lg:aspect-[16/10]'
+                              }`}
+                            >
+                              <img
+                                src={cand.imageUrl}
+                                alt={cand.leaderName}
+                                className={`w-full h-full object-cover ${
+                                  cand.viceName ? 'object-top' : 'object-[50%_25%]'
+                                }`}
+                                loading="lazy"
+                              />
+                              <div
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-ink/35 to-transparent"
+                              />
+                              <span className="absolute bottom-2.5 left-2.5 bg-gold text-ink text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-md border border-ink shadow-board-xs">
+                                {cand.viceName ? 'PASLON' : 'CALON'} #{cand.ballotNumber}
+                              </span>
+                            </div>
+                          )}
+
+                          <div className="text-sm sm:text-base font-black text-ink leading-snug">
+                            {cand.leaderName}
+                            {cand.viceName && (
+                              <>
+                                {' '}
+                                <span className="text-gold-deep">&amp;</span> {cand.viceName}
+                              </>
+                            )}
+                          </div>
+
+                          {cand.vision && (
+                            <div className="bg-paper rounded-xl border border-line border-l-4 border-l-gold p-3 space-y-1">
+                              <div className="text-[10px] font-black uppercase tracking-wider text-ink">
+                                Visi
+                              </div>
+                              <p className="text-xs text-ink leading-relaxed break-words">
+                                {cand.vision}
+                              </p>
+                            </div>
+                          )}
+
+                          {cand.mission && (
+                            <div className="bg-paper rounded-xl border border-line border-l-4 border-l-teal p-3 space-y-1">
+                              <div className="text-[10px] font-black uppercase tracking-wider text-teal">
+                                Misi
+                              </div>
+                              <p className="text-xs text-ink/90 leading-relaxed whitespace-pre-line break-words">
+                                {cand.mission}
+                              </p>
+                            </div>
+                          )}
+                        </motion.div>
+                      ))}
+
+                      {isCarousel && (
+                        <div className="pt-3 border-t border-line flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-semibold text-muted">
+                            Geser untuk melihat calon lain
+                          </span>
+                          <div className="flex items-center gap-1.5">
+                            {chair.candidates.map((cand, idx) => (
+                              <button
+                                key={cand.id}
+                                type="button"
+                                onClick={() =>
+                                  setDisplaySlideIndex((prev) => ({ ...prev, [chair.id]: idx }))
+                                }
+                                aria-label={`Lihat ${cand.leaderName}`}
+                                className={`h-2 rounded-full transition-all border border-ink ${
+                                  idx === activeIdx ? 'w-6 bg-gold' : 'w-2 bg-paper hover:bg-gold/60'
+                                }`}
+                              />
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </Panel>
         )}
 
         {/* ================= PAPAN MONOPOLI / MODE CEPAT ================= */}
-        {!isFastMode ? (
+        {!isVotingOpen ? (
+          <Panel size="lg" className="p-6 sm:p-8 text-center space-y-5">
+            {electionPhase === 'upcoming' ? (
+              <>
+                <div className="flex justify-center">
+                  <Badge tone="gold" size="md" className="inline-flex items-center gap-1.5 shadow-board-xs">
+                    <Lock className="w-3.5 h-3.5" />
+                    BILIK SUARA BELUM DIBUKA
+                  </Badge>
+                </div>
+
+                <div className="space-y-2 max-w-xl mx-auto">
+                  <h2 className="text-xl sm:text-2xl font-black text-ink">
+                    Anda Terdaftar di DPT — Menunggu Jam Buka
+                  </h2>
+                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
+                    Data Anda terverifikasi untuk jurusan <strong className="text-ink">{voter.major}</strong>{' '}
+                    ({voter.faculty}). Bilik pemilihan untuk kursi{' '}
+                    <strong className="text-ink">
+                      {chairs.length > 0 ? chairs.map((c) => c.name).join(', ') : `${totalChairs} kursi`}
+                    </strong>{' '}
+                    akan terbuka otomatis saat hitungan mundur mencapai 00:00:00.
+                  </p>
+                </div>
+
+                {(() => {
+                  const { hours, minutes, seconds } = formatDuration(ELECTION_OPEN_UTC - now);
+                  const cells = [
+                    { label: 'Jam', value: hours, accent: false },
+                    { label: 'Menit', value: minutes, accent: false },
+                    { label: 'Detik', value: seconds, accent: true },
+                  ];
+                  return (
+                    <div className="flex items-center justify-center gap-2 sm:gap-3 pt-1">
+                      {cells.map((cell, index) => (
+                        <React.Fragment key={cell.label}>
+                          {index > 0 && <span className="text-2xl font-black text-line">:</span>}
+                          <div className="flex flex-col items-center bg-paper px-3.5 py-2.5 rounded-xl border-2 border-ink min-w-[68px] shadow-board-xs">
+                            <span
+                              className={`text-xl sm:text-2xl lg:text-3xl font-black font-mono ${
+                                cell.accent ? 'text-clay' : 'text-ink'
+                              }`}
+                            >
+                              {String(cell.value).padStart(2, '0')}
+                            </span>
+                            <span className="text-[10px] text-muted font-bold uppercase">
+                              {cell.label}
+                            </span>
+                          </div>
+                        </React.Fragment>
+                      ))}
+                    </div>
+                  );
+                })()}
+
+                <div className="inline-flex items-center justify-center gap-2 text-xs font-semibold text-ink bg-paper px-4 py-2.5 rounded-xl border-2 border-line">
+                  <Clock className="w-4 h-4 text-clay shrink-0" />
+                  <span>
+                    Dibuka {formatSchedule(ELECTION_OPEN_UTC)} s.d. {formatSchedule(ELECTION_CLOSE_UTC)}
+                  </span>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="flex justify-center">
+                  <Badge tone="clay" size="md" className="inline-flex items-center gap-1.5 shadow-board-xs">
+                    <Lock className="w-3.5 h-3.5" />
+                    PEMILIHAN TELAH DITUTUP
+                  </Badge>
+                </div>
+
+                <div className="space-y-2 max-w-xl mx-auto">
+                  <h2 className="text-xl sm:text-2xl font-black text-ink">
+                    Masa Pemungutan Suara Telah Berakhir
+                  </h2>
+                  <p className="text-xs sm:text-sm text-muted leading-relaxed">
+                    Ditutup {formatSchedule(ELECTION_CLOSE_UTC)}. Silakan tunggu pengumuman hasil resmi
+                    dari panitia PEMIRA PNJ 2026.
+                  </p>
+                </div>
+              </>
+            )}
+          </Panel>
+        ) : !isFastMode ? (
           <div className="space-y-6">
             <MonopolyBoard
               steps={boardSteps}
@@ -500,32 +719,43 @@ export const VotingPage: React.FC = () => {
             />
 
             {/* Bilah tahap berjalan */}
-            <Panel className="p-4 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <span className="text-xs font-bold text-muted">Tahap Saat Ini:</span>
-                <Badge tone="gold" size="md" className="shadow-board-xs">
+            <Panel className="p-4 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3 sm:gap-4">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
+                <span className="text-xs font-bold text-muted shrink-0">Tahap Saat Ini:</span>
+                <Badge
+                  tone="gold"
+                  size="md"
+                  className="shadow-board-xs whitespace-normal text-left leading-snug break-words max-w-full"
+                >
                   {boardSteps[currentStepIndex]?.title}
                 </Badge>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto min-w-0">
                 {currentStepIndex > 0 && currentStepIndex <= chairs.length && (
-                  <Button variant="gold" onClick={() => openModalForIndex(currentStepIndex)}>
-                    <Vote className="w-4 h-4" />
-                    <span>Buka Bilik Paslon ({chairs[currentStepIndex - 1]?.name})</span>
+                  <Button
+                    variant="gold"
+                    className="w-full sm:w-auto whitespace-normal text-left sm:text-center leading-snug max-w-full"
+                    onClick={() => openModalForIndex(currentStepIndex)}
+                  >
+                    <Vote className="w-4 h-4 shrink-0" />
+                    <span className="break-words">
+                      Buka Bilik Paslon ({chairs[currentStepIndex - 1]?.name})
+                    </span>
                   </Button>
                 )}
 
                 {allChairsChosen && (
                   <Button
                     variant="teal"
+                    className="w-full sm:w-auto whitespace-normal"
                     onClick={() => {
                       setCurrentStepIndex(chairs.length + 1);
                       setIsSubmitReviewOpen(true);
                     }}
                   >
                     <span>Lanjut ke Kotak Suara</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4 shrink-0" />
                   </Button>
                 )}
               </div>
@@ -729,7 +959,7 @@ export const VotingPage: React.FC = () => {
               size="lg"
               onClick={handleFinalSubmit}
               disabled={isSubmitting || !allChairsChosen || !turnstileToken}
-              className="flex-2"
+              className="flex-1"
             >
               {isSubmitting ? (
                 <>
@@ -738,7 +968,7 @@ export const VotingPage: React.FC = () => {
                 </>
               ) : (
                 <>
-                  <Vote className="w-4 h-4" />
+                  <Vote className="w-4 h-4 shrink-0" />
                   <span>Masukkan ke Kotak Suara</span>
                 </>
               )}

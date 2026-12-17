@@ -14,47 +14,16 @@ import {
 import { PemiraBoardJourney } from '../components/PemiraBoardJourney';
 import { LiveTurnoutCard } from '../components/LiveTurnoutCard';
 import { Badge, Button, Panel } from '../components/ui';
+import {
+  ELECTION_OPEN_UTC,
+  ELECTION_CLOSE_UTC,
+  getElectionPhase,
+  formatDuration,
+  formatSchedule,
+} from '../utils/electionSchedule';
 
 /** Kontainer standar seluruh halaman: lebar & padding yang sama. */
 const CONTAINER = 'max-w-6xl mx-auto px-4 sm:px-6 lg:px-8';
-
-/** Jadwal pembukaan pemilihan (waktu absolut, UTC) sehingga sama untuk semua zona waktu:
- *  Jumat, 18 Desember 2026 pukul 00.00 WIB (UTC+7) = Kamis 17 Desember 2026 17:00 UTC. */
-const ELECTION_OPEN_UTC = Date.UTC(2026, 11, 17, 17, 0, 0);
-
-/** Lama masa pemilihan berlangsung setelah pembukaan (hari). */
-const VOTING_PERIOD_DAYS = 1;
-
-/** Jadwal penutupan pemilihan: 2 hari setelah pembukaan. */
-const ELECTION_CLOSE_UTC = ELECTION_OPEN_UTC + VOTING_PERIOD_DAYS * 24 * 60 * 60 * 1000;
-
-/** Ubah selisih milidetik menjadi jam/menit/detik (tidak pernah negatif). */
-const formatDuration = (ms: number) => {
-  const totalSeconds = Math.max(0, Math.floor(ms / 1000));
-  return {
-    hours: Math.floor(totalSeconds / 3600),
-    minutes: Math.floor((totalSeconds % 3600) / 60),
-    seconds: totalSeconds % 60,
-  };
-};
-
-/** Format jadwal dalam zona Asia/Jakarta: "Kamis, 17 Desember 2026 • 15.00 WIB". */
-const formatSchedule = (ms: number) => {
-  const date = new Date(ms);
-  const tanggal = date.toLocaleDateString('id-ID', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'Asia/Jakarta',
-  });
-  const jam = date.toLocaleTimeString('id-ID', {
-    hour: '2-digit',
-    minute: '2-digit',
-    timeZone: 'Asia/Jakarta',
-  });
-  return `${tanggal} • ${jam} WIB`;
-};
 
 export const HomePage: React.FC = () => {
   const { voter } = useAuth();
@@ -67,12 +36,7 @@ export const HomePage: React.FC = () => {
   }, []);
 
   // Fase: sebelum buka -> menghitung mundur pembukaan, sesudah buka -> penutupan.
-  const phase: 'upcoming' | 'open' | 'closed' =
-    now >= ELECTION_CLOSE_UTC
-      ? 'closed'
-      : now >= ELECTION_OPEN_UTC
-      ? 'open'
-      : 'upcoming';
+  const phase = getElectionPhase(now);
 
   const remainingMs =
     phase === 'upcoming'
@@ -161,7 +125,13 @@ export const HomePage: React.FC = () => {
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
           <Button to="/booth" variant="primary" size="md" className="w-full sm:w-auto">
             <Vote className="w-5 h-5 text-gold" />
-            <span>{voter?.hasVoted ? 'LIHAT BUKTI COBLOS' : 'MASUK KE BILIK SUARA'}</span>
+            <span>
+              {voter?.hasVoted
+                ? 'LIHAT BUKTI COBLOS'
+                : phase === 'upcoming'
+                ? 'CEK STATUS DPT & BILIK'
+                : 'MASUK KE BILIK SUARA'}
+            </span>
             <ArrowRight className="w-4 h-4" />
           </Button>
 

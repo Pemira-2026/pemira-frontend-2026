@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  Sparkles,
   Calendar,
   CheckCircle2,
   Award
@@ -19,8 +17,6 @@ interface BoardTile {
   dateBadge?: string;
   color: string;
   description: string;
-  actionText?: string;
-  actionLink?: string;
 }
 
 export const PemiraBoardJourney: React.FC = () => {
@@ -40,7 +36,6 @@ export const PemiraBoardJourney: React.FC = () => {
       dateBadge: 'FASE 1',
       color: 'var(--color-ink)',
       description: 'Titik awal perjalanan demokrasi mahasiswa. Pastikan NIM dan akun email kampus Anda telah terdaftar aktif pada DPT (Daftar Pemilih Tetap) sebelum memasuki bilik suara.',
-      actionText: voter ? 'Akun Anda Siap Memilih' : 'Login Sekarang',
     },
     {
       id: 'step1',
@@ -52,8 +47,6 @@ export const PemiraBoardJourney: React.FC = () => {
       dateBadge: '2026',
       color: 'var(--color-teal)',
       description: 'Daftar resmi calon Ketua & Wakil Ketua BEM, MPM Independen, MPM Distrik, serta Ketua Himpunan Jurusan PNJ 2026 telah dirilis. Pelajari visi, misi, dan gagasan mereka sebelum menentukan pilihan.',
-      actionText: 'Lihat Daftar Calon',
-      actionLink: '/booth',
     },
     {
       id: 'step2',
@@ -65,7 +58,6 @@ export const PemiraBoardJourney: React.FC = () => {
       dateBadge: '18 NOV - 1 DES & 11 DES',
       color: 'var(--color-gold)',
       description: 'Masa kampanye terbuka bagi seluruh pasangan calon. Sampaikan gagasan, visi misi, dan program kerja kepada pemilih melalui debat publik, kunjungan kelas, dan media kampus secara terbuka dan transparan.',
-      actionText: 'Lihat Jadwal Kampanye',
     },
     {
       id: 'booth',
@@ -77,8 +69,6 @@ export const PemiraBoardJourney: React.FC = () => {
       dateBadge: 'HARI INI BUKA',
       color: 'var(--color-ink)',
       description: 'Masuk ke bilik suara digital aman dan terenkripsi. Coblos pilihan terbaik Anda secara rahasia.',
-      actionText: voter?.hasVoted ? 'Lihat Bukti Coblos' : 'Coblos Sekarang!',
-      actionLink: '/booth',
     },
     {
       id: 'chance',
@@ -90,7 +80,6 @@ export const PemiraBoardJourney: React.FC = () => {
       dateBadge: 'SEBELUM REKAP',
       color: 'var(--color-clay)',
       description: 'Masa sengketa hasil pemilihan! Pemilih maupun paslon dapat menyampaikan sanggahan atau keberatan sebelum rekapitulasi final.',
-      actionText: 'Ajukan Sanggahan',
     },
 
     {
@@ -103,7 +92,6 @@ export const PemiraBoardJourney: React.FC = () => {
       dateBadge: 'FINAL REKAP',
       color: 'var(--color-ink-deep)',
       description: 'Puncak pesta demokrasi PNJ! Hasil penghitungan suara dibuka secara transparan melalui verifikasi bersama panitia dan pengawas untuk menetapkan pemimpin IKM PNJ terpilih periode 2026/2027.',
-      actionText: 'Lihat Panel Rekapitulasi',
     },
   ];
 
@@ -185,12 +173,12 @@ export const PemiraBoardJourney: React.FC = () => {
         </div>
 
         {/* Center / Right: Big 3D Angled Title Matching Poster */}
-        <div className="text-center md:text-right">
+        <div className="text-center md:text-right w-full md:w-auto">
           <div className="inline-block relative">
-            <span className="font-anton text-3xl sm:text-5xl md:text-6xl tracking-tight text-ink uppercase block leading-none transform -rotate-1 drop-shadow-[2px_2px_0px_rgba(220,169,43,0.8)]">
+            <span className="font-anton text-[clamp(2.75rem,13vw,3.5rem)] sm:text-5xl md:text-6xl tracking-normal sm:tracking-tight text-ink uppercase block leading-none transform -rotate-1 drop-shadow-[3px_3px_0px_rgba(220,169,43,0.85)]">
               COMING SOON
             </span>
-            <span className="block font-bebas text-sm sm:text-lg tracking-normal sm:tracking-widest text-teal uppercase mt-1">
+            <span className="block font-bebas text-sm sm:text-lg tracking-wider sm:tracking-widest text-teal uppercase mt-1.5">
               • THE ELECTION BOARD JOURNEY 2026 •
             </span>
           </div>
@@ -415,7 +403,7 @@ export const PemiraBoardJourney: React.FC = () => {
         </div>
 
         {/* Right 5 Columns: ACTIVE TILE DETAIL CARD (MONOPOLY CARD INSPEC) */}
-        <div className="md:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border-3 border-ink shadow-board-lg flex flex-col justify-between">
+        <div className="md:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border-3 border-ink shadow-board-lg flex flex-col">
           <div>
             {/* Header Ribbon of the Card */}
             <div
@@ -455,27 +443,6 @@ export const PemiraBoardJourney: React.FC = () => {
                 </div>
               </div>
             </div>
-          </div>
-
-          {/* Action Button at bottom of inspector card */}
-          <div className="mt-6 pt-4 border-t-2 border-line">
-            {selectedTile.actionLink ? (
-              <Link
-                to={selectedTile.actionLink}
-                className="w-full py-3.5 px-4 rounded-xl bg-ink hover:bg-ink-deep text-white font-bebas text-base tracking-wider border-2 border-ink shadow-board-sm active:translate-x-0.5 active:translate-y-0.5 transition-all flex items-center justify-center gap-2 group"
-              >
-                <span>{selectedTile.actionText || 'BUKA HALAMAN'}</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-            ) : (
-              <button
-                onClick={rollDice}
-                className="w-full py-3.5 px-4 rounded-xl bg-gold hover:bg-gold-deep text-ink font-bebas text-base tracking-wider border-2 border-ink shadow-board-sm active:translate-x-0.5 active:translate-y-0.5 transition-all flex items-center justify-center gap-2 group"
-              >
-                <Sparkles className="w-4 h-4 text-ink" />
-                <span>{selectedTile.actionText || 'JELAJAHI TAHAPAN INI'}</span>
-              </button>
-            )}
           </div>
         </div>
 
