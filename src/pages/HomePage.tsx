@@ -19,11 +19,11 @@ import { Badge, Button, Panel } from '../components/ui';
 const CONTAINER = 'max-w-6xl mx-auto px-4 sm:px-6 lg:px-8';
 
 /** Jadwal pembukaan pemilihan (waktu absolut, UTC) sehingga sama untuk semua zona waktu:
- *  Kamis, 17 Desember 2026 pukul 15.00 WIB (UTC+7). */
-const ELECTION_OPEN_UTC = Date.UTC(2026, 11, 17, 8, 0, 0);
+ *  Jumat, 18 Desember 2026 pukul 00.00 WIB (UTC+7) = Kamis 17 Desember 2026 17:00 UTC. */
+const ELECTION_OPEN_UTC = Date.UTC(2026, 11, 17, 17, 0, 0);
 
 /** Lama masa pemilihan berlangsung setelah pembukaan (hari). */
-const VOTING_PERIOD_DAYS = 2;
+const VOTING_PERIOD_DAYS = 1;
 
 /** Jadwal penutupan pemilihan: 2 hari setelah pembukaan. */
 const ELECTION_CLOSE_UTC = ELECTION_OPEN_UTC + VOTING_PERIOD_DAYS * 24 * 60 * 60 * 1000;
@@ -124,36 +124,38 @@ export const HomePage: React.FC = () => {
           <PemiraBoardJourney />
         </div>
 
-        {/* Hitung mundur: pembukaan -> penutupan */}
-        <Panel className="mt-8 max-w-md mx-auto p-4 sm:p-5">
-          <div className="flex items-center justify-center gap-2 mb-3">
-            <Clock className="w-4 h-4 text-clay" />
-            <span className="font-title text-sm tracking-wider text-ink">{countdownLabel}</span>
-          </div>
+        {/* Hitung mundur + partisipasi real-time sejajar horizontal, ukuran kotak sama */}
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6 items-stretch max-w-6xl mx-auto">
+          <Panel className="w-full p-5">
+            <div className="flex items-center justify-center gap-2 mb-3">
+              <Clock className="w-4 h-4 text-clay" />
+              <span className="font-title text-sm tracking-wider text-ink">{countdownLabel}</span>
+            </div>
 
-          <div className="flex items-center justify-center gap-2 sm:gap-3">
-            {timeCells.map((cell, index) => (
-              <React.Fragment key={cell.label}>
-                {index > 0 && <span className="text-2xl font-black text-line">:</span>}
-                <div className="flex flex-col items-center bg-paper px-3 py-2 rounded-xl border-2 border-line min-w-[60px]">
-                  <span
-                    className={`text-xl sm:text-2xl lg:text-3xl font-black font-mono ${
-                      cell.accent && phase !== 'closed' ? 'text-clay' : 'text-ink'
-                    }`}
-                  >
-                    {String(cell.value).padStart(2, '0')}
-                  </span>
-                  <span className="text-[10px] text-muted font-bold uppercase">{cell.label}</span>
-                </div>
-              </React.Fragment>
-            ))}
-          </div>
+            <div className="flex items-center justify-center gap-2 sm:gap-3">
+              {timeCells.map((cell, index) => (
+                <React.Fragment key={cell.label}>
+                  {index > 0 && <span className="text-2xl font-black text-line">:</span>}
+                  <div className="flex flex-col items-center bg-paper px-3 py-2 rounded-xl border-2 border-line min-w-[60px]">
+                    <span
+                      className={`text-xl sm:text-2xl lg:text-3xl font-black font-mono ${
+                        cell.accent && phase !== 'closed' ? 'text-clay' : 'text-ink'
+                      }`}
+                    >
+                      {String(cell.value).padStart(2, '0')}
+                    </span>
+                    <span className="text-[10px] text-muted font-bold uppercase">{cell.label}</span>
+                  </div>
+                </React.Fragment>
+              ))}
+            </div>
 
-          <p className="mt-3 text-center text-[11px] font-semibold text-muted">{scheduleNote}</p>
-        </Panel>
+            <p className="mt-3 text-center text-[11px] font-semibold text-muted">{scheduleNote}</p>
+          </Panel>
 
-        {/* Hitungan partisipasi real-time */}
-        <LiveTurnoutCard />
+          {/* Hitungan partisipasi real-time */}
+          <LiveTurnoutCard className="mx-0 max-w-none w-full" />
+        </div>
 
         {/* Tombol aksi utama */}
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">

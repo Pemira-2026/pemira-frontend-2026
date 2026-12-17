@@ -13,7 +13,7 @@ const POLL_INTERVAL_MS = 5000;
  * Sumber data: GET /api/v1/public/turnout (tanpa autentikasi) — hanya
  * angka agregat, perolehan suara per paslon tidak pernah ditampilkan.
  */
-export const LiveTurnoutCard: React.FC = () => {
+export const LiveTurnoutCard: React.FC<{ className?: string }> = ({ className = '' }) => {
   const [turnout, setTurnout] = useState<PublicTurnout | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -47,7 +47,7 @@ export const LiveTurnoutCard: React.FC = () => {
   const barWidth = total > 0 ? Math.min(100, (voted / total) * 100) : 0;
 
   return (
-    <Panel className="mt-8 max-w-md mx-auto p-5">
+    <Panel className={`p-5 ${className}`}>
       {/* Header + indikator live */}
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2 text-xs font-black text-ink uppercase tracking-wider">
