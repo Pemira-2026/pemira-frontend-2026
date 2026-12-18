@@ -75,6 +75,7 @@ export const CandidateSelectModal: React.FC<CandidateSelectModalProps> = ({
             size="lg"
             disabled={!selectedCandidateId}
             onClick={onConfirm}
+            className="w-full sm:w-auto whitespace-normal text-center leading-snug"
           >
             <span>Simpan Pilihan & Lanjut ke Blok Berikutnya</span>
             <ArrowRight className="w-4 h-4 stroke-[2.5]" />

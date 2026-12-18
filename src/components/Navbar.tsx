@@ -62,19 +62,19 @@ export const Navbar: React.FC = () => {
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-4 border-ink shadow-sm">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-3">
-        {/* Logo Brand: PEMIRA IKM PNJ */}
-        <Link to="/" className="flex items-center gap-3 group shrink-0">
+        {/* Logo Brand: PEMIRA IKM PNJ — teks motto menyusut/truncate di HP kecil */}
+        <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0 flex-shrink">
           <img
             src="https://i.imgur.com/q7A3B9A.jpeg"
             alt="Logo PEMIRA 2026"
             referrerPolicy="no-referrer"
             className="w-11 h-11 sm:w-12 sm:h-12 object-contain rounded-xl group-hover:scale-105 transition-transform shrink-0"
           />
-          <div>
+          <div className="min-w-0">
             <span className="font-anton text-xl sm:text-2xl tracking-wide text-ink block leading-none">
               PEMIRA 2026
             </span>
-            <p className="text-[10px] sm:text-[11px] text-muted font-bold tracking-wide mt-0.5">
+            <p className="hidden sm:block text-[11px] text-muted font-bold tracking-wide mt-0.5">
               IKM POLITEKNIK NEGERI JAKARTA
             </p>
           </div>
@@ -93,8 +93,8 @@ export const Navbar: React.FC = () => {
           ))}
         </nav>
 
-        {/* Status sesi */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        {/* Status sesi — tidak pernah terkompresi di HP kecil */}
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           {voter ? (
             <div className="relative" ref={profileRef}>
               <button
@@ -130,7 +130,7 @@ export const Navbar: React.FC = () => {
               {profileOpen && (
                 <div
                   role="menu"
-                  className="absolute right-0 mt-2 w-64 bg-white rounded-2xl shadow-board p-3 border-3 border-ink z-50"
+                  className="fixed right-4 top-20 w-[calc(100vw-2rem)] max-w-[18rem] sm:absolute sm:right-0 sm:top-full sm:mt-2 sm:w-64 sm:max-w-none bg-white rounded-2xl shadow-board p-3 border-3 border-ink z-50"
                 >
                   <div className="p-2 border-b-2 border-line-light">
                     <div className="font-extrabold text-sm text-ink">{voter.fullName}</div>

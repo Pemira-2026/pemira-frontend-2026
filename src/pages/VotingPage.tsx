@@ -850,6 +850,7 @@ export const VotingPage: React.FC = () => {
                 size="lg"
                 disabled={!allChairsChosen || isSubmitting}
                 onClick={() => setIsSubmitReviewOpen(true)}
+                className="w-full sm:w-auto whitespace-normal text-center leading-snug"
               >
                 <span>Tinjau & Masukkan ke Kotak Suara</span>
                 <ArrowRight className="w-4 h-4" />

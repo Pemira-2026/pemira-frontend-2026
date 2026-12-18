@@ -74,11 +74,12 @@ export const HomePage: React.FC = () => {
 
       {/* ================= HERO ================= */}
       <section className={`${CONTAINER} pt-8 sm:pt-12 text-center`}>
-        <h1 className="font-anton text-[4vw] sm:text-3xl lg:text-6xl tracking-normal sm:tracking-wide text-ink leading-[1.1] uppercase">
+        <h1 className="font-anton text-[clamp(1.1rem,6.25vw,1.75rem)] sm:text-3xl lg:text-6xl tracking-normal sm:tracking-wide text-ink leading-[1.1] uppercase">
           Gunakan Hak Suaramu. <br />
           <span className="relative inline-block mt-2">
             <span className="relative z-10 text-teal">Aman, Rahasia & Terverifikasi</span>
-            {/* Mobile: bar sepenuhnya DI BAWAH kalimat (top = baseline + ~1px), font 4vw.
+            {/* Mobile: bar sepenuhnya DI BAWAH kalimat (top = baseline + ~1px), font fluid 6.25vw
+                (di 320px = 20px, baris terpanjang 244px < 288px available — tetap satu baris).
                 sm: kembalikan bottom-2/h-4 persis seperti desktop yang sudah aman. */}
             <span className="absolute top-[0.95em] left-0 w-full h-[0.35em] sm:top-auto sm:bottom-2 sm:h-4 bg-gold -z-0 rounded-sm rotate-[-0.5deg]" />
           </span>

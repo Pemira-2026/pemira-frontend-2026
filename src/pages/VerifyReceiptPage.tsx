@@ -90,7 +90,7 @@ export const VerifyReceiptPage: React.FC = () => {
             size="lg"
             fullWidth
             disabled={loading}
-            className="mt-3"
+            className="mt-3 whitespace-normal text-center leading-snug"
           >
             {loading ? 'Memverifikasi...' : 'Cek Status Tanda Terima'}
           </Button>
